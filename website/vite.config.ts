@@ -35,7 +35,7 @@ function publicUrl(): Plugin {
 }
 
 export default defineConfig({
-  base: process.env.SITE_BASE ?? "./",
+  base: process.env.SITE_BASE ?? "/",
   plugins: [claimsIntoHtml(), publicUrl()],
   build: { outDir: "dist", emptyOutDir: true, assetsInlineLimit: 0, rollupOptions: { input: { main: "index.html", notfound: "404.html" } } },
 });

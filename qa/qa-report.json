@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T22:51:46.662Z",
+ "generated_at": "2026-12-20T23:22:49.397Z",
  "runner": "prt qa 1.0.0",
  "base": "/",
  "checks": [
@@ -227,19 +227,9 @@
    "name": "declared palette contrast",
    "ok": true,
    "detail": ""
-  },
-  {
-   "name": "lighthouse mobile (localhost lab): perf>=90, a11y 100, CLS<0.05",
-   "ok": true,
-   "detail": "{\"performance\":100,\"accessibility\":100,\"best-practices\":100,\"seo\":66,\"agentic-browsing\":100,\"cls\":0}"
-  },
-  {
-   "name": "lighthouse desktop (localhost lab): perf>=90, a11y 100, CLS<0.05",
-   "ok": true,
-   "detail": "{\"performance\":100,\"accessibility\":100,\"best-practices\":100,\"seo\":66,\"agentic-browsing\":100,\"cls\":0}"
   }
  ],
- "passed": 47,
+ "passed": 45,
  "failed": 0,
  "unverified": [
   "VoiceOver or NVDA spoken screen-reader session",
