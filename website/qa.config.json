@@ -1,0 +1,33 @@
+{
+  "base": "/",
+  "readySelector": "main[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "loadingSelector": "[aria-busy='true']",
+  "storageKeys": ["bouncerbench-size-check"],
+  "minTabStops": 5,
+  "tabStops": 30,
+  "colorSchemes": ["light", "dark"],
+  "steps": [
+    { "name": "saved example open on load", "actions": [], "expect": [{ "text": ["#detail", "django__django-11333"] }] },
+    { "name": "filter to correct patches", "actions": [{ "select": ["#f-truth", "correct"] }], "expect": [{ "text": ["#list-count", "of 507 patches match"] }] },
+    { "name": "select a patch from the list", "actions": [{ "click": "#case-list li:nth-child(2) button" }], "expect": [{ "visible": "#detail .pair-list" }, { "count": ["#case-list button[aria-current='true']", 1] }] },
+    { "name": "pin and compare two patches", "actions": [{ "click": "#pin" }, { "click": "#case-list li:nth-child(3) button" }], "expect": [{ "visible": ".compare-grid" }] },
+    { "name": "empty filter result and clear", "actions": [{ "select": ["#f-repo", "pallets/flask"] }, { "select": ["#f-outcome", "both"] }], "expect": [{ "visible": "#clear-filters" }, { "text": ["#list-count", "^0 of 507"] }] },
+    { "name": "clear filters restores the list", "actions": [{ "click": "#clear-filters" }], "expect": [{ "hidden": "#empty" }, { "text": ["#list-count", "of 507 patches match"] }] },
+    { "name": "next page of patches", "actions": [{ "select": ["#f-truth", "all"] }, { "click": "#next" }], "expect": [{ "text": ["#list-count", "page 2 of"] }] },
+    { "name": "length strip slider", "actions": [{ "fill": ["#threshold", "10"] }], "expect": [{ "text": ["#readout", "and 10 of 189 correct"] }] },
+    { "name": "dark theme switch", "actions": [{ "click": "[data-theme-choice='dark']" }], "expect": [{ "count": ["html[data-theme='dark']", 1] }] },
+    { "name": "claims export", "actions": [{ "click": "#export-claims" }], "expect": [{ "text": ["#claims-note", "23 claims"] }] }
+  ],
+  "motion": {
+    "reducedExpect": [{ "hidden": "#play" }],
+    "play": "#play",
+    "pausedExpect": [{ "text": ["#playstate", "paused"] }]
+  },
+  "export": {
+    "before": [{ "click": "#case-list li:nth-child(1) button" }],
+    "trigger": "#export",
+    "checker": "python3 website/tools/check_export.py {file}"
+  }
+}

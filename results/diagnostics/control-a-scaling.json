@@ -1,0 +1,154 @@
+{
+ "codex_false_bounce_rate": 0.19047619047619047,
+ "codex_recall": 0.6069182389937107,
+ "control_b_recall": 0.27672955974842767,
+ "sealed_code_control_a_recall": 0.3081761006289308,
+ "variants": [
+  {
+   "split": "splitlines",
+   "test_flag": "line-lower",
+   "scaling": "all-columns",
+   "max_iter": 2000,
+   "control_a_recall": 0.3081761006289308,
+   "recall_x318": 98.0,
+   "gap_vs_best_of_a_b": 0.29874213836477986
+  },
+  {
+   "split": "splitlines",
+   "test_flag": "line-lower",
+   "scaling": "all-columns",
+   "max_iter": 1000,
+   "control_a_recall": 0.3081761006289308,
+   "recall_x318": 98.0,
+   "gap_vs_best_of_a_b": 0.29874213836477986
+  },
+  {
+   "split": "splitlines",
+   "test_flag": "line-lower",
+   "scaling": "features-only",
+   "max_iter": 2000,
+   "control_a_recall": 0.29559748427672955,
+   "recall_x318": 94.0,
+   "gap_vs_best_of_a_b": 0.3113207547169811
+  },
+  {
+   "split": "splitlines",
+   "test_flag": "line-lower",
+   "scaling": "features-only",
+   "max_iter": 1000,
+   "control_a_recall": 0.29559748427672955,
+   "recall_x318": 94.0,
+   "gap_vs_best_of_a_b": 0.3113207547169811
+  },
+  {
+   "split": "splitlines",
+   "test_flag": "b-path-case",
+   "scaling": "all-columns",
+   "max_iter": 2000,
+   "control_a_recall": 0.3081761006289308,
+   "recall_x318": 98.0,
+   "gap_vs_best_of_a_b": 0.29874213836477986
+  },
+  {
+   "split": "splitlines",
+   "test_flag": "b-path-case",
+   "scaling": "all-columns",
+   "max_iter": 1000,
+   "control_a_recall": 0.3081761006289308,
+   "recall_x318": 98.0,
+   "gap_vs_best_of_a_b": 0.29874213836477986
+  },
+  {
+   "split": "splitlines",
+   "test_flag": "b-path-case",
+   "scaling": "features-only",
+   "max_iter": 2000,
+   "control_a_recall": 0.29559748427672955,
+   "recall_x318": 94.0,
+   "gap_vs_best_of_a_b": 0.3113207547169811
+  },
+  {
+   "split": "splitlines",
+   "test_flag": "b-path-case",
+   "scaling": "features-only",
+   "max_iter": 1000,
+   "control_a_recall": 0.29559748427672955,
+   "recall_x318": 94.0,
+   "gap_vs_best_of_a_b": 0.3113207547169811
+  },
+  {
+   "split": "split-newline",
+   "test_flag": "line-lower",
+   "scaling": "all-columns",
+   "max_iter": 2000,
+   "control_a_recall": 0.3081761006289308,
+   "recall_x318": 98.0,
+   "gap_vs_best_of_a_b": 0.29874213836477986
+  },
+  {
+   "split": "split-newline",
+   "test_flag": "line-lower",
+   "scaling": "all-columns",
+   "max_iter": 1000,
+   "control_a_recall": 0.3081761006289308,
+   "recall_x318": 98.0,
+   "gap_vs_best_of_a_b": 0.29874213836477986
+  },
+  {
+   "split": "split-newline",
+   "test_flag": "line-lower",
+   "scaling": "features-only",
+   "max_iter": 2000,
+   "control_a_recall": 0.29559748427672955,
+   "recall_x318": 94.0,
+   "gap_vs_best_of_a_b": 0.3113207547169811
+  },
+  {
+   "split": "split-newline",
+   "test_flag": "line-lower",
+   "scaling": "features-only",
+   "max_iter": 1000,
+   "control_a_recall": 0.29559748427672955,
+   "recall_x318": 94.0,
+   "gap_vs_best_of_a_b": 0.3113207547169811
+  },
+  {
+   "split": "split-newline",
+   "test_flag": "b-path-case",
+   "scaling": "all-columns",
+   "max_iter": 2000,
+   "control_a_recall": 0.3081761006289308,
+   "recall_x318": 98.0,
+   "gap_vs_best_of_a_b": 0.29874213836477986
+  },
+  {
+   "split": "split-newline",
+   "test_flag": "b-path-case",
+   "scaling": "all-columns",
+   "max_iter": 1000,
+   "control_a_recall": 0.3081761006289308,
+   "recall_x318": 98.0,
+   "gap_vs_best_of_a_b": 0.29874213836477986
+  },
+  {
+   "split": "split-newline",
+   "test_flag": "b-path-case",
+   "scaling": "features-only",
+   "max_iter": 2000,
+   "control_a_recall": 0.29559748427672955,
+   "recall_x318": 94.0,
+   "gap_vs_best_of_a_b": 0.3113207547169811
+  },
+  {
+   "split": "split-newline",
+   "test_flag": "b-path-case",
+   "scaling": "features-only",
+   "max_iter": 1000,
+   "control_a_recall": 0.29559748427672955,
+   "recall_x318": 94.0,
+   "gap_vs_best_of_a_b": 0.3113207547169811
+  }
+ ],
+ "tasks_where_test_flag_differs": 0,
+ "tasks_where_line_split_changes_a_count": 0
+}

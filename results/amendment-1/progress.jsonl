@@ -1,0 +1,16 @@
+{"step": "start", "time": "2026-12-10T03:26:27+0530"}
+{"step": "controls A and B"}
+{"step": "control C", "seconds": 35}
+{"step": "control C_fixed_penalty", "seconds": 36}
+{"step": "control C_embeddings_only", "seconds": 62}
+{"step": "point estimates", "sealed_matched": true}
+{"step": "cluster interval claude-3.7-sonnet", "interval": [-0.1710526315789474, 0.024272335993082064]}
+{"step": "cluster interval gpt-4.1", "interval": [-0.1527777777777778, 0.038217430649820805]}
+{"step": "cluster interval gemma3_27b-it-q8_0", "interval": [-0.1553398058252427, 0.0]}
+{"step": "cluster interval o4-mini", "interval": [0.02777777777777779, 0.24019607843137256]}
+{"step": "cluster interval qwen3_32b-q8_0", "interval": [-0.16363636363636364, 0.03225806451612903]}
+{"step": "cluster interval codex", "interval": [0.1576354679802956, 0.33829042519743296]}
+{"step": "share and task-level intervals"}
+{"step": "jackknife", "codex_gap_abc": [0.16998291183513037, 0.3960548240139262]}
+{"step": "refit bootstrap", "interval": [0.2047598162071846, 0.3962851163857355]}
+{"step": "done", "verdict": "bouncer above control"}

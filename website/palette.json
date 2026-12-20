@@ -1,0 +1,244 @@
+{
+ "pairs": [
+  {
+   "name": "light: body text on page",
+   "fg": "#101418",
+   "bg": "#f8fafc",
+   "kind": "text"
+  },
+  {
+   "name": "light: body text on card",
+   "fg": "#101418",
+   "bg": "#fcfdfe",
+   "kind": "text"
+  },
+  {
+   "name": "light: muted text on page",
+   "fg": "#484e55",
+   "bg": "#f8fafc",
+   "kind": "text"
+  },
+  {
+   "name": "light: muted text on card",
+   "fg": "#484e55",
+   "bg": "#fcfdfe",
+   "kind": "text"
+  },
+  {
+   "name": "light: muted text on tint",
+   "fg": "#484e55",
+   "bg": "#f1f4f7",
+   "kind": "text"
+  },
+  {
+   "name": "light: link and Codex text on page",
+   "fg": "#60352e",
+   "bg": "#f8fafc",
+   "kind": "text"
+  },
+  {
+   "name": "light: Codex text on card",
+   "fg": "#60352e",
+   "bg": "#fcfdfe",
+   "kind": "text"
+  },
+  {
+   "name": "light: primary button label",
+   "fg": "#f8fafc",
+   "bg": "#60352e",
+   "kind": "text"
+  },
+  {
+   "name": "light: control text on card",
+   "fg": "#36516a",
+   "bg": "#fcfdfe",
+   "kind": "text"
+  },
+  {
+   "name": "light: control text on page",
+   "fg": "#36516a",
+   "bg": "#f8fafc",
+   "kind": "text"
+  },
+  {
+   "name": "light: selected row text",
+   "fg": "#101418",
+   "bg": "#f9e9e6",
+   "kind": "text"
+  },
+  {
+   "name": "light: pressed theme button",
+   "fg": "#f8fafc",
+   "bg": "#101418",
+   "kind": "text"
+  },
+  {
+   "name": "light: sill line and input border on page",
+   "fg": "#737a81",
+   "bg": "#f8fafc",
+   "kind": "ui"
+  },
+  {
+   "name": "light: sill on card",
+   "fg": "#737a81",
+   "bg": "#fcfdfe",
+   "kind": "ui"
+  },
+  {
+   "name": "light: Codex tick on card",
+   "fg": "#60352e",
+   "bg": "#fcfdfe",
+   "kind": "ui"
+  },
+  {
+   "name": "light: Codex tick on shaded band",
+   "fg": "#60352e",
+   "bg": "#e7eef4",
+   "kind": "ui"
+  },
+  {
+   "name": "light: other tick on shaded band",
+   "fg": "#737a81",
+   "bg": "#e7eef4",
+   "kind": "ui"
+  },
+  {
+   "name": "light: threshold line on shaded band",
+   "fg": "#36516a",
+   "bg": "#e7eef4",
+   "kind": "ui"
+  },
+  {
+   "name": "light: focus ring on page",
+   "fg": "#60352e",
+   "bg": "#f8fafc",
+   "kind": "ui"
+  },
+  {
+   "name": "light: selected row border",
+   "fg": "#60352e",
+   "bg": "#f9e9e6",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: body text on page",
+   "fg": "#f8fafc",
+   "bg": "#101418",
+   "kind": "text"
+  },
+  {
+   "name": "dark: body text on card",
+   "fg": "#f8fafc",
+   "bg": "#1d2126",
+   "kind": "text"
+  },
+  {
+   "name": "dark: muted text on page",
+   "fg": "#b0b6bd",
+   "bg": "#101418",
+   "kind": "text"
+  },
+  {
+   "name": "dark: muted text on card",
+   "fg": "#b0b6bd",
+   "bg": "#1d2126",
+   "kind": "text"
+  },
+  {
+   "name": "dark: muted text on tint",
+   "fg": "#b0b6bd",
+   "bg": "#1d2126",
+   "kind": "text"
+  },
+  {
+   "name": "dark: link and Codex text on page",
+   "fg": "#e2a69c",
+   "bg": "#101418",
+   "kind": "text"
+  },
+  {
+   "name": "dark: Codex text on card",
+   "fg": "#e2a69c",
+   "bg": "#1d2126",
+   "kind": "text"
+  },
+  {
+   "name": "dark: primary button label",
+   "fg": "#101418",
+   "bg": "#e2a69c",
+   "kind": "text"
+  },
+  {
+   "name": "dark: control text on card",
+   "fg": "#b1c9de",
+   "bg": "#1d2126",
+   "kind": "text"
+  },
+  {
+   "name": "dark: control text on page",
+   "fg": "#b1c9de",
+   "bg": "#101418",
+   "kind": "text"
+  },
+  {
+   "name": "dark: selected row text",
+   "fg": "#f8fafc",
+   "bg": "#371f1b",
+   "kind": "text"
+  },
+  {
+   "name": "dark: pressed theme button",
+   "fg": "#101418",
+   "bg": "#f8fafc",
+   "kind": "text"
+  },
+  {
+   "name": "dark: sill line and input border on page",
+   "fg": "#8b9299",
+   "bg": "#101418",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: sill on card",
+   "fg": "#8b9299",
+   "bg": "#1d2126",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: Codex tick on card",
+   "fg": "#e2a69c",
+   "bg": "#1d2126",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: Codex tick on shaded band",
+   "fg": "#e2a69c",
+   "bg": "#1c2832",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: other tick on shaded band",
+   "fg": "#8b9299",
+   "bg": "#1c2832",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: threshold line on shaded band",
+   "fg": "#b1c9de",
+   "bg": "#1c2832",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: focus ring on page",
+   "fg": "#e2a69c",
+   "bg": "#101418",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: selected row border",
+   "fg": "#e2a69c",
+   "bg": "#371f1b",
+   "kind": "ui"
+  }
+ ]
+}

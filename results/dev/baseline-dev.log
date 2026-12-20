@@ -1,0 +1,15 @@
+# Console output of: environment/.venv/bin/python scripts/dev_baseline.py 2>&1 | tee results/dev/baseline-dev.log
+# tee could not open this file because results/dev/ did not exist until the script created it; the script exited 0 and wrote baseline-dev.json; the lines below are copied from the console of that single run.
+{"slice": "development (src/cohort.py rule)", "output_tasks": 135, "output_incorrect": 87, "input_tasks": 329, "input_vague": 123, "max_abs_diff_vs_sklearn": 0.0, "within_tolerance": true}
+output claude-3.7-sonnet 135 0.37 10.3 0.0 0
+output gpt-4.1 135 0.391 12.6 0.0 0
+output gemma3_27b-it-q8_0 135 0.288 2.3 0.0 0
+output o4-mini 135 0.666 54.0 10.4 0
+output qwen3_32b-q8_0 135 0.406 16.1 6.2 0
+output codex 135 0.724 62.1 8.3 0
+input claude-3.7-sonnet 329 0.426 4.1 0.5 0
+input gpt-4.1 329 0.506 13.0 1.5 0
+input gemma3_27b-it-q8_0 329 0.394 0.8 0.0 0
+input o4-mini 329 0.63 31.7 4.9 0
+input qwen3_32b-q8_0 329 0.496 11.4 0.5 0
+input codex 329 0.579 23.6 3.9 0

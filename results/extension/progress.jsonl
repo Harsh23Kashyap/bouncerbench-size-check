@@ -1,0 +1,15 @@
+{"step": "start", "time": "2026-12-09T01:40:16+0530"}
+{"step": "held_out:claude-3.7-sonnet", "gap": -0.03144654088050315}
+{"step": "held_out:gpt-4.1", "gap": -0.025157232704402524}
+{"step": "held_out:gemma3_27b-it-q8_0", "gap": -0.06603773584905662}
+{"step": "held_out:o4-mini", "gap": 0.2169811320754717}
+{"step": "held_out:qwen3_32b-q8_0", "gap": 0.01572327044025157}
+{"step": "held_out:codex", "gap": 0.29874213836477986}
+{"step": "strata"}
+{"step": "full_642:claude-3.7-sonnet", "gap": -0.009876543209876548}
+{"step": "full_642:gpt-4.1", "gap": 0.027160493827160487}
+{"step": "full_642:gemma3_27b-it-q8_0", "gap": -0.027160493827160494}
+{"step": "full_642:o4-mini", "gap": 0.1901234567901235}
+{"step": "full_642:qwen3_32b-q8_0", "gap": 0.0}
+{"step": "full_642:codex", "gap": 0.3061728395061728}
+{"step": "done", "verdict": "bouncer above control"}

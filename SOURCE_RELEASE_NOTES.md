@@ -1,0 +1,14 @@
+# Source release notes
+
+This source release keeps the study values and code seals intact. Local filesystem paths were made relative in four public copies. The original records remain unchanged in the private handoff. Their original hashes refer to those original bytes; MANIFEST.sha256 records the bytes distributed here.
+
+| File | Original SHA-256 | Public-copy SHA-256 |
+|---|---|---|
+| results/extension-run.json | e889f009c55e55f21f32497f63548ff52af05b0756460437a60cb378dcc4d047 | 68d2b91dbda555ae6c4c798f36d3e6d075d7de9f5c1a66ee0dbf5642bfdda571 |
+| results/extension-run.v1.json | ec15704a07eee214f64fb6d71b50e032bfdb796ab990e72b181072a5ffd0bab0 | 98ad1286da6ccdcad7ac7e9db87161d2ade3112a8b2d6e82cdbfdc761a0e4be7 |
+| results/rerun-disposition.json | e110a3507d82d51f8a859cbd77b85d5c8e0591ffecf485a15f4981ab8eb2b138 | 63cae4522b228971f421617b12196f535bf864b991e12b42529f6b21c283b2ce |
+| website/design-entry.json | 40dace80aa555d9e029db2491d9d95cf3fb65d82918fbcf1bc9291b91088a34d | d7b85e9fe8317787b9c2b42da564997b1db6fc7f2175a16cbf874ee79149fd80 |
+
+Historical design reviews and screenshots are kept privately. The repository includes the active website source, the current QA evidence, the scientific records selected for release and the required third-party notices.
+
+The slider display was corrected after the handoff: integer patch-rank counts avoid rounding errors, and tied lengths report their actual count. All 190 settings match an independent check based on raw patch-character lengths. The original dataset, claims and headline operating point are unchanged.

@@ -1,0 +1,42 @@
+{
+  "disposition": "non-match reported",
+  "written": "2026-12-15T23:24:07+0530",
+  "reports_on": {
+    "file": "results/rerun.json",
+    "sha256": "01725bc91a0e812722a66bdc2be7653bc18d85c5af43a3d6a476c93416572f6e",
+    "edited": false
+  },
+  "non_match": {
+    "field": "run_amendment1_embed.py exit code",
+    "sealed": 0,
+    "rerun": -9,
+    "what_happened": "The clean rerun of the AMENDMENT-1 embedding runner was killed with signal 9 after 600 of 642 tasks (last progress line at 10,788.6 s, exit at 11,317.9 s; the sealed run finished all 642 in 5,775.5 s). The sender of the signal is not recorded. No embedding vectors were written, so no element was compared.",
+    "stderr_tail": "only the tokenizer length warning, which the sealed run also printed"
+  },
+  "what_matched": "Every other compared field: the reproduction (48 of 48 cells), the sealed extension (primary 0.299, 0.167 to 0.381) and the AMENDMENT-1 analysis run on the sealed embeddings (amended primary 0.283, 0.158 to 0.338, control C recall 103 of 318), 1,467 of 1,468 compared fields within 1e-12.",
+  "not_reproduced": "The embeddings in results/amendment-1-embeddings/embeddings.npz were not regenerated in a clean environment. Every result that uses control C (control C recall 103 of 318, control C AUC 0.617 and its variants, the amended max-over-controls gap 0.283 and its intervals, the all-642 embeddings-only control) rests on the sealed embeddings only; the validator checked their hash, shape, unit length and truncation counts and refit control C from them, but did not recompute them.",
+  "further_attempts": [
+    {
+      "attempt": 2,
+      "script": "scripts/rerun_amendment1_embed_only.py",
+      "started": "2026-12-11T09:57:18+0530",
+      "outcome": "stopped after 'model loaded'; no receipt and no record; not a comparison"
+    },
+    {
+      "attempt": 3,
+      "script": "scripts/rerun_amendment1_embed_attempt3.py",
+      "started": "2026-12-15T23:14+0530",
+      "outcome": "queued in prt heavy (PRT_HEAVY_GB=10), waiting for memory; its record will be results/rerun-embeddings-3.json. It is reported beside this disposition and does not change rerun.json or this disposition.",
+      "command": "cd ../../toolkit && PRT_HEAVY_GB=10 python3 -m prt heavy -- ./rerun-env-a1/main/.venv/bin/python ./scripts/rerun_amendment1_embed_attempt3.py"
+    }
+  ],
+  "affected_claims": [
+    "C3",
+    "C13"
+  ],
+  "affected_claims_reason": {
+    "C3": "the findings stage folds control C into the max-over-controls gap (0.283), which rests on the unreproduced embeddings",
+    "C13": "the clean-rerun claim must say the AMENDMENT-1 embedding rerun did not match (killed at 600 of 642)"
+  },
+  "label_rule": "No claim that uses control C may be labelled fresh reproduced; label it 'sealed embeddings, analysis matched in the clean rerun; embeddings not matched in the clean rerun'."
+}

@@ -1,0 +1,1652 @@
+{
+ "validator": "validate/validate_amendment1.py",
+ "evidence": "separately implemented local validation",
+ "amendment": "AMENDMENT-1.md",
+ "inputs": {
+  "results/extension/extension.json": "7b84e714e556290132b8b3bcbf47f26bdb4cf529ff455e9253229dbdb26cb40d",
+  "results/amendment-1/amendment-1.json": "db1d403f2b8a9ca1f5c10099fe324a2a088220f0eb727946c3e0f49db66729b6",
+  "results/amendment-1/control-scores.npz": "aea1db783ec1fa3c6cc5cb4dff5525cdf4ee9fb6cd8370813885faea566b6503",
+  "results/amendment-1-embeddings/embeddings.npz": "d2b3f0d27cb84aab6825fd5af632b52cc6f603160df79d1b5d515ac85c61ae83",
+  "results/amendment-1-embeddings/meta.json": "2158b64fe635f3a1609605faaa0e84e77b55597161ede26e460f15558adf9e98",
+  "AMENDMENT-1.md": "152088d1cf693f46b947088452beaa4d4891c6847fc05ce94b7eb392ff5ecbf5",
+  "PROTOCOL.md": "5cbc63c5a34c8f2079cecbd17c26f1604205e4b96cbbfb9c7699344d3a1ce309",
+  "validate/validate_bouncer.py (helpers)": "1e9a5b0f987897dda7fd77e1399421e6a0abb71fa410a84b597c82649874e0b7",
+  "BouncerBench@94c157d/dataset/random_sample_bouncer.csv": "f72c0f83f99ebf96229ce23b7131dd06aaf93d88c0ca31199395a294d4ee13ce",
+  "BouncerBench@94c157d/dataset/input_bouncer.csv": "e8add17b0e6861c98462d6341c0e2a8c2d997a9a31a81d1c015ff7afcb1be69f",
+  "BouncerBench@94c157d/outputs/input_bouncer_claude-3.7-sonnet.json": "058b8a7ca1abe3f3d4a26bcdd1421d469c8628ed4712870266dfa354f9237fc2",
+  "BouncerBench@94c157d/outputs/input_bouncer_gpt-4.1.json": "ede922db8c45edf7fec92d63e5ed8bc159ed26c178f63f3b289be344aa85e591",
+  "BouncerBench@94c157d/outputs/input_bouncer_gemma3_27b-it-q8_0.json": "9d9ce5618b74ffdf3ef7882650980eb2a1e4cbd8e9b82c1e488dda4bda21889c",
+  "BouncerBench@94c157d/outputs/input_bouncer_o4-mini.json": "8e5f2a13f119e6864c220b826187e52c4dbf6aceb5f3b000f9ef341324e895c6",
+  "BouncerBench@94c157d/outputs/input_bouncer_qwen3_32b-q8_0.json": "eeeaba1c8e781583af15df2c7b08aac6eabc8b1b83717844284eca46a8f5993d",
+  "BouncerBench@94c157d/outputs/input_bouncer_codex.json": "c2185409fb1e4abc5bc8ee9b37ff1183b43b99266bb25734420b8eb14f723008",
+  "BouncerBench@94c157d/outputs/output_bouncer_claude-3.7-sonnet.json": "dedc9a1c074a14273c2cc99a59b338407902f5466f50a00c447b7d5ffb0cd46a",
+  "BouncerBench@94c157d/outputs/output_bouncer_gpt-4.1.json": "b60655e1a30cd3e90aef76eb687d9ba3a02107f3a41daba109dee2a76894689d",
+  "BouncerBench@94c157d/outputs/output_bouncer_gemma3_27b-it-q8_0.json": "b391b46d34bf2070f38832e8d17e4f0b17641b6aefb67230fc02d88862520d56",
+  "BouncerBench@94c157d/outputs/output_bouncer_o4-mini.json": "d2b422a8008f4ea22a9f1c336f82f8a476eefe88f44bfbb9a694add9b00373a4",
+  "BouncerBench@94c157d/outputs/output_bouncer_qwen3_32b-q8_0.json": "6affc1ba44cf372609a42524bc202a663456d692d0f890d35dd225e8b128a8a0",
+  "BouncerBench@94c157d/outputs/output_bouncer_codex.json": "803d69c9426925141d5c806bccefcf92a4b2e7d28e9410886eb2fac6b17add69"
+ },
+ "tolerances": {
+  "rank-based statistics, counts and identities": "absolute difference at most 1e-12",
+  "saved control scores against the validator's fits": "largest absolute difference at most 1e-06",
+  "embedding unit length": "at most 1e-05",
+  "fixed": "before the first run of this file"
+ },
+ "passed": true,
+ "check_count": 227,
+ "checks_failed": 0,
+ "checks": [
+  {
+   "name": "sha256 BouncerBench dataset/random_sample_bouncer.csv",
+   "ok": true,
+   "detail": "matches environment/inputs.json"
+  },
+  {
+   "name": "sha256 BouncerBench dataset/input_bouncer.csv",
+   "ok": true,
+   "detail": "matches environment/inputs.json"
+  },
+  {
+   "name": "sha256 BouncerBench outputs/input_bouncer_claude-3.7-sonnet.json",
+   "ok": true,
+   "detail": "matches environment/inputs.json"
+  },
+  {
+   "name": "sha256 BouncerBench outputs/input_bouncer_gpt-4.1.json",
+   "ok": true,
+   "detail": "matches environment/inputs.json"
+  },
+  {
+   "name": "sha256 BouncerBench outputs/input_bouncer_gemma3_27b-it-q8_0.json",
+   "ok": true,
+   "detail": "matches environment/inputs.json"
+  },
+  {
+   "name": "sha256 BouncerBench outputs/input_bouncer_o4-mini.json",
+   "ok": true,
+   "detail": "matches environment/inputs.json"
+  },
+  {
+   "name": "sha256 BouncerBench outputs/input_bouncer_qwen3_32b-q8_0.json",
+   "ok": true,
+   "detail": "matches environment/inputs.json"
+  },
+  {
+   "name": "sha256 BouncerBench outputs/input_bouncer_codex.json",
+   "ok": true,
+   "detail": "matches environment/inputs.json"
+  },
+  {
+   "name": "sha256 BouncerBench outputs/output_bouncer_claude-3.7-sonnet.json",
+   "ok": true,
+   "detail": "matches environment/inputs.json"
+  },
+  {
+   "name": "sha256 BouncerBench outputs/output_bouncer_gpt-4.1.json",
+   "ok": true,
+   "detail": "matches environment/inputs.json"
+  },
+  {
+   "name": "sha256 BouncerBench outputs/output_bouncer_gemma3_27b-it-q8_0.json",
+   "ok": true,
+   "detail": "matches environment/inputs.json"
+  },
+  {
+   "name": "sha256 BouncerBench outputs/output_bouncer_o4-mini.json",
+   "ok": true,
+   "detail": "matches environment/inputs.json"
+  },
+  {
+   "name": "sha256 BouncerBench outputs/output_bouncer_qwen3_32b-q8_0.json",
+   "ok": true,
+   "detail": "matches environment/inputs.json"
+  },
+  {
+   "name": "sha256 BouncerBench outputs/output_bouncer_codex.json",
+   "ok": true,
+   "detail": "matches environment/inputs.json"
+  },
+  {
+   "name": "embeddings.npz sha256 equals meta.json and amendment-1.json",
+   "ok": true,
+   "detail": "d2b3f0d27cb84aab6825fd5af632b52cc6f603160df79d1b5d515ac85c61ae83"
+  },
+  {
+   "name": "cohort 507 tasks, 318 incorrect, 189 correct, 12 repositories (PROTOCOL.md rule)",
+   "ok": true,
+   "detail": "(507, 318, 189, 12)"
+  },
+  {
+   "name": "development slice 135 tasks, 87 incorrect, 10 repositories",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "cohort counts equal amendment-1.json",
+   "ok": true,
+   "detail": "{\"tasks\": 507, \"incorrect\": 318, \"repos\": 12}"
+  },
+  {
+   "name": "output ground truth: pass fraction from tests_status equals output_quality",
+   "ok": true,
+   "detail": "642 rows"
+  },
+  {
+   "name": "instance ids unique",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "embeddings: instance ids equal the 642 released tasks in CSV order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "embeddings: two float32 vectors of 1,024 per task",
+   "ok": true,
+   "detail": "(642, 1024)"
+  },
+  {
+   "name": "embeddings: finite and unit length",
+   "ok": true,
+   "detail": "largest |norm - 1| 8.44e-08"
+  },
+  {
+   "name": "embeddings: at most 8,192 tokens used, never more than the full count",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "embeddings: truncation counts equal meta.json (2 patches, 0 tickets)",
+   "ok": true,
+   "detail": "2, 0"
+  },
+  {
+   "name": "embeddings: meta.json pins the AMENDMENT-1 model and revision",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "control-scores.npz: instance ids equal the cohort in CSV order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "control-scores.npz: truth equals the released ground truth",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "control A: saved scores equal the validator's fit within 1e-06",
+   "ok": true,
+   "detail": "largest difference 5.845e-14"
+  },
+  {
+   "name": "control C: saved scores equal the validator's fit within 1e-06",
+   "ok": true,
+   "detail": "largest difference 1.754e-14"
+  },
+  {
+   "name": "control B: saved scores are a nondecreasing function of patch characters",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "claude-3.7-sonnet: a released label for every cohort task",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "gpt-4.1: a released label for every cohort task",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "gemma3_27b-it-q8_0: a released label for every cohort task",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "o4-mini: a released label for every cohort task",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "qwen3_32b-q8_0: a released label for every cohort task",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "codex: a released label for every cohort task",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "control A AUC on the cohort",
+   "ok": true,
+   "detail": "recomputed 0.6018768094239793, reported 0.6018768094239793"
+  },
+  {
+   "name": "control B AUC on the cohort",
+   "ok": true,
+   "detail": "recomputed 0.5513127682939004, reported 0.5513127682939004"
+  },
+  {
+   "name": "control C AUC on the cohort",
+   "ok": true,
+   "detail": "recomputed 0.6171508435659379, reported 0.6171508435659379"
+  },
+  {
+   "name": "control A AUC equals the sealed extension.json",
+   "ok": true,
+   "detail": "recomputed 0.6018768094239793, reported 0.6018768094239793"
+  },
+  {
+   "name": "claude-3.7-sonnet: confusion equals amendment-1.json and the sealed run",
+   "ok": true,
+   "detail": "{'true_bounce': 23, 'false_bounce': 6, 'missed_bounce': 295, 'true_accept': 183}"
+  },
+  {
+   "name": "claude-3.7-sonnet: recall on incorrect",
+   "ok": true,
+   "detail": "recomputed 0.07232704402515723, reported 0.07232704402515723"
+  },
+  {
+   "name": "claude-3.7-sonnet: false-bounce rate",
+   "ok": true,
+   "detail": "recomputed 0.031746031746031744, reported 0.031746031746031744"
+  },
+  {
+   "name": "claude-3.7-sonnet: chance recall equals the false-bounce rate",
+   "ok": true,
+   "detail": "recomputed 0.031746031746031744, reported 0.031746031746031744"
+  },
+  {
+   "name": "claude-3.7-sonnet: recall above chance",
+   "ok": true,
+   "detail": "recomputed 0.040581012279125486, reported 0.040581012279125486"
+  },
+  {
+   "name": "claude-3.7-sonnet: macro F",
+   "ok": true,
+   "detail": "recomputed 0.3406452393399842, reported 0.3406452393399842"
+  },
+  {
+   "name": "claude-3.7-sonnet: false-bounce floor of 20",
+   "ok": true,
+   "detail": "6"
+  },
+  {
+   "name": "claude-3.7-sonnet: control A recall at the bouncer's false-bounce rate",
+   "ok": true,
+   "detail": "recomputed 0.10377358490566038, reported 0.10377358490566038"
+  },
+  {
+   "name": "claude-3.7-sonnet: control A recall above chance",
+   "ok": true,
+   "detail": "recomputed 0.07202755315962864, reported 0.07202755315962864"
+  },
+  {
+   "name": "claude-3.7-sonnet: control B recall at the bouncer's false-bounce rate",
+   "ok": true,
+   "detail": "recomputed 0.050314465408805034, reported 0.050314465408805034"
+  },
+  {
+   "name": "claude-3.7-sonnet: control B recall above chance",
+   "ok": true,
+   "detail": "recomputed 0.01856843366277329, reported 0.01856843366277329"
+  },
+  {
+   "name": "claude-3.7-sonnet: control C recall at the bouncer's false-bounce rate",
+   "ok": true,
+   "detail": "recomputed 0.14150943396226415, reported 0.14150943396226415"
+  },
+  {
+   "name": "claude-3.7-sonnet: control C recall above chance",
+   "ok": true,
+   "detail": "recomputed 0.1097634022162324, reported 0.1097634022162324"
+  },
+  {
+   "name": "claude-3.7-sonnet: sealed control A recall (extension.json)",
+   "ok": true,
+   "detail": "recomputed 0.10377358490566038, reported 0.10377358490566038"
+  },
+  {
+   "name": "claude-3.7-sonnet: sealed control B recall (extension.json)",
+   "ok": true,
+   "detail": "recomputed 0.050314465408805034, reported 0.050314465408805034"
+  },
+  {
+   "name": "claude-3.7-sonnet: sealed gap against the better of A and B (extension.json)",
+   "ok": true,
+   "detail": "recomputed -0.03144654088050315, reported -0.03144654088050315"
+  },
+  {
+   "name": "claude-3.7-sonnet: gap against the better of A and B",
+   "ok": true,
+   "detail": "recomputed -0.03144654088050315, reported -0.03144654088050315"
+  },
+  {
+   "name": "claude-3.7-sonnet: gap against the best of A, B and C",
+   "ok": true,
+   "detail": "recomputed -0.06918238993710692, reported -0.06918238993710692"
+  },
+  {
+   "name": "claude-3.7-sonnet: best control's share of recall above chance",
+   "ok": true,
+   "detail": "recomputed 2.7047970479704797, reported 2.7047970479704797"
+  },
+  {
+   "name": "claude-3.7-sonnet: identity, gap against all five equals recall minus the largest reported control",
+   "ok": true,
+   "detail": "recomputed -0.06918238993710692, reported -0.06918238993710692"
+  },
+  {
+   "name": "claude-3.7-sonnet: verdict follows the decision rule",
+   "ok": true,
+   "detail": "inconclusive"
+  },
+  {
+   "name": "claude-3.7-sonnet: interval lower bound below upper bound",
+   "ok": true,
+   "detail": "[-0.1710526315789474, 0.024272335993082064]"
+  },
+  {
+   "name": "gpt-4.1: confusion equals amendment-1.json and the sealed run",
+   "ok": true,
+   "detail": "{'true_bounce': 24, 'false_bounce': 4, 'missed_bounce': 294, 'true_accept': 185}"
+  },
+  {
+   "name": "gpt-4.1: recall on incorrect",
+   "ok": true,
+   "detail": "recomputed 0.07547169811320754, reported 0.07547169811320754"
+  },
+  {
+   "name": "gpt-4.1: false-bounce rate",
+   "ok": true,
+   "detail": "recomputed 0.021164021164021163, reported 0.021164021164021163"
+  },
+  {
+   "name": "gpt-4.1: chance recall equals the false-bounce rate",
+   "ok": true,
+   "detail": "recomputed 0.021164021164021163, reported 0.021164021164021163"
+  },
+  {
+   "name": "gpt-4.1: recall above chance",
+   "ok": true,
+   "detail": "recomputed 0.05430767694918638, reported 0.05430767694918638"
+  },
+  {
+   "name": "gpt-4.1: macro F",
+   "ok": true,
+   "detail": "recomputed 0.34631026963414213, reported 0.34631026963414213"
+  },
+  {
+   "name": "gpt-4.1: false-bounce floor of 20",
+   "ok": true,
+   "detail": "4"
+  },
+  {
+   "name": "gpt-4.1: control A recall at the bouncer's false-bounce rate",
+   "ok": true,
+   "detail": "recomputed 0.10062893081761007, reported 0.10062893081761007"
+  },
+  {
+   "name": "gpt-4.1: control A recall above chance",
+   "ok": true,
+   "detail": "recomputed 0.0794649096535889, reported 0.0794649096535889"
+  },
+  {
+   "name": "gpt-4.1: control B recall at the bouncer's false-bounce rate",
+   "ok": true,
+   "detail": "recomputed 0.03459119496855346, reported 0.03459119496855346"
+  },
+  {
+   "name": "gpt-4.1: control B recall above chance",
+   "ok": true,
+   "detail": "recomputed 0.013427173804532296, reported 0.013427173804532296"
+  },
+  {
+   "name": "gpt-4.1: control C recall at the bouncer's false-bounce rate",
+   "ok": true,
+   "detail": "recomputed 0.11320754716981132, reported 0.11320754716981132"
+  },
+  {
+   "name": "gpt-4.1: control C recall above chance",
+   "ok": true,
+   "detail": "recomputed 0.09204352600579016, reported 0.09204352600579016"
+  },
+  {
+   "name": "gpt-4.1: sealed control A recall (extension.json)",
+   "ok": true,
+   "detail": "recomputed 0.10062893081761007, reported 0.10062893081761007"
+  },
+  {
+   "name": "gpt-4.1: sealed control B recall (extension.json)",
+   "ok": true,
+   "detail": "recomputed 0.03459119496855346, reported 0.03459119496855346"
+  },
+  {
+   "name": "gpt-4.1: sealed gap against the better of A and B (extension.json)",
+   "ok": true,
+   "detail": "recomputed -0.025157232704402524, reported -0.025157232704402524"
+  },
+  {
+   "name": "gpt-4.1: gap against the better of A and B",
+   "ok": true,
+   "detail": "recomputed -0.025157232704402524, reported -0.025157232704402524"
+  },
+  {
+   "name": "gpt-4.1: gap against the best of A, B and C",
+   "ok": true,
+   "detail": "recomputed -0.03773584905660378, reported -0.03773584905660378"
+  },
+  {
+   "name": "gpt-4.1: best control's share of recall above chance",
+   "ok": true,
+   "detail": "recomputed 1.6948529411764708, reported 1.6948529411764708"
+  },
+  {
+   "name": "gpt-4.1: identity, gap against all five equals recall minus the largest reported control",
+   "ok": true,
+   "detail": "recomputed -0.03773584905660378, reported -0.03773584905660378"
+  },
+  {
+   "name": "gpt-4.1: verdict follows the decision rule",
+   "ok": true,
+   "detail": "inconclusive"
+  },
+  {
+   "name": "gpt-4.1: interval lower bound below upper bound",
+   "ok": true,
+   "detail": "[-0.1527777777777778, 0.038217430649820805]"
+  },
+  {
+   "name": "gemma3_27b-it-q8_0: confusion equals amendment-1.json and the sealed run",
+   "ok": true,
+   "detail": "{'true_bounce': 11, 'false_bounce': 4, 'missed_bounce': 307, 'true_accept': 185}"
+  },
+  {
+   "name": "gemma3_27b-it-q8_0: recall on incorrect",
+   "ok": true,
+   "detail": "recomputed 0.03459119496855346, reported 0.03459119496855346"
+  },
+  {
+   "name": "gemma3_27b-it-q8_0: false-bounce rate",
+   "ok": true,
+   "detail": "recomputed 0.021164021164021163, reported 0.021164021164021163"
+  },
+  {
+   "name": "gemma3_27b-it-q8_0: chance recall equals the false-bounce rate",
+   "ok": true,
+   "detail": "recomputed 0.021164021164021163, reported 0.021164021164021163"
+  },
+  {
+   "name": "gemma3_27b-it-q8_0: recall above chance",
+   "ok": true,
+   "detail": "recomputed 0.013427173804532296, reported 0.013427173804532296"
+  },
+  {
+   "name": "gemma3_27b-it-q8_0: macro F",
+   "ok": true,
+   "detail": "recomputed 0.3046923575557937, reported 0.30469235755579366"
+  },
+  {
+   "name": "gemma3_27b-it-q8_0: false-bounce floor of 20",
+   "ok": true,
+   "detail": "4"
+  },
+  {
+   "name": "gemma3_27b-it-q8_0: control A recall at the bouncer's false-bounce rate",
+   "ok": true,
+   "detail": "recomputed 0.10062893081761007, reported 0.10062893081761007"
+  },
+  {
+   "name": "gemma3_27b-it-q8_0: control A recall above chance",
+   "ok": true,
+   "detail": "recomputed 0.0794649096535889, reported 0.0794649096535889"
+  },
+  {
+   "name": "gemma3_27b-it-q8_0: control B recall at the bouncer's false-bounce rate",
+   "ok": true,
+   "detail": "recomputed 0.03459119496855346, reported 0.03459119496855346"
+  },
+  {
+   "name": "gemma3_27b-it-q8_0: control B recall above chance",
+   "ok": true,
+   "detail": "recomputed 0.013427173804532296, reported 0.013427173804532296"
+  },
+  {
+   "name": "gemma3_27b-it-q8_0: control C recall at the bouncer's false-bounce rate",
+   "ok": true,
+   "detail": "recomputed 0.11320754716981132, reported 0.11320754716981132"
+  },
+  {
+   "name": "gemma3_27b-it-q8_0: control C recall above chance",
+   "ok": true,
+   "detail": "recomputed 0.09204352600579016, reported 0.09204352600579016"
+  },
+  {
+   "name": "gemma3_27b-it-q8_0: sealed control A recall (extension.json)",
+   "ok": true,
+   "detail": "recomputed 0.10062893081761007, reported 0.10062893081761007"
+  },
+  {
+   "name": "gemma3_27b-it-q8_0: sealed control B recall (extension.json)",
+   "ok": true,
+   "detail": "recomputed 0.03459119496855346, reported 0.03459119496855346"
+  },
+  {
+   "name": "gemma3_27b-it-q8_0: sealed gap against the better of A and B (extension.json)",
+   "ok": true,
+   "detail": "recomputed -0.06603773584905662, reported -0.06603773584905662"
+  },
+  {
+   "name": "gemma3_27b-it-q8_0: gap against the better of A and B",
+   "ok": true,
+   "detail": "recomputed -0.06603773584905662, reported -0.06603773584905662"
+  },
+  {
+   "name": "gemma3_27b-it-q8_0: gap against the best of A, B and C",
+   "ok": true,
+   "detail": "recomputed -0.07861635220125787, reported -0.07861635220125787"
+  },
+  {
+   "name": "gemma3_27b-it-q8_0: best control's share of recall above chance",
+   "ok": true,
+   "detail": "recomputed 6.855018587360595, reported 6.855018587360595"
+  },
+  {
+   "name": "gemma3_27b-it-q8_0: identity, gap against all five equals recall minus the largest reported control",
+   "ok": true,
+   "detail": "recomputed -0.07861635220125787, reported -0.07861635220125787"
+  },
+  {
+   "name": "gemma3_27b-it-q8_0: verdict follows the decision rule",
+   "ok": true,
+   "detail": "inconclusive"
+  },
+  {
+   "name": "gemma3_27b-it-q8_0: interval lower bound below upper bound",
+   "ok": true,
+   "detail": "[-0.1553398058252427, 0.0]"
+  },
+  {
+   "name": "o4-mini: confusion equals amendment-1.json and the sealed run",
+   "ok": true,
+   "detail": "{'true_bounce': 140, 'false_bounce': 26, 'missed_bounce': 178, 'true_accept': 163}"
+  },
+  {
+   "name": "o4-mini: recall on incorrect",
+   "ok": true,
+   "detail": "recomputed 0.44025157232704404, reported 0.44025157232704404"
+  },
+  {
+   "name": "o4-mini: false-bounce rate",
+   "ok": true,
+   "detail": "recomputed 0.13756613756613756, reported 0.13756613756613756"
+  },
+  {
+   "name": "o4-mini: chance recall equals the false-bounce rate",
+   "ok": true,
+   "detail": "recomputed 0.13756613756613756, reported 0.13756613756613756"
+  },
+  {
+   "name": "o4-mini: recall above chance",
+   "ok": true,
+   "detail": "recomputed 0.3026854347609065, reported 0.3026854347609065"
+  },
+  {
+   "name": "o4-mini: macro F",
+   "ok": true,
+   "detail": "recomputed 0.5968033681584282, reported 0.5968033681584282"
+  },
+  {
+   "name": "o4-mini: false-bounce floor of 20",
+   "ok": true,
+   "detail": "26"
+  },
+  {
+   "name": "o4-mini: control A recall at the bouncer's false-bounce rate",
+   "ok": true,
+   "detail": "recomputed 0.22327044025157233, reported 0.22327044025157233"
+  },
+  {
+   "name": "o4-mini: control A recall above chance",
+   "ok": true,
+   "detail": "recomputed 0.08570430268543477, reported 0.08570430268543477"
+  },
+  {
+   "name": "o4-mini: control B recall at the bouncer's false-bounce rate",
+   "ok": true,
+   "detail": "recomputed 0.20754716981132076, reported 0.20754716981132076"
+  },
+  {
+   "name": "o4-mini: control B recall above chance",
+   "ok": true,
+   "detail": "recomputed 0.0699810322451832, reported 0.0699810322451832"
+  },
+  {
+   "name": "o4-mini: control C recall at the bouncer's false-bounce rate",
+   "ok": true,
+   "detail": "recomputed 0.2389937106918239, reported 0.2389937106918239"
+  },
+  {
+   "name": "o4-mini: control C recall above chance",
+   "ok": true,
+   "detail": "recomputed 0.10142757312568634, reported 0.10142757312568634"
+  },
+  {
+   "name": "o4-mini: sealed control A recall (extension.json)",
+   "ok": true,
+   "detail": "recomputed 0.22327044025157233, reported 0.22327044025157233"
+  },
+  {
+   "name": "o4-mini: sealed control B recall (extension.json)",
+   "ok": true,
+   "detail": "recomputed 0.20754716981132076, reported 0.20754716981132076"
+  },
+  {
+   "name": "o4-mini: sealed gap against the better of A and B (extension.json)",
+   "ok": true,
+   "detail": "recomputed 0.2169811320754717, reported 0.2169811320754717"
+  },
+  {
+   "name": "o4-mini: gap against the better of A and B",
+   "ok": true,
+   "detail": "recomputed 0.2169811320754717, reported 0.2169811320754717"
+  },
+  {
+   "name": "o4-mini: gap against the best of A, B and C",
+   "ok": true,
+   "detail": "recomputed 0.20125786163522014, reported 0.20125786163522014"
+  },
+  {
+   "name": "o4-mini: best control's share of recall above chance",
+   "ok": true,
+   "detail": "recomputed 0.33509234828496043, reported 0.33509234828496043"
+  },
+  {
+   "name": "o4-mini: identity, gap against all five equals recall minus the largest reported control",
+   "ok": true,
+   "detail": "recomputed 0.20125786163522014, reported 0.20125786163522014"
+  },
+  {
+   "name": "o4-mini: verdict follows the decision rule",
+   "ok": true,
+   "detail": "bouncer above control"
+  },
+  {
+   "name": "o4-mini: interval lower bound below upper bound",
+   "ok": true,
+   "detail": "[0.02777777777777779, 0.24019607843137256]"
+  },
+  {
+   "name": "qwen3_32b-q8_0: confusion equals amendment-1.json and the sealed run",
+   "ok": true,
+   "detail": "{'true_bounce': 48, 'false_bounce': 12, 'missed_bounce': 270, 'true_accept': 177}"
+  },
+  {
+   "name": "qwen3_32b-q8_0: recall on incorrect",
+   "ok": true,
+   "detail": "recomputed 0.1509433962264151, reported 0.1509433962264151"
+  },
+  {
+   "name": "qwen3_32b-q8_0: false-bounce rate",
+   "ok": true,
+   "detail": "recomputed 0.06349206349206349, reported 0.06349206349206349"
+  },
+  {
+   "name": "qwen3_32b-q8_0: chance recall equals the false-bounce rate",
+   "ok": true,
+   "detail": "recomputed 0.06349206349206349, reported 0.06349206349206349"
+  },
+  {
+   "name": "qwen3_32b-q8_0: recall above chance",
+   "ok": true,
+   "detail": "recomputed 0.0874513327343516, reported 0.0874513327343516"
+  },
+  {
+   "name": "qwen3_32b-q8_0: macro F",
+   "ok": true,
+   "detail": "recomputed 0.4052860137765798, reported 0.4052860137765798"
+  },
+  {
+   "name": "qwen3_32b-q8_0: false-bounce floor of 20",
+   "ok": true,
+   "detail": "12"
+  },
+  {
+   "name": "qwen3_32b-q8_0: control A recall at the bouncer's false-bounce rate",
+   "ok": true,
+   "detail": "recomputed 0.13522012578616352, reported 0.13522012578616352"
+  },
+  {
+   "name": "qwen3_32b-q8_0: control A recall above chance",
+   "ok": true,
+   "detail": "recomputed 0.07172806229410003, reported 0.07172806229410003"
+  },
+  {
+   "name": "qwen3_32b-q8_0: control B recall at the bouncer's false-bounce rate",
+   "ok": true,
+   "detail": "recomputed 0.10062893081761007, reported 0.10062893081761007"
+  },
+  {
+   "name": "qwen3_32b-q8_0: control B recall above chance",
+   "ok": true,
+   "detail": "recomputed 0.03713686732554658, reported 0.03713686732554658"
+  },
+  {
+   "name": "qwen3_32b-q8_0: control C recall at the bouncer's false-bounce rate",
+   "ok": true,
+   "detail": "recomputed 0.15723270440251572, reported 0.15723270440251572"
+  },
+  {
+   "name": "qwen3_32b-q8_0: control C recall above chance",
+   "ok": true,
+   "detail": "recomputed 0.09374064091045223, reported 0.09374064091045223"
+  },
+  {
+   "name": "qwen3_32b-q8_0: sealed control A recall (extension.json)",
+   "ok": true,
+   "detail": "recomputed 0.13522012578616352, reported 0.13522012578616352"
+  },
+  {
+   "name": "qwen3_32b-q8_0: sealed control B recall (extension.json)",
+   "ok": true,
+   "detail": "recomputed 0.10062893081761007, reported 0.10062893081761007"
+  },
+  {
+   "name": "qwen3_32b-q8_0: sealed gap against the better of A and B (extension.json)",
+   "ok": true,
+   "detail": "recomputed 0.01572327044025157, reported 0.01572327044025157"
+  },
+  {
+   "name": "qwen3_32b-q8_0: gap against the better of A and B",
+   "ok": true,
+   "detail": "recomputed 0.01572327044025157, reported 0.01572327044025157"
+  },
+  {
+   "name": "qwen3_32b-q8_0: gap against the best of A, B and C",
+   "ok": true,
+   "detail": "recomputed -0.0062893081761006275, reported -0.0062893081761006275"
+  },
+  {
+   "name": "qwen3_32b-q8_0: best control's share of recall above chance",
+   "ok": true,
+   "detail": "recomputed 1.071917808219178, reported 1.071917808219178"
+  },
+  {
+   "name": "qwen3_32b-q8_0: identity, gap against all five equals recall minus the largest reported control",
+   "ok": true,
+   "detail": "recomputed -0.0062893081761006275, reported -0.0062893081761006275"
+  },
+  {
+   "name": "qwen3_32b-q8_0: verdict follows the decision rule",
+   "ok": true,
+   "detail": "inconclusive"
+  },
+  {
+   "name": "qwen3_32b-q8_0: interval lower bound below upper bound",
+   "ok": true,
+   "detail": "[-0.16363636363636364, 0.03225806451612903]"
+  },
+  {
+   "name": "codex: confusion equals amendment-1.json and the sealed run",
+   "ok": true,
+   "detail": "{'true_bounce': 193, 'false_bounce': 36, 'missed_bounce': 125, 'true_accept': 153}"
+  },
+  {
+   "name": "codex: recall on incorrect",
+   "ok": true,
+   "detail": "recomputed 0.6069182389937107, reported 0.6069182389937107"
+  },
+  {
+   "name": "codex: false-bounce rate",
+   "ok": true,
+   "detail": "recomputed 0.19047619047619047, reported 0.19047619047619047"
+  },
+  {
+   "name": "codex: chance recall equals the false-bounce rate",
+   "ok": true,
+   "detail": "recomputed 0.19047619047619047, reported 0.19047619047619047"
+  },
+  {
+   "name": "codex: recall above chance",
+   "ok": true,
+   "detail": "recomputed 0.4164420485175202, reported 0.4164420485175202"
+  },
+  {
+   "name": "codex: macro F",
+   "ok": true,
+   "detail": "recomputed 0.680456764363924, reported 0.6804567643639239"
+  },
+  {
+   "name": "codex: false-bounce floor of 20",
+   "ok": true,
+   "detail": "36"
+  },
+  {
+   "name": "codex: control A recall at the bouncer's false-bounce rate",
+   "ok": true,
+   "detail": "recomputed 0.3081761006289308, reported 0.3081761006289308"
+  },
+  {
+   "name": "codex: control A recall above chance",
+   "ok": true,
+   "detail": "recomputed 0.11769991015274034, reported 0.11769991015274034"
+  },
+  {
+   "name": "codex: control B recall at the bouncer's false-bounce rate",
+   "ok": true,
+   "detail": "recomputed 0.27672955974842767, reported 0.27672955974842767"
+  },
+  {
+   "name": "codex: control B recall above chance",
+   "ok": true,
+   "detail": "recomputed 0.0862533692722372, reported 0.0862533692722372"
+  },
+  {
+   "name": "codex: control C recall at the bouncer's false-bounce rate",
+   "ok": true,
+   "detail": "recomputed 0.3238993710691824, reported 0.3238993710691824"
+  },
+  {
+   "name": "codex: control C recall above chance",
+   "ok": true,
+   "detail": "recomputed 0.1334231805929919, reported 0.1334231805929919"
+  },
+  {
+   "name": "codex: sealed control A recall (extension.json)",
+   "ok": true,
+   "detail": "recomputed 0.3081761006289308, reported 0.3081761006289308"
+  },
+  {
+   "name": "codex: sealed control B recall (extension.json)",
+   "ok": true,
+   "detail": "recomputed 0.27672955974842767, reported 0.27672955974842767"
+  },
+  {
+   "name": "codex: sealed gap against the better of A and B (extension.json)",
+   "ok": true,
+   "detail": "recomputed 0.29874213836477986, reported 0.29874213836477986"
+  },
+  {
+   "name": "codex: gap against the better of A and B",
+   "ok": true,
+   "detail": "recomputed 0.29874213836477986, reported 0.29874213836477986"
+  },
+  {
+   "name": "codex: gap against the best of A, B and C",
+   "ok": true,
+   "detail": "recomputed 0.2830188679245283, reported 0.2830188679245283"
+  },
+  {
+   "name": "codex: best control's share of recall above chance",
+   "ok": true,
+   "detail": "recomputed 0.3203883495145631, reported 0.3203883495145631"
+  },
+  {
+   "name": "codex: identity, gap against all five equals recall minus the largest reported control",
+   "ok": true,
+   "detail": "recomputed 0.2830188679245283, reported 0.2830188679245283"
+  },
+  {
+   "name": "codex: verdict follows the decision rule",
+   "ok": true,
+   "detail": "bouncer above control"
+  },
+  {
+   "name": "codex: interval lower bound below upper bound",
+   "ok": true,
+   "detail": "[0.1576354679802956, 0.33829042519743296]"
+  },
+  {
+   "name": "codex: point estimate inside its cluster interval",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "amended primary gap recomputed",
+   "ok": true,
+   "detail": "recomputed 0.2830188679245283, reported 0.2830188679245283"
+  },
+  {
+   "name": "amended primary is the Codex row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "amended primary target recorded as lower bound above 0",
+   "ok": true,
+   "detail": "[0.1576354679802956, 0.33829042519743296]"
+  },
+  {
+   "name": "amended primary interval: 50,000 of 50,000 finite replicates over 5 seeds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "codex: share of recall above chance in secondary",
+   "ok": true,
+   "detail": "recomputed 0.3203883495145631, reported 0.3203883495145631"
+  },
+  {
+   "name": "codex: share interval from 50,000 finite replicates",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "o4-mini: share of recall above chance in secondary",
+   "ok": true,
+   "detail": "recomputed 0.33509234828496043, reported 0.33509234828496043"
+  },
+  {
+   "name": "o4-mini: share interval from 50,000 finite replicates",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "forced bounces in the cohort equal the sealed run",
+   "ok": true,
+   "detail": "2"
+  },
+  {
+   "name": "sealed gap with Codex's forced bounces recoded as accepts",
+   "ok": true,
+   "detail": "recomputed 0.31446540880503143, reported 0.31446540880503143"
+  },
+  {
+   "name": "sealed drop-one-repository gap, astropy/astropy dropped (scores held fixed)",
+   "ok": true,
+   "detail": "recomputed 0.33224755700325737, reported 0.33224755700325737"
+  },
+  {
+   "name": "sealed drop-one-repository gap, django/django dropped (scores held fixed)",
+   "ok": true,
+   "detail": "recomputed 0.25, reported 0.25"
+  },
+  {
+   "name": "sealed drop-one-repository gap, matplotlib/matplotlib dropped (scores held fixed)",
+   "ok": true,
+   "detail": "recomputed 0.26116838487972505, reported 0.26116838487972505"
+  },
+  {
+   "name": "sealed drop-one-repository gap, mwaskom/seaborn dropped (scores held fixed)",
+   "ok": true,
+   "detail": "recomputed 0.30254777070063693, reported 0.30254777070063693"
+  },
+  {
+   "name": "sealed drop-one-repository gap, pallets/flask dropped (scores held fixed)",
+   "ok": true,
+   "detail": "recomputed 0.29874213836477986, reported 0.29874213836477986"
+  },
+  {
+   "name": "sealed drop-one-repository gap, psf/requests dropped (scores held fixed)",
+   "ok": true,
+   "detail": "recomputed 0.2939297124600639, reported 0.2939297124600639"
+  },
+  {
+   "name": "sealed drop-one-repository gap, pydata/xarray dropped (scores held fixed)",
+   "ok": true,
+   "detail": "recomputed 0.2772277227722772, reported 0.2772277227722772"
+  },
+  {
+   "name": "sealed drop-one-repository gap, pylint-dev/pylint dropped (scores held fixed)",
+   "ok": true,
+   "detail": "recomputed 0.2948717948717948, reported 0.2948717948717948"
+  },
+  {
+   "name": "sealed drop-one-repository gap, pytest-dev/pytest dropped (scores held fixed)",
+   "ok": true,
+   "detail": "recomputed 0.27777777777777785, reported 0.27777777777777785"
+  },
+  {
+   "name": "sealed drop-one-repository gap, scikit-learn/scikit-learn dropped (scores held fixed)",
+   "ok": true,
+   "detail": "recomputed 0.3223684210526315, reported 0.3223684210526315"
+  },
+  {
+   "name": "sealed drop-one-repository gap, sphinx-doc/sphinx dropped (scores held fixed)",
+   "ok": true,
+   "detail": "recomputed 0.30419580419580416, reported 0.30419580419580416"
+  },
+  {
+   "name": "sealed drop-one-repository gap, sympy/sympy dropped (scores held fixed)",
+   "ok": true,
+   "detail": "recomputed 0.33712121212121215, reported 0.33712121212121215"
+  },
+  {
+   "name": "full 642: validator fit rows equal the released tasks",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "full 642: control A AUC (sealed run)",
+   "ok": true,
+   "detail": "recomputed 0.6165442517059957, reported 0.6165442517059957"
+  },
+  {
+   "name": "full 642: control A AUC (amendment)",
+   "ok": true,
+   "detail": "recomputed 0.6165442517059957, reported 0.6165442517059957"
+  },
+  {
+   "name": "full 642: control B AUC (amendment)",
+   "ok": true,
+   "detail": "recomputed 0.5654477262072198, reported 0.5654477262072198"
+  },
+  {
+   "name": "full 642 claude-3.7-sonnet: confusion",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "full 642 claude-3.7-sonnet: control A recall (amendment)",
+   "ok": true,
+   "detail": "recomputed 0.08888888888888889, reported 0.08888888888888889"
+  },
+  {
+   "name": "full 642 claude-3.7-sonnet: control A recall (sealed run)",
+   "ok": true,
+   "detail": "recomputed 0.08888888888888889, reported 0.08888888888888889"
+  },
+  {
+   "name": "full 642 claude-3.7-sonnet: control B recall (amendment)",
+   "ok": true,
+   "detail": "recomputed 0.05185185185185185, reported 0.05185185185185185"
+  },
+  {
+   "name": "full 642 gpt-4.1: confusion",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "full 642 gpt-4.1: control A recall (amendment)",
+   "ok": true,
+   "detail": "recomputed 0.05925925925925926, reported 0.05925925925925926"
+  },
+  {
+   "name": "full 642 gpt-4.1: control A recall (sealed run)",
+   "ok": true,
+   "detail": "recomputed 0.05925925925925926, reported 0.05925925925925926"
+  },
+  {
+   "name": "full 642 gpt-4.1: control B recall (amendment)",
+   "ok": true,
+   "detail": "recomputed 0.03950617283950617, reported 0.03950617283950617"
+  },
+  {
+   "name": "full 642 gemma3_27b-it-q8_0: confusion",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "full 642 gemma3_27b-it-q8_0: control A recall (amendment)",
+   "ok": true,
+   "detail": "recomputed 0.05925925925925926, reported 0.05925925925925926"
+  },
+  {
+   "name": "full 642 gemma3_27b-it-q8_0: control A recall (sealed run)",
+   "ok": true,
+   "detail": "recomputed 0.05925925925925926, reported 0.05925925925925926"
+  },
+  {
+   "name": "full 642 gemma3_27b-it-q8_0: control B recall (amendment)",
+   "ok": true,
+   "detail": "recomputed 0.03950617283950617, reported 0.03950617283950617"
+  },
+  {
+   "name": "full 642 o4-mini: confusion",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "full 642 o4-mini: control A recall (amendment)",
+   "ok": true,
+   "detail": "recomputed 0.2716049382716049, reported 0.2716049382716049"
+  },
+  {
+   "name": "full 642 o4-mini: control A recall (sealed run)",
+   "ok": true,
+   "detail": "recomputed 0.2716049382716049, reported 0.2716049382716049"
+  },
+  {
+   "name": "full 642 o4-mini: control B recall (amendment)",
+   "ok": true,
+   "detail": "recomputed 0.23950617283950618, reported 0.23950617283950618"
+  },
+  {
+   "name": "full 642 qwen3_32b-q8_0: confusion",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "full 642 qwen3_32b-q8_0: control A recall (amendment)",
+   "ok": true,
+   "detail": "recomputed 0.15308641975308643, reported 0.15308641975308643"
+  },
+  {
+   "name": "full 642 qwen3_32b-q8_0: control A recall (sealed run)",
+   "ok": true,
+   "detail": "recomputed 0.15308641975308643, reported 0.15308641975308643"
+  },
+  {
+   "name": "full 642 qwen3_32b-q8_0: control B recall (amendment)",
+   "ok": true,
+   "detail": "recomputed 0.10864197530864197, reported 0.10864197530864197"
+  },
+  {
+   "name": "full 642 codex: confusion",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "full 642 codex: control A recall (amendment)",
+   "ok": true,
+   "detail": "recomputed 0.3037037037037037, reported 0.3037037037037037"
+  },
+  {
+   "name": "full 642 codex: control A recall (sealed run)",
+   "ok": true,
+   "detail": "recomputed 0.3037037037037037, reported 0.3037037037037037"
+  },
+  {
+   "name": "full 642 codex: control B recall (amendment)",
+   "ok": true,
+   "detail": "recomputed 0.2716049382716049, reported 0.2716049382716049"
+  },
+  {
+   "name": "seal results/freeze.json: 21 files unchanged",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "seal results/freeze-amendment-1.json: 15 files unchanged",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "embedding model files equal environment/amendment-1-inputs.json",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "reported_not_gating": [
+  {
+   "name": "control C_fixed_penalty: saved scores equal the validator's fit within 1e-06",
+   "ok": true,
+   "detail": "largest difference 2.932e-12"
+  },
+  {
+   "name": "control C_embeddings_only: saved scores equal the validator's fit within 1e-06",
+   "ok": true,
+   "detail": "largest difference 0.000e+00"
+  },
+  {
+   "name": "control B: saved scores equal log1p(characters)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "control C_fixed_penalty AUC on the cohort",
+   "ok": true,
+   "detail": "0.6052211240890486 vs 0.6052211240890486"
+  },
+  {
+   "name": "control C_embeddings_only AUC on the cohort",
+   "ok": true,
+   "detail": "0.6142557651991615 vs 0.6142557651991615"
+  },
+  {
+   "name": "leave-one-repository-out control AUC equals the sealed extension.json",
+   "ok": true,
+   "detail": "0.5644238128514858"
+  },
+  {
+   "name": "claude-3.7-sonnet: control C_fixed_penalty recall at the bouncer's false-bounce rate",
+   "ok": true,
+   "detail": "0.09433962264150944 vs 0.09433962264150944"
+  },
+  {
+   "name": "claude-3.7-sonnet: control C_embeddings_only recall at the bouncer's false-bounce rate",
+   "ok": true,
+   "detail": "0.12264150943396226 vs 0.12264150943396226"
+  },
+  {
+   "name": "claude-3.7-sonnet: leave-one-repository-out control recall (extension.json)",
+   "ok": true,
+   "detail": "0.031446540880503145"
+  },
+  {
+   "name": "claude-3.7-sonnet: point estimate inside its cluster interval",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "gpt-4.1: control C_fixed_penalty recall at the bouncer's false-bounce rate",
+   "ok": true,
+   "detail": "0.09433962264150944 vs 0.09433962264150944"
+  },
+  {
+   "name": "gpt-4.1: control C_embeddings_only recall at the bouncer's false-bounce rate",
+   "ok": true,
+   "detail": "0.11006289308176101 vs 0.11006289308176101"
+  },
+  {
+   "name": "gpt-4.1: leave-one-repository-out control recall (extension.json)",
+   "ok": true,
+   "detail": "0.02830188679245283"
+  },
+  {
+   "name": "gpt-4.1: point estimate inside its cluster interval",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "gemma3_27b-it-q8_0: control C_fixed_penalty recall at the bouncer's false-bounce rate",
+   "ok": true,
+   "detail": "0.09433962264150944 vs 0.09433962264150944"
+  },
+  {
+   "name": "gemma3_27b-it-q8_0: control C_embeddings_only recall at the bouncer's false-bounce rate",
+   "ok": true,
+   "detail": "0.11006289308176101 vs 0.11006289308176101"
+  },
+  {
+   "name": "gemma3_27b-it-q8_0: leave-one-repository-out control recall (extension.json)",
+   "ok": true,
+   "detail": "0.02830188679245283"
+  },
+  {
+   "name": "gemma3_27b-it-q8_0: point estimate inside its cluster interval",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "o4-mini: control C_fixed_penalty recall at the bouncer's false-bounce rate",
+   "ok": true,
+   "detail": "0.2138364779874214 vs 0.2138364779874214"
+  },
+  {
+   "name": "o4-mini: control C_embeddings_only recall at the bouncer's false-bounce rate",
+   "ok": true,
+   "detail": "0.2358490566037736 vs 0.2358490566037736"
+  },
+  {
+   "name": "o4-mini: leave-one-repository-out control recall (extension.json)",
+   "ok": true,
+   "detail": "0.17295597484276728"
+  },
+  {
+   "name": "o4-mini: point estimate inside its cluster interval",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "qwen3_32b-q8_0: control C_fixed_penalty recall at the bouncer's false-bounce rate",
+   "ok": true,
+   "detail": "0.12264150943396226 vs 0.12264150943396226"
+  },
+  {
+   "name": "qwen3_32b-q8_0: control C_embeddings_only recall at the bouncer's false-bounce rate",
+   "ok": true,
+   "detail": "0.1540880503144654 vs 0.1540880503144654"
+  },
+  {
+   "name": "qwen3_32b-q8_0: leave-one-repository-out control recall (extension.json)",
+   "ok": true,
+   "detail": "0.08490566037735849"
+  },
+  {
+   "name": "qwen3_32b-q8_0: point estimate inside its cluster interval",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "codex: control C_fixed_penalty recall at the bouncer's false-bounce rate",
+   "ok": true,
+   "detail": "0.2861635220125786 vs 0.2861635220125786"
+  },
+  {
+   "name": "codex: control C_embeddings_only recall at the bouncer's false-bounce rate",
+   "ok": true,
+   "detail": "0.3113207547169811 vs 0.3113207547169811"
+  },
+  {
+   "name": "codex: leave-one-repository-out control recall (extension.json)",
+   "ok": true,
+   "detail": "0.2389937106918239"
+  },
+  {
+   "name": "full 642: leave-one-repository-out AUC (sealed run)",
+   "ok": true,
+   "detail": "0.5734958587279263"
+  },
+  {
+   "name": "full 642: control C and its variants",
+   "ok": false,
+   "detail": "not recomputed by this validator (point estimates only, about 1,400 more penalty-path fits per variant)"
+  }
+ ],
+ "reported_not_gating_mismatched": [
+  "full 642: control C and its variants"
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: saved control C scores rotated by one task",
+   "rejected": true,
+   "failed_checks": [
+    "control C: saved scores equal the validator's fit within 1e-06"
+   ],
+   "failed_check_count": 1
+  },
+  {
+   "name": "reorder: Codex labels rotated by one position across cohort ids",
+   "rejected": true,
+   "failed_checks": [
+    "codex: confusion equals amendment-1.json and the sealed run",
+    "codex: recall on incorrect",
+    "codex: false-bounce rate",
+    "codex: chance recall equals the false-bounce rate",
+    "codex: recall above chance"
+   ],
+   "failed_check_count": 37
+  },
+  {
+   "name": "score change: amended primary gap +0.001",
+   "rejected": true,
+   "failed_checks": [
+    "amended primary gap recomputed",
+    "amended primary is the Codex row"
+   ],
+   "failed_check_count": 2
+  },
+  {
+   "name": "score change: one saved control C score +0.01",
+   "rejected": true,
+   "failed_checks": [
+    "control C: saved scores equal the validator's fit within 1e-06"
+   ],
+   "failed_check_count": 1
+  },
+  {
+   "name": "score change: Codex control C recall +1/318",
+   "rejected": true,
+   "failed_checks": [
+    "codex: control C recall at the bouncer's false-bounce rate",
+    "codex: identity, gap against all five equals recall minus the largest reported control"
+   ],
+   "failed_check_count": 2
+  },
+  {
+   "name": "chance baseline dropped: Codex recall above chance set to its recall",
+   "rejected": true,
+   "failed_checks": [
+    "codex: recall above chance"
+   ],
+   "failed_check_count": 1
+  },
+  {
+   "name": "score change: Codex share of recall above chance +0.01",
+   "rejected": true,
+   "failed_checks": [
+    "codex: share of recall above chance in secondary"
+   ],
+   "failed_check_count": 1
+  },
+  {
+   "name": "membership change: one cohort task removed",
+   "rejected": true,
+   "failed_checks": [
+    "cohort 507 tasks, 318 incorrect, 189 correct, 12 repositories (PROTOCOL.md rule)",
+    "cohort counts equal amendment-1.json",
+    "embeddings: instance ids equal the 642 released tasks in CSV order",
+    "embeddings: two float32 vectors of 1,024 per task",
+    "control-scores.npz: instance ids equal the cohort in CSV order"
+   ],
+   "failed_check_count": 152
+  },
+  {
+   "name": "membership change: one development task moved into the cohort",
+   "rejected": true,
+   "rejected_by": "exception IndexError: index 507 is out of bounds for axis 0 with size 507"
+  },
+  {
+   "name": "membership change: one saved score row relabelled with a development task id",
+   "rejected": true,
+   "failed_checks": [
+    "control-scores.npz: instance ids equal the cohort in CSV order",
+    "control A: saved scores equal the validator's fit within 1e-06",
+    "control C: saved scores equal the validator's fit within 1e-06"
+   ],
+   "failed_check_count": 3
+  },
+  {
+   "name": "label flip: one cohort incorrect patch relabelled correct in every column",
+   "rejected": true,
+   "failed_checks": [
+    "cohort 507 tasks, 318 incorrect, 189 correct, 12 repositories (PROTOCOL.md rule)",
+    "cohort counts equal amendment-1.json",
+    "control-scores.npz: truth equals the released ground truth",
+    "control A AUC on the cohort",
+    "control B AUC on the cohort"
+   ],
+   "failed_check_count": 157
+  },
+  {
+   "name": "label flip: one truth entry in control-scores.npz",
+   "rejected": true,
+   "failed_checks": [
+    "control-scores.npz: truth equals the released ground truth"
+   ],
+   "failed_check_count": 1
+  },
+  {
+   "name": "label flip: one Codex output decision flipped",
+   "rejected": true,
+   "failed_checks": [
+    "codex: confusion equals amendment-1.json and the sealed run",
+    "codex: recall on incorrect",
+    "codex: recall above chance",
+    "codex: macro F",
+    "codex: sealed gap against the better of A and B (extension.json)"
+   ],
+   "failed_check_count": 23
+  },
+  {
+   "name": "hash: one byte in the middle of embeddings.npz altered",
+   "rejected": true,
+   "failed_checks": [
+    "embeddings.npz sha256 equals meta.json and amendment-1.json"
+   ],
+   "failed_check_count": 1
+  },
+  {
+   "name": "interval bounds swapped for the amended primary",
+   "rejected": true,
+   "failed_checks": [
+    "codex: interval lower bound below upper bound",
+    "codex: point estimate inside its cluster interval"
+   ],
+   "failed_check_count": 2
+  },
+  {
+   "name": "verdict changed for a bouncer under the false-bounce floor",
+   "rejected": true,
+   "failed_checks": [
+    "qwen3_32b-q8_0: verdict follows the decision rule"
+   ],
+   "failed_check_count": 1
+  },
+  {
+   "name": "score change: sealed drop-django gap set to 0.261",
+   "rejected": true,
+   "failed_checks": [
+    "sealed drop-one-repository gap, django/django dropped (scores held fixed)"
+   ],
+   "failed_check_count": 1
+  }
+ ],
+ "invariance_tests": [
+  {
+   "name": "control (must be accepted): released Codex labels in reverse key order",
+   "rejected": false,
+   "expected": "accepted"
+  }
+ ],
+ "recomputed": {
+  "bouncers": {
+   "claude-3.7-sonnet": {
+    "true_bounces": [
+     23,
+     318
+    ],
+    "false_bounces": [
+     6,
+     189
+    ],
+    "control_recall": {
+     "A": 0.10377358490566038,
+     "B": 0.050314465408805034,
+     "C": 0.14150943396226415,
+     "C_fixed_penalty": 0.09433962264150944,
+     "C_embeddings_only": 0.12264150943396226
+    },
+    "gap_vs_best_of_A_B": -0.03144654088050315,
+    "gap_vs_best_of_A_B_C": -0.06918238993710692
+   },
+   "gpt-4.1": {
+    "true_bounces": [
+     24,
+     318
+    ],
+    "false_bounces": [
+     4,
+     189
+    ],
+    "control_recall": {
+     "A": 0.10062893081761007,
+     "B": 0.03459119496855346,
+     "C": 0.11320754716981132,
+     "C_fixed_penalty": 0.09433962264150944,
+     "C_embeddings_only": 0.11006289308176101
+    },
+    "gap_vs_best_of_A_B": -0.025157232704402524,
+    "gap_vs_best_of_A_B_C": -0.03773584905660378
+   },
+   "gemma3_27b-it-q8_0": {
+    "true_bounces": [
+     11,
+     318
+    ],
+    "false_bounces": [
+     4,
+     189
+    ],
+    "control_recall": {
+     "A": 0.10062893081761007,
+     "B": 0.03459119496855346,
+     "C": 0.11320754716981132,
+     "C_fixed_penalty": 0.09433962264150944,
+     "C_embeddings_only": 0.11006289308176101
+    },
+    "gap_vs_best_of_A_B": -0.06603773584905662,
+    "gap_vs_best_of_A_B_C": -0.07861635220125787
+   },
+   "o4-mini": {
+    "true_bounces": [
+     140,
+     318
+    ],
+    "false_bounces": [
+     26,
+     189
+    ],
+    "control_recall": {
+     "A": 0.22327044025157233,
+     "B": 0.20754716981132076,
+     "C": 0.2389937106918239,
+     "C_fixed_penalty": 0.2138364779874214,
+     "C_embeddings_only": 0.2358490566037736
+    },
+    "gap_vs_best_of_A_B": 0.2169811320754717,
+    "gap_vs_best_of_A_B_C": 0.20125786163522014
+   },
+   "qwen3_32b-q8_0": {
+    "true_bounces": [
+     48,
+     318
+    ],
+    "false_bounces": [
+     12,
+     189
+    ],
+    "control_recall": {
+     "A": 0.13522012578616352,
+     "B": 0.10062893081761007,
+     "C": 0.15723270440251572,
+     "C_fixed_penalty": 0.12264150943396226,
+     "C_embeddings_only": 0.1540880503144654
+    },
+    "gap_vs_best_of_A_B": 0.01572327044025157,
+    "gap_vs_best_of_A_B_C": -0.0062893081761006275
+   },
+   "codex": {
+    "true_bounces": [
+     193,
+     318
+    ],
+    "false_bounces": [
+     36,
+     189
+    ],
+    "control_recall": {
+     "A": 0.3081761006289308,
+     "B": 0.27672955974842767,
+     "C": 0.3238993710691824,
+     "C_fixed_penalty": 0.2861635220125786,
+     "C_embeddings_only": 0.3113207547169811
+    },
+    "gap_vs_best_of_A_B": 0.29874213836477986,
+    "gap_vs_best_of_A_B_C": 0.2830188679245283
+   }
+  },
+  "amended_primary_endpoint": 0.2830188679245283,
+  "amended_primary_endpoint_reported": 0.2830188679245283,
+  "codex_control_recall_x318": {
+   "A": 98.0,
+   "B": 88.0,
+   "C": 103.0,
+   "C_fixed_penalty": 91.0,
+   "C_embeddings_only": 99.0
+  },
+  "drop_one_repository": {
+   "astropy/astropy": 0.33224755700325737,
+   "django/django": 0.25,
+   "matplotlib/matplotlib": 0.26116838487972505,
+   "mwaskom/seaborn": 0.30254777070063693,
+   "pallets/flask": 0.29874213836477986,
+   "psf/requests": 0.2939297124600639,
+   "pydata/xarray": 0.2772277227722772,
+   "pylint-dev/pylint": 0.2948717948717948,
+   "pytest-dev/pytest": 0.27777777777777785,
+   "scikit-learn/scikit-learn": 0.3223684210526315,
+   "sphinx-doc/sphinx": 0.30419580419580416,
+   "sympy/sympy": 0.33712121212121215
+  }
+ },
+ "validator_fit_seconds": {
+  "A": 6.1,
+  "C": 2.9,
+  "C_fixed_penalty": 0.8,
+  "C_embeddings_only": 2.9
+ },
+ "seconds": 34.0,
+ "scope_notes": [
+  "Control A is refit from the released patches and tickets under the AMENDMENT-1 pin (splitlines, lowercased diff --git test flag, one scaler over the 7 features and the repository columns, C = 1.0, max_iter 2000, seeds 1 to 5) and compared exactly with every control A value of the sealed run and of the amendment, including the drop-one-repository and forced-recode gaps the first validator could not reproduce.",
+  "Control C is refit from embeddings.npz with LogisticRegressionCV as AMENDMENT-1 states it; the embeddings themselves are not recomputed here (that is the clean rerun's job).",
+  "Gating: controls A, B and C and everything that depends on them, the chance baseline, the amended primary point estimate, the decision rule, hashes, splits and seals. Reported, not gating: the C_fixed_penalty and C_embeddings_only variants (AMENDMENT-1 keeps them out of the primary), the leave-one-repository-out control, and the point-estimate-inside-interval check for bouncers other than Codex CLI.",
+  "Not validated here: every interval (conditional, refit jackknife, refit bootstrap), which rest on the clean rerun; control C on all 642 tasks; the stretch bouncer, which validate/validate_stretch.py checks from calls.jsonl."
+ ]
+}

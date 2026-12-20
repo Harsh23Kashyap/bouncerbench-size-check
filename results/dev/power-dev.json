@@ -1,0 +1,44 @@
+{
+ "dev_tasks": 135,
+ "dev_incorrect": 87,
+ "dev_repos": 10,
+ "held_out_tasks": 507,
+ "held_out_incorrect": 318,
+ "held_out_repos": 12,
+ "resamples": 2000,
+ "gaps": {
+  "codex vs features_plus_repo": {
+   "dev_point": 0.5057471264367817,
+   "dev_task_sd": 0.11774165602470156,
+   "dev_cluster_sd": 0.09027080848854521,
+   "projected_held_out_half_width_task": 0.11908282140994049,
+   "projected_held_out_half_width_cluster": 0.09129906040660019
+  },
+  "codex vs patch_length_only": {
+   "dev_point": 0.33333333333333337,
+   "dev_task_sd": 0.07159080320577989,
+   "dev_cluster_sd": 0.07463939995605291,
+   "projected_held_out_half_width_task": 0.07240627591444385,
+   "projected_held_out_half_width_cluster": 0.0754895984582301
+  },
+  "o4-mini vs features_plus_repo": {
+   "dev_point": 0.367816091954023,
+   "dev_task_sd": 0.1357539432088003,
+   "dev_cluster_sd": 0.09434106696995583,
+   "projected_held_out_half_width_task": 0.13730028199567057,
+   "projected_held_out_half_width_cluster": 0.09541568217156356
+  },
+  "o4-mini vs patch_length_only": {
+   "dev_point": 0.20689655172413796,
+   "dev_task_sd": 0.075001791211316,
+   "dev_cluster_sd": 0.06812492396882322,
+   "projected_held_out_half_width_task": 0.07585611762050487,
+   "projected_held_out_half_width_cluster": 0.06890091772484659
+  }
+ },
+ "codex_minus_o4mini_macro_f": {
+  "dev_point": 0.05804002189141022,
+  "dev_task_sd": 0.036052935537617944,
+  "projected_held_out_half_width_task": 0.036463605395778934
+ }
+}

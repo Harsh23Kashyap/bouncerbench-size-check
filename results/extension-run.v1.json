@@ -1,0 +1,40 @@
+{
+ "ran": true,
+ "command": "cd ../../toolkit && python3 -m prt heavy -- python3 -c \"<prt.integrity.run_with_receipt wrapper>\" running: ./environment/.venv/bin/python ./scripts/run_extension.py",
+ "queued": "2026-12-09T01:32:15+0530",
+ "started": "2026-12-09T01:40:16+0530",
+ "finished": "2026-12-09T01:42:00+0530",
+ "exit_code": 0,
+ "outputs": [
+  "results/extension/extension.json",
+  "results/extension/progress.jsonl",
+  "results/receipts/extension.receipt.json.gz",
+  "results/receipts/extension-wrapper.log"
+ ],
+ "receipts": 1,
+ "receipt_files": [
+  "results/receipts/extension.receipt.json.gz"
+ ],
+ "seal_check": "PASS seal before the run",
+ "primary_endpoint": {
+  "model": "codex",
+  "gap": 0.29874213836477986,
+  "interval_cluster_95": [
+   0.16666666666666669,
+   0.38144329896907214
+  ],
+  "verdict": "bouncer above control",
+  "target": "interval lower bound above 0",
+  "target_met": true
+ },
+ "companion_run": {
+  "command": "./environment/.venv/bin/python ./scripts/run_reproduction.py (same heavy and receipt wrapper)",
+  "exit_code": 0,
+  "outputs": [
+   "results/reproduction/reproduction.json",
+   "results/reproduction/progress.jsonl",
+   "results/receipts/reproduction.receipt.json.gz"
+  ],
+  "cells_matched": "48 of 48"
+ }
+}

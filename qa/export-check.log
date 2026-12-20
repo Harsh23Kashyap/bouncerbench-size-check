@@ -1,0 +1,4 @@
+$ python3 website/tools/check_export.py "qa/exports/bouncerbench-case-astropy__astropy-13033.json"
+exit 0
+PASS case card astropy__astropy-13033 matches data b6daf38b2291 and claims C1, C2, C3
+

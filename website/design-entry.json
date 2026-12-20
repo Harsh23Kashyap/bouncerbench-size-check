@@ -1,0 +1,9 @@
+{
+ "slug": "bouncerbench-size-check",
+ "institution": "University of Waterloo",
+ "area": "software engineering: output bouncers for agent-written patches",
+ "accent": "#60352e",
+ "type_pairing": "Zilla Slab headings / Karla text and controls",
+ "archetype": "reviewer's-desk split: question and finding left, one saved patch card right, a full-width length strip of all held-out patches below, inspector further down",
+ "signature": "length strip: every held-out agent patch as one tick ordered by patch length, incorrect above a sill line and correct below, Codex CLI bounces in stamp ink, with a finite sweep of the length-only threshold that stops at Codex CLI's false-bounce count"
+}

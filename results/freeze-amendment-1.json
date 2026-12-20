@@ -1,0 +1,21 @@
+{
+ "label": "amendment-1",
+ "sealed_at": "2026-12-10T01:47:13+0530",
+ "files": {
+  "AMENDMENT-1.md": "152088d1cf693f46b947088452beaa4d4891c6847fc05ce94b7eb392ff5ecbf5",
+  "environment/amendment-1-inputs.json": "fc067000ae0731b68231337e44290f9a9703f1202b4c1d62f46f585bfd5b63fd",
+  "environment/embed/pyproject.toml": "fcbf2da1803f0b695b371cdaf76a03a5833a44837a4b5292e44cf14695db0d9d",
+  "environment/embed/uv.lock": "66780535d436318111d7d6d083dfe6092f82c559fd5041034510528c9659607d",
+  "scripts/amendment1_receipt.py": "f7c6d833e6cd73d1f1820fe5a2ecd9dbe6c2dd57c4449ec86b90376b4e0ccca9",
+  "scripts/diagnose_control_a.py": "fc42d95c5f582c3ca5799bab6d0361d5aee794a5e075b2bb45d699152452d5ba",
+  "scripts/run_amendment1.py": "99f1e9a3593cf3c1167656ca6dfb77f30a10a943e5302c876b999f5a563f1f22",
+  "scripts/run_amendment1_bouncer.py": "a1db58477e690f09d07784d2d8502d100c8ce7ad1da3e67e03a7577823b252eb",
+  "scripts/run_amendment1_bouncer_summary.py": "84f7ffc91103084c55587d1d655ee8c354eb14bf47428b77e6442b99fd065f98",
+  "scripts/run_amendment1_embed.py": "cdaf7bdcb6c950dd7f4f71ed8ddcca6ec3d12561f64bf20f9d8139d7f4818eef",
+  "src/amendguard.py": "886da89bae962c3ab072d97daaf771cd01fc61c63ab83cd8a83b4a30c82512e4",
+  "src/amendment.py": "a9c1952ee7b827c37801776df0211d46d9bc090ea8f1f7aedbf31f8bbbd889a9",
+  "src/embedding.py": "662c14327601b5a92e0ae5f080bb30ddc44bab504e2057e2b158e89aae3f5d1b",
+  "src/local_bouncer.py": "9b627d882346582d3df09f47081529c6105eec84b38d2beba81c5c0ac148ebc8",
+  "tests/test_amendment1.py": "e741a015a4d4951e860fe8dec0126f6519437c3dc34eb40b38b8a5c272ae6438"
+ }
+}

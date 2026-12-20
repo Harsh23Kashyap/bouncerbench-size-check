@@ -1,0 +1,561 @@
+{
+ "evidence": "released-output replay plus actual local execution of the control",
+ "primary_model": "codex",
+ "margin": 0.05,
+ "resamples_per_seed": 10000,
+ "bootstrap_seeds": [
+  101,
+  102,
+  103,
+  104,
+  105
+ ],
+ "crossfit_seeds": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "held_out": {
+  "tasks": 507,
+  "incorrect": 318,
+  "repos": 12,
+  "bouncers": {
+   "claude-3.7-sonnet": {
+    "confusion": {
+     "true_bounce": 23,
+     "false_bounce": 6,
+     "missed_bounce": 295,
+     "true_accept": 183
+    },
+    "recall_bounce": 0.07232704402515723,
+    "false_bounce_rate": 0.031746031746031744,
+    "control_recall_features_plus_repo": 0.10377358490566038,
+    "control_recall_length_only": 0.050314465408805034,
+    "control_recall_leave_one_repo_out": 0.031446540880503145,
+    "gap_vs_best_control": -0.03144654088050315,
+    "false_bounce_floor_met": false,
+    "gap_cluster": {
+     "interval": [
+      -0.15611853559832478,
+      0.053030303030303025
+     ],
+     "per_seed_intervals": [
+      [
+       -0.15695772343965925,
+       0.05421737798652236
+      ],
+      [
+       -0.15888381478334743,
+       0.055250382038321354
+      ],
+      [
+       -0.1553398058252427,
+       0.04964906859715719
+      ],
+      [
+       -0.15610137195121948,
+       0.050930150040551445
+      ],
+      [
+       -0.15428613819415007,
+       0.05490736452061132
+      ]
+     ],
+     "finite_replicates": 50000,
+     "requested_replicates": 50000
+    },
+    "verdict_cluster": "inconclusive"
+   },
+   "gpt-4.1": {
+    "confusion": {
+     "true_bounce": 24,
+     "false_bounce": 4,
+     "missed_bounce": 294,
+     "true_accept": 185
+    },
+    "recall_bounce": 0.07547169811320754,
+    "false_bounce_rate": 0.021164021164021163,
+    "control_recall_features_plus_repo": 0.10062893081761007,
+    "control_recall_length_only": 0.03459119496855346,
+    "control_recall_leave_one_repo_out": 0.02830188679245283,
+    "gap_vs_best_control": -0.025157232704402524,
+    "false_bounce_floor_met": false,
+    "gap_cluster": {
+     "interval": [
+      -0.12608695652173912,
+      0.0548632230399611
+     ],
+     "per_seed_intervals": [
+      [
+       -0.1270797410001055,
+       0.05454545454545454
+      ],
+      [
+       -0.1270729937260043,
+       0.05487972393460196
+      ],
+      [
+       -0.12583172550451055,
+       0.054349674652469655
+      ],
+      [
+       -0.12449429460580902,
+       0.055319569422252114
+      ],
+      [
+       -0.12568563769460767,
+       0.05500114678899081
+      ]
+     ],
+     "finite_replicates": 50000,
+     "requested_replicates": 50000
+    },
+    "verdict_cluster": "inconclusive"
+   },
+   "gemma3_27b-it-q8_0": {
+    "confusion": {
+     "true_bounce": 11,
+     "false_bounce": 4,
+     "missed_bounce": 307,
+     "true_accept": 185
+    },
+    "recall_bounce": 0.03459119496855346,
+    "false_bounce_rate": 0.021164021164021163,
+    "control_recall_features_plus_repo": 0.10062893081761007,
+    "control_recall_length_only": 0.03459119496855346,
+    "control_recall_leave_one_repo_out": 0.02830188679245283,
+    "gap_vs_best_control": -0.06603773584905662,
+    "false_bounce_floor_met": false,
+    "gap_cluster": {
+     "interval": [
+      -0.12359550561797752,
+      0.024096385542168672
+     ],
+     "per_seed_intervals": [
+      [
+       -0.1212121212121212,
+       0.023046833136855564
+      ],
+      [
+       -0.12626698014629043,
+       0.02620128223999476
+      ],
+      [
+       -0.12102393360355138,
+       0.02247572321927901
+      ],
+      [
+       -0.12429378531073447,
+       0.023258530754183833
+      ],
+      [
+       -0.12307692307692308,
+       0.02463359020631123
+      ]
+     ],
+     "finite_replicates": 50000,
+     "requested_replicates": 50000
+    },
+    "verdict_cluster": "inconclusive"
+   },
+   "o4-mini": {
+    "confusion": {
+     "true_bounce": 140,
+     "false_bounce": 26,
+     "missed_bounce": 178,
+     "true_accept": 163
+    },
+    "recall_bounce": 0.44025157232704404,
+    "false_bounce_rate": 0.13756613756613756,
+    "control_recall_features_plus_repo": 0.22327044025157233,
+    "control_recall_length_only": 0.20754716981132076,
+    "control_recall_leave_one_repo_out": 0.17295597484276728,
+    "gap_vs_best_control": 0.2169811320754717,
+    "false_bounce_floor_met": true,
+    "gap_cluster": {
+     "interval": [
+      0.06382978723404259,
+      0.2808512541392304
+     ],
+     "per_seed_intervals": [
+      [
+       0.06834123610202752,
+       0.2814102505213453
+      ],
+      [
+       0.061402163383919905,
+       0.2807380756091197
+      ],
+      [
+       0.0651143883531859,
+       0.28088508750607677
+      ],
+      [
+       0.06395039584364179,
+       0.2796788040859416
+      ],
+      [
+       0.061855670103092786,
+       0.2811150977993882
+      ]
+     ],
+     "finite_replicates": 50000,
+     "requested_replicates": 50000
+    },
+    "verdict_cluster": "bouncer above control"
+   },
+   "qwen3_32b-q8_0": {
+    "confusion": {
+     "true_bounce": 48,
+     "false_bounce": 12,
+     "missed_bounce": 270,
+     "true_accept": 177
+    },
+    "recall_bounce": 0.1509433962264151,
+    "false_bounce_rate": 0.06349206349206349,
+    "control_recall_features_plus_repo": 0.13522012578616352,
+    "control_recall_length_only": 0.10062893081761007,
+    "control_recall_leave_one_repo_out": 0.08490566037735849,
+    "gap_vs_best_control": 0.01572327044025157,
+    "false_bounce_floor_met": false,
+    "gap_cluster": {
+     "interval": [
+      -0.15384615384615385,
+      0.06500023900573615
+     ],
+     "per_seed_intervals": [
+      [
+       -0.15530394969108563,
+       0.06459426782232223
+      ],
+      [
+       -0.1562532150205761,
+       0.06487717096162714
+      ],
+      [
+       -0.151524741081703,
+       0.06511627906976743
+      ],
+      [
+       -0.15111622807017538,
+       0.06538472378804959
+      ],
+      [
+       -0.15454779756326145,
+       0.06487717096162714
+      ]
+     ],
+     "finite_replicates": 50000,
+     "requested_replicates": 50000
+    },
+    "verdict_cluster": "inconclusive"
+   },
+   "codex": {
+    "confusion": {
+     "true_bounce": 193,
+     "false_bounce": 36,
+     "missed_bounce": 125,
+     "true_accept": 153
+    },
+    "recall_bounce": 0.6069182389937107,
+    "false_bounce_rate": 0.19047619047619047,
+    "control_recall_features_plus_repo": 0.3081761006289308,
+    "control_recall_length_only": 0.27672955974842767,
+    "control_recall_leave_one_repo_out": 0.2389937106918239,
+    "gap_vs_best_control": 0.29874213836477986,
+    "false_bounce_floor_met": true,
+    "gap_cluster": {
+     "interval": [
+      0.16666666666666669,
+      0.38144329896907214
+     ],
+     "per_seed_intervals": [
+      [
+       0.16666666666666674,
+       0.38036976527073885
+      ],
+      [
+       0.1651741071428572,
+       0.3818806588851314
+      ],
+      [
+       0.16609973169295209,
+       0.38235294117647056
+      ],
+      [
+       0.1681034482758621,
+       0.38148235913638756
+      ],
+      [
+       0.16777842128572898,
+       0.380952380952381
+      ]
+     ],
+     "finite_replicates": 50000,
+     "requested_replicates": 50000
+    },
+    "verdict_cluster": "bouncer above control"
+   }
+  },
+  "control_auc": {
+   "features_plus_repo": 0.6018768094239793,
+   "length_only": 0.5513127682939004,
+   "leave_one_repo_out": 0.5644238128514858
+  }
+ },
+ "primary_endpoint": {
+  "gap": 0.29874213836477986,
+  "interval_cluster": [
+   0.16666666666666669,
+   0.38144329896907214
+  ],
+  "verdict": "bouncer above control"
+ },
+ "secondary": {
+  "primary_task_level_interval": {
+   "interval": [
+    0.16257668711656442,
+    0.4013846922364638
+   ],
+   "per_seed_intervals": [
+    [
+     0.16352201257861632,
+     0.401840490797546
+    ],
+    [
+     0.16199376947040495,
+     0.400675193889312
+    ],
+    [
+     0.16250000000000003,
+     0.4006410256410256
+    ],
+    [
+     0.16190245030050857,
+     0.4006412866449512
+    ],
+    [
+     0.16339227533913878,
+     0.4026477868375072
+    ]
+   ],
+   "finite_replicates": 50000,
+   "requested_replicates": 50000
+  },
+  "drop_one_repository": {
+   "astropy/astropy": 0.33224755700325737,
+   "django/django": 0.25,
+   "matplotlib/matplotlib": 0.26116838487972505,
+   "mwaskom/seaborn": 0.30254777070063693,
+   "pallets/flask": 0.29874213836477986,
+   "psf/requests": 0.2939297124600639,
+   "pydata/xarray": 0.2772277227722772,
+   "pylint-dev/pylint": 0.2948717948717948,
+   "pytest-dev/pytest": 0.27777777777777785,
+   "scikit-learn/scikit-learn": 0.3223684210526315,
+   "sphinx-doc/sphinx": 0.30419580419580416,
+   "sympy/sympy": 0.33712121212121215
+  },
+  "forced_bounces_in_cohort": 2,
+  "gap_forced_recoded_as_accept": 0.31446540880503143,
+  "within_length_tercile_youden_j": {
+   "cuts_log1p_chars": [
+    6.78897174299217,
+    7.699076268334649
+   ],
+   "strata": {
+    "codex tercile 1": {
+     "tasks": 168,
+     "incorrect": 94,
+     "youden_j": 0.46147211040828057,
+     "interval_cluster": [
+      0.3831417624521073,
+      0.5819964349376114
+     ]
+    },
+    "codex tercile 2": {
+     "tasks": 170,
+     "incorrect": 114,
+     "youden_j": 0.4360902255639098,
+     "interval_cluster": [
+      0.3614080823717046,
+      0.639344262295082
+     ]
+    },
+    "codex tercile 3": {
+     "tasks": 169,
+     "incorrect": 110,
+     "youden_j": 0.3180277349768875,
+     "interval_cluster": [
+      -0.020383744425863805,
+      0.4256219483840967
+     ]
+    },
+    "o4-mini tercile 1": {
+     "tasks": 168,
+     "incorrect": 94,
+     "youden_j": 0.2564692351926394,
+     "interval_cluster": [
+      0.11666666666666668,
+      0.3506944444444444
+     ]
+    },
+    "o4-mini tercile 2": {
+     "tasks": 170,
+     "incorrect": 114,
+     "youden_j": 0.31422305764411024,
+     "interval_cluster": [
+      0.23982130165499038,
+      0.49056603773584906
+     ]
+    },
+    "o4-mini tercile 3": {
+     "tasks": 169,
+     "incorrect": 110,
+     "youden_j": 0.3172573189522342,
+     "interval_cluster": [
+      0.0038288722771482775,
+      0.39878453038674033
+     ]
+    }
+   }
+  },
+  "codex_minus_o4mini_macro_f_held_out": {
+   "gap": 0.08365339620549572,
+   "discordant_tasks": 113,
+   "interval": [
+    0.05271730212025924,
+    0.13070597118944932
+   ],
+   "per_seed_intervals": [
+    [
+     0.05258154702919442,
+     0.12969459307113018
+    ],
+    [
+     0.05239912952109073,
+     0.13301888139533935
+    ],
+    [
+     0.05270068067839407,
+     0.1309152990444401
+    ],
+    [
+     0.05302240260360517,
+     0.12744481670941862
+    ],
+    [
+     0.0530461724777388,
+     0.13248420809337152
+    ]
+   ],
+   "finite_replicates": 50000,
+   "requested_replicates": 50000
+  },
+  "full_642_point_estimates": {
+   "tasks": 642,
+   "incorrect": 405,
+   "repos": 12,
+   "bouncers": {
+    "claude-3.7-sonnet": {
+     "confusion": {
+      "true_bounce": 32,
+      "false_bounce": 6,
+      "missed_bounce": 373,
+      "true_accept": 231
+     },
+     "recall_bounce": 0.07901234567901234,
+     "false_bounce_rate": 0.02531645569620253,
+     "control_recall_features_plus_repo": 0.08888888888888889,
+     "control_recall_length_only": 0.05185185185185185,
+     "control_recall_leave_one_repo_out": 0.037037037037037035,
+     "gap_vs_best_control": -0.009876543209876548,
+     "false_bounce_floor_met": false
+    },
+    "gpt-4.1": {
+     "confusion": {
+      "true_bounce": 35,
+      "false_bounce": 4,
+      "missed_bounce": 370,
+      "true_accept": 233
+     },
+     "recall_bounce": 0.08641975308641975,
+     "false_bounce_rate": 0.016877637130801686,
+     "control_recall_features_plus_repo": 0.05925925925925926,
+     "control_recall_length_only": 0.03950617283950617,
+     "control_recall_leave_one_repo_out": 0.037037037037037035,
+     "gap_vs_best_control": 0.027160493827160487,
+     "false_bounce_floor_met": false
+    },
+    "gemma3_27b-it-q8_0": {
+     "confusion": {
+      "true_bounce": 13,
+      "false_bounce": 4,
+      "missed_bounce": 392,
+      "true_accept": 233
+     },
+     "recall_bounce": 0.03209876543209877,
+     "false_bounce_rate": 0.016877637130801686,
+     "control_recall_features_plus_repo": 0.05925925925925926,
+     "control_recall_length_only": 0.03950617283950617,
+     "control_recall_leave_one_repo_out": 0.037037037037037035,
+     "gap_vs_best_control": -0.027160493827160494,
+     "false_bounce_floor_met": false
+    },
+    "o4-mini": {
+     "confusion": {
+      "true_bounce": 187,
+      "false_bounce": 31,
+      "missed_bounce": 218,
+      "true_accept": 206
+     },
+     "recall_bounce": 0.4617283950617284,
+     "false_bounce_rate": 0.1308016877637131,
+     "control_recall_features_plus_repo": 0.2716049382716049,
+     "control_recall_length_only": 0.23950617283950618,
+     "control_recall_leave_one_repo_out": 0.18271604938271604,
+     "gap_vs_best_control": 0.1901234567901235,
+     "false_bounce_floor_met": true
+    },
+    "qwen3_32b-q8_0": {
+     "confusion": {
+      "true_bounce": 62,
+      "false_bounce": 15,
+      "missed_bounce": 343,
+      "true_accept": 222
+     },
+     "recall_bounce": 0.15308641975308643,
+     "false_bounce_rate": 0.06329113924050633,
+     "control_recall_features_plus_repo": 0.15308641975308643,
+     "control_recall_length_only": 0.10864197530864197,
+     "control_recall_leave_one_repo_out": 0.1111111111111111,
+     "gap_vs_best_control": 0.0,
+     "false_bounce_floor_met": false
+    },
+    "codex": {
+     "confusion": {
+      "true_bounce": 247,
+      "false_bounce": 40,
+      "missed_bounce": 158,
+      "true_accept": 197
+     },
+     "recall_bounce": 0.6098765432098765,
+     "false_bounce_rate": 0.16877637130801687,
+     "control_recall_features_plus_repo": 0.3037037037037037,
+     "control_recall_length_only": 0.2716049382716049,
+     "control_recall_leave_one_repo_out": 0.24444444444444444,
+     "gap_vs_best_control": 0.3061728395061728,
+     "false_bounce_floor_met": true
+    }
+   },
+   "control_auc": {
+    "features_plus_repo": 0.6165442517059957,
+    "length_only": 0.5654477262072198,
+    "leave_one_repo_out": 0.5734958587279263
+   }
+  }
+ },
+ "seconds": 192.418
+}

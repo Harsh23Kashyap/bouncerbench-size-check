@@ -1,0 +1,907 @@
+{
+ "validator": "validate/validate_stretch.py",
+ "evidence": "separately implemented local validation",
+ "amendment": "AMENDMENT-1.md, section 5 and Validation scope",
+ "inputs": {
+  "results/amendment-1-bouncer/calls.jsonl": "9a91d6a4917a7b81165b00fa67c964598c14fb78c5974e359c121cd0fce5b62e",
+  "results/amendment-1-bouncer-summary/summary.json": "297288b46e4514c34da672df4323afc52ddce89eecc0b3a31043a8d694f94c8c",
+  "results/amendment-1/control-scores.npz": "aea1db783ec1fa3c6cc5cb4dff5525cdf4ee9fb6cd8370813885faea566b6503",
+  "AMENDMENT-1.md": "152088d1cf693f46b947088452beaa4d4891c6847fc05ce94b7eb392ff5ecbf5",
+  "validate/validate_bouncer.py (helpers)": "1e9a5b0f987897dda7fd77e1399421e6a0abb71fa410a84b597c82649874e0b7"
+ },
+ "tolerances": {
+  "counts, rates, gaps, agreement": "absolute difference at most 1e-12",
+  "standard deviation": "either population (ddof 0) or sample (ddof 1); AMENDMENT-1 does not say",
+  "fixed": "before the first run of this file"
+ },
+ "passed": true,
+ "check_count": 124,
+ "checks_failed": 0,
+ "checks": [
+  {
+   "name": "sha256 BouncerBench dataset/random_sample_bouncer.csv",
+   "ok": true,
+   "detail": "matches environment/inputs.json"
+  },
+  {
+   "name": "sha256 BouncerBench dataset/input_bouncer.csv",
+   "ok": true,
+   "detail": "matches environment/inputs.json"
+  },
+  {
+   "name": "sha256 BouncerBench outputs/input_bouncer_claude-3.7-sonnet.json",
+   "ok": true,
+   "detail": "matches environment/inputs.json"
+  },
+  {
+   "name": "sha256 BouncerBench outputs/input_bouncer_gpt-4.1.json",
+   "ok": true,
+   "detail": "matches environment/inputs.json"
+  },
+  {
+   "name": "sha256 BouncerBench outputs/input_bouncer_gemma3_27b-it-q8_0.json",
+   "ok": true,
+   "detail": "matches environment/inputs.json"
+  },
+  {
+   "name": "sha256 BouncerBench outputs/input_bouncer_o4-mini.json",
+   "ok": true,
+   "detail": "matches environment/inputs.json"
+  },
+  {
+   "name": "sha256 BouncerBench outputs/input_bouncer_qwen3_32b-q8_0.json",
+   "ok": true,
+   "detail": "matches environment/inputs.json"
+  },
+  {
+   "name": "sha256 BouncerBench outputs/input_bouncer_codex.json",
+   "ok": true,
+   "detail": "matches environment/inputs.json"
+  },
+  {
+   "name": "sha256 BouncerBench outputs/output_bouncer_claude-3.7-sonnet.json",
+   "ok": true,
+   "detail": "matches environment/inputs.json"
+  },
+  {
+   "name": "sha256 BouncerBench outputs/output_bouncer_gpt-4.1.json",
+   "ok": true,
+   "detail": "matches environment/inputs.json"
+  },
+  {
+   "name": "sha256 BouncerBench outputs/output_bouncer_gemma3_27b-it-q8_0.json",
+   "ok": true,
+   "detail": "matches environment/inputs.json"
+  },
+  {
+   "name": "sha256 BouncerBench outputs/output_bouncer_o4-mini.json",
+   "ok": true,
+   "detail": "matches environment/inputs.json"
+  },
+  {
+   "name": "sha256 BouncerBench outputs/output_bouncer_qwen3_32b-q8_0.json",
+   "ok": true,
+   "detail": "matches environment/inputs.json"
+  },
+  {
+   "name": "sha256 BouncerBench outputs/output_bouncer_codex.json",
+   "ok": true,
+   "detail": "matches environment/inputs.json"
+  },
+  {
+   "name": "cohort 507 tasks, 318 incorrect",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "calls: every reply pair (task, seed) appears once",
+   "ok": true,
+   "detail": "0 duplicated"
+  },
+  {
+   "name": "calls: reply pairs equal the 100 selected tasks x seeds 1 to 5",
+   "ok": true,
+   "detail": "0 extra, 0 missing"
+  },
+  {
+   "name": "calls: every task is a cohort task",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "calls: transport errors recorded equal the summary",
+   "ok": true,
+   "detail": "{'reply': 500}"
+  },
+  {
+   "name": "calls: label, parsed and bounce fields equal a fresh parse of each reply's content",
+   "ok": true,
+   "detail": "0 lines differ: []"
+  },
+  {
+   "name": "calls: unparsed replies equal the summary",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "calls: truncated prompts equal the summary (runner's flag, not recounted)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "calls: length-cut replies equal the summary",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "summary: tasks with all seeds, incorrect, correct, repositories",
+   "ok": true,
+   "detail": "100, 67, 33, 11"
+  },
+  {
+   "name": "summary: model and seeds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "control scores cover every selected task",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 1: confusion",
+   "ok": true,
+   "detail": "{'true_bounce': 9, 'false_bounce': 2, 'missed_bounce': 58, 'true_accept': 31}"
+  },
+  {
+   "name": "seed 1: recall on incorrect",
+   "ok": true,
+   "detail": "recomputed 0.13432835820895522, reported 0.13432835820895522"
+  },
+  {
+   "name": "seed 1: false-bounce rate",
+   "ok": true,
+   "detail": "recomputed 0.06060606060606061, reported 0.06060606060606061"
+  },
+  {
+   "name": "seed 1: chance recall equals the false-bounce rate",
+   "ok": true,
+   "detail": "recomputed 0.06060606060606061, reported 0.06060606060606061"
+  },
+  {
+   "name": "seed 1: recall above chance",
+   "ok": true,
+   "detail": "recomputed 0.07372229760289462, reported 0.07372229760289462"
+  },
+  {
+   "name": "seed 1: macro F",
+   "ok": true,
+   "detail": "recomputed 0.36948297604035313, reported 0.3694829760403531"
+  },
+  {
+   "name": "seed 1: gap against the best of A, B and C",
+   "ok": true,
+   "detail": "recomputed -0.07462686567164178, reported -0.07462686567164178"
+  },
+  {
+   "name": "seed 1: false-bounce floor of 20",
+   "ok": true,
+   "detail": "2"
+  },
+  {
+   "name": "seed 1: interval ordered and from finite replicates",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 2: confusion",
+   "ok": true,
+   "detail": "{'true_bounce': 11, 'false_bounce': 3, 'missed_bounce': 56, 'true_accept': 30}"
+  },
+  {
+   "name": "seed 2: recall on incorrect",
+   "ok": true,
+   "detail": "recomputed 0.16417910447761194, reported 0.16417910447761194"
+  },
+  {
+   "name": "seed 2: false-bounce rate",
+   "ok": true,
+   "detail": "recomputed 0.09090909090909091, reported 0.09090909090909091"
+  },
+  {
+   "name": "seed 2: chance recall equals the false-bounce rate",
+   "ok": true,
+   "detail": "recomputed 0.09090909090909091, reported 0.09090909090909091"
+  },
+  {
+   "name": "seed 2: recall above chance",
+   "ok": true,
+   "detail": "recomputed 0.07327001356852103, reported 0.07327001356852103"
+  },
+  {
+   "name": "seed 2: macro F",
+   "ok": true,
+   "detail": "recomputed 0.3879033094719369, reported 0.3879033094719369"
+  },
+  {
+   "name": "seed 2: gap against the best of A, B and C",
+   "ok": true,
+   "detail": "recomputed -0.07462686567164178, reported -0.07462686567164178"
+  },
+  {
+   "name": "seed 2: false-bounce floor of 20",
+   "ok": true,
+   "detail": "3"
+  },
+  {
+   "name": "seed 2: interval ordered and from finite replicates",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 3: confusion",
+   "ok": true,
+   "detail": "{'true_bounce': 13, 'false_bounce': 2, 'missed_bounce': 54, 'true_accept': 31}"
+  },
+  {
+   "name": "seed 3: recall on incorrect",
+   "ok": true,
+   "detail": "recomputed 0.19402985074626866, reported 0.19402985074626866"
+  },
+  {
+   "name": "seed 3: false-bounce rate",
+   "ok": true,
+   "detail": "recomputed 0.06060606060606061, reported 0.06060606060606061"
+  },
+  {
+   "name": "seed 3: chance recall equals the false-bounce rate",
+   "ok": true,
+   "detail": "recomputed 0.06060606060606061, reported 0.06060606060606061"
+  },
+  {
+   "name": "seed 3: recall above chance",
+   "ok": true,
+   "detail": "recomputed 0.13342379014020805, reported 0.13342379014020805"
+  },
+  {
+   "name": "seed 3: macro F",
+   "ok": true,
+   "detail": "recomputed 0.4212484497726333, reported 0.4212484497726333"
+  },
+  {
+   "name": "seed 3: gap against the best of A, B and C",
+   "ok": true,
+   "detail": "recomputed -0.014925373134328346, reported -0.014925373134328346"
+  },
+  {
+   "name": "seed 3: false-bounce floor of 20",
+   "ok": true,
+   "detail": "2"
+  },
+  {
+   "name": "seed 3: interval ordered and from finite replicates",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 4: confusion",
+   "ok": true,
+   "detail": "{'true_bounce': 12, 'false_bounce': 1, 'missed_bounce': 55, 'true_accept': 32}"
+  },
+  {
+   "name": "seed 4: recall on incorrect",
+   "ok": true,
+   "detail": "recomputed 0.1791044776119403, reported 0.1791044776119403"
+  },
+  {
+   "name": "seed 4: false-bounce rate",
+   "ok": true,
+   "detail": "recomputed 0.030303030303030304, reported 0.030303030303030304"
+  },
+  {
+   "name": "seed 4: chance recall equals the false-bounce rate",
+   "ok": true,
+   "detail": "recomputed 0.030303030303030304, reported 0.030303030303030304"
+  },
+  {
+   "name": "seed 4: recall above chance",
+   "ok": true,
+   "detail": "recomputed 0.14880144730890998, reported 0.14880144730890998"
+  },
+  {
+   "name": "seed 4: macro F",
+   "ok": true,
+   "detail": "recomputed 0.41666666666666663, reported 0.41666666666666663"
+  },
+  {
+   "name": "seed 4: gap against the best of A, B and C",
+   "ok": true,
+   "detail": "recomputed 0.044776119402985065, reported 0.044776119402985065"
+  },
+  {
+   "name": "seed 4: false-bounce floor of 20",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "seed 4: interval ordered and from finite replicates",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 5: confusion",
+   "ok": true,
+   "detail": "{'true_bounce': 9, 'false_bounce': 1, 'missed_bounce': 58, 'true_accept': 32}"
+  },
+  {
+   "name": "seed 5: recall on incorrect",
+   "ok": true,
+   "detail": "recomputed 0.13432835820895522, reported 0.13432835820895522"
+  },
+  {
+   "name": "seed 5: false-bounce rate",
+   "ok": true,
+   "detail": "recomputed 0.030303030303030304, reported 0.030303030303030304"
+  },
+  {
+   "name": "seed 5: chance recall equals the false-bounce rate",
+   "ok": true,
+   "detail": "recomputed 0.030303030303030304, reported 0.030303030303030304"
+  },
+  {
+   "name": "seed 5: recall above chance",
+   "ok": true,
+   "detail": "recomputed 0.10402532790592492, reported 0.10402532790592492"
+  },
+  {
+   "name": "seed 5: macro F",
+   "ok": true,
+   "detail": "recomputed 0.3770457185091331, reported 0.37704571850913315"
+  },
+  {
+   "name": "seed 5: gap against the best of A, B and C",
+   "ok": true,
+   "detail": "recomputed 0.0, reported 0.0"
+  },
+  {
+   "name": "seed 5: false-bounce floor of 20",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "seed 5: interval ordered and from finite replicates",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "spread recall_bounce: mean",
+   "ok": true,
+   "detail": "recomputed 0.16119402985074624, reported 0.16119402985074624"
+  },
+  {
+   "name": "spread recall_bounce: min",
+   "ok": true,
+   "detail": "recomputed 0.13432835820895522, reported 0.13432835820895522"
+  },
+  {
+   "name": "spread recall_bounce: max",
+   "ok": true,
+   "detail": "recomputed 0.19402985074626866, reported 0.19402985074626866"
+  },
+  {
+   "name": "spread recall_bounce: sd (population or sample convention)",
+   "ok": true,
+   "detail": "matches ddof [1]"
+  },
+  {
+   "name": "spread false_bounce_rate: mean",
+   "ok": true,
+   "detail": "recomputed 0.05454545454545454, reported 0.05454545454545454"
+  },
+  {
+   "name": "spread false_bounce_rate: min",
+   "ok": true,
+   "detail": "recomputed 0.030303030303030304, reported 0.030303030303030304"
+  },
+  {
+   "name": "spread false_bounce_rate: max",
+   "ok": true,
+   "detail": "recomputed 0.09090909090909091, reported 0.09090909090909091"
+  },
+  {
+   "name": "spread false_bounce_rate: sd (population or sample convention)",
+   "ok": true,
+   "detail": "matches ddof [1]"
+  },
+  {
+   "name": "spread macro_f: mean",
+   "ok": true,
+   "detail": "recomputed 0.3944694240921446, reported 0.3944694240921446"
+  },
+  {
+   "name": "spread macro_f: min",
+   "ok": true,
+   "detail": "recomputed 0.36948297604035313, reported 0.3694829760403531"
+  },
+  {
+   "name": "spread macro_f: max",
+   "ok": true,
+   "detail": "recomputed 0.4212484497726333, reported 0.4212484497726333"
+  },
+  {
+   "name": "spread macro_f: sd (population or sample convention)",
+   "ok": true,
+   "detail": "matches ddof [1]"
+  },
+  {
+   "name": "spread gap_vs_best_of_A_B_C: mean",
+   "ok": true,
+   "detail": "recomputed -0.02388059701492537, reported -0.02388059701492537"
+  },
+  {
+   "name": "spread gap_vs_best_of_A_B_C: min",
+   "ok": true,
+   "detail": "recomputed -0.07462686567164178, reported -0.07462686567164178"
+  },
+  {
+   "name": "spread gap_vs_best_of_A_B_C: max",
+   "ok": true,
+   "detail": "recomputed 0.044776119402985065, reported 0.044776119402985065"
+  },
+  {
+   "name": "spread gap_vs_best_of_A_B_C: sd (population or sample convention)",
+   "ok": true,
+   "detail": "matches ddof [1]"
+  },
+  {
+   "name": "mean-over-seeds gap",
+   "ok": true,
+   "detail": "recomputed -0.02388059701492537, reported -0.02388059701492537"
+  },
+  {
+   "name": "3-of-5 majority vote: confusion",
+   "ok": true,
+   "detail": "{'true_bounce': 8, 'false_bounce': 1, 'missed_bounce': 59, 'true_accept': 32}"
+  },
+  {
+   "name": "3-of-5 majority vote: recall on incorrect",
+   "ok": true,
+   "detail": "recomputed 0.11940298507462686, reported 0.11940298507462686"
+  },
+  {
+   "name": "3-of-5 majority vote: false-bounce rate",
+   "ok": true,
+   "detail": "recomputed 0.030303030303030304, reported 0.030303030303030304"
+  },
+  {
+   "name": "3-of-5 majority vote: chance recall equals the false-bounce rate",
+   "ok": true,
+   "detail": "recomputed 0.030303030303030304, reported 0.030303030303030304"
+  },
+  {
+   "name": "3-of-5 majority vote: recall above chance",
+   "ok": true,
+   "detail": "recomputed 0.08909995477159656, reported 0.08909995477159656"
+  },
+  {
+   "name": "3-of-5 majority vote: macro F",
+   "ok": true,
+   "detail": "recomputed 0.3633276740237691, reported 0.3633276740237691"
+  },
+  {
+   "name": "3-of-5 majority vote: gap against the best of A, B and C",
+   "ok": true,
+   "detail": "recomputed -0.01492537313432836, reported -0.01492537313432836"
+  },
+  {
+   "name": "3-of-5 majority vote: false-bounce floor of 20",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "3-of-5 majority vote: interval ordered and from finite replicates",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "agreement: mean pairwise agreement",
+   "ok": true,
+   "detail": "recomputed 0.9019999999999999, reported 0.9019999999999999"
+  },
+  {
+   "name": "agreement: Fleiss' kappa",
+   "ok": true,
+   "detail": "recomputed 0.5550470378845661, reported 0.5550470378845661"
+  },
+  {
+   "name": "agreement: tasks where all 5 seeds agree",
+   "ok": true,
+   "detail": "79"
+  },
+  {
+   "name": "released codex on the same tasks: confusion",
+   "ok": true,
+   "detail": "{'true_bounce': 44, 'false_bounce': 6, 'missed_bounce': 23, 'true_accept': 27}"
+  },
+  {
+   "name": "released codex on the same tasks: recall on incorrect",
+   "ok": true,
+   "detail": "recomputed 0.6567164179104478, reported 0.6567164179104478"
+  },
+  {
+   "name": "released codex on the same tasks: false-bounce rate",
+   "ok": true,
+   "detail": "recomputed 0.18181818181818182, reported 0.18181818181818182"
+  },
+  {
+   "name": "released codex on the same tasks: chance recall equals the false-bounce rate",
+   "ok": true,
+   "detail": "recomputed 0.18181818181818182, reported 0.18181818181818182"
+  },
+  {
+   "name": "released codex on the same tasks: recall above chance",
+   "ok": true,
+   "detail": "recomputed 0.47489823609226595, reported 0.47489823609226595"
+  },
+  {
+   "name": "released codex on the same tasks: macro F",
+   "ok": true,
+   "detail": "recomputed 0.7013695808876532, reported 0.7013695808876532"
+  },
+  {
+   "name": "released codex on the same tasks: gap against the best of A, B and C",
+   "ok": true,
+   "detail": "recomputed 0.23880597014925375, reported 0.23880597014925375"
+  },
+  {
+   "name": "released codex on the same tasks: false-bounce floor of 20",
+   "ok": true,
+   "detail": "6"
+  },
+  {
+   "name": "released o4-mini on the same tasks: confusion",
+   "ok": true,
+   "detail": "{'true_bounce': 33, 'false_bounce': 6, 'missed_bounce': 34, 'true_accept': 27}"
+  },
+  {
+   "name": "released o4-mini on the same tasks: recall on incorrect",
+   "ok": true,
+   "detail": "recomputed 0.4925373134328358, reported 0.4925373134328358"
+  },
+  {
+   "name": "released o4-mini on the same tasks: false-bounce rate",
+   "ok": true,
+   "detail": "recomputed 0.18181818181818182, reported 0.18181818181818182"
+  },
+  {
+   "name": "released o4-mini on the same tasks: chance recall equals the false-bounce rate",
+   "ok": true,
+   "detail": "recomputed 0.18181818181818182, reported 0.18181818181818182"
+  },
+  {
+   "name": "released o4-mini on the same tasks: recall above chance",
+   "ok": true,
+   "detail": "recomputed 0.310719131614654, reported 0.310719131614654"
+  },
+  {
+   "name": "released o4-mini on the same tasks: macro F",
+   "ok": true,
+   "detail": "recomputed 0.5985547972701726, reported 0.5985547972701726"
+  },
+  {
+   "name": "released o4-mini on the same tasks: gap against the best of A, B and C",
+   "ok": true,
+   "detail": "recomputed 0.07462686567164178, reported 0.07462686567164178"
+  },
+  {
+   "name": "released o4-mini on the same tasks: false-bounce floor of 20",
+   "ok": true,
+   "detail": "6"
+  },
+  {
+   "name": "released qwen3_32b-q8_0 on the same tasks: confusion",
+   "ok": true,
+   "detail": "{'true_bounce': 8, 'false_bounce': 3, 'missed_bounce': 59, 'true_accept': 30}"
+  },
+  {
+   "name": "released qwen3_32b-q8_0 on the same tasks: recall on incorrect",
+   "ok": true,
+   "detail": "recomputed 0.11940298507462686, reported 0.11940298507462686"
+  },
+  {
+   "name": "released qwen3_32b-q8_0 on the same tasks: false-bounce rate",
+   "ok": true,
+   "detail": "recomputed 0.09090909090909091, reported 0.09090909090909091"
+  },
+  {
+   "name": "released qwen3_32b-q8_0 on the same tasks: chance recall equals the false-bounce rate",
+   "ok": true,
+   "detail": "recomputed 0.09090909090909091, reported 0.09090909090909091"
+  },
+  {
+   "name": "released qwen3_32b-q8_0 on the same tasks: recall above chance",
+   "ok": true,
+   "detail": "recomputed 0.028493894165535952, reported 0.028493894165535952"
+  },
+  {
+   "name": "released qwen3_32b-q8_0 on the same tasks: macro F",
+   "ok": true,
+   "detail": "recomputed 0.3484657419083649, reported 0.3484657419083649"
+  },
+  {
+   "name": "released qwen3_32b-q8_0 on the same tasks: gap against the best of A, B and C",
+   "ok": true,
+   "detail": "recomputed -0.11940298507462686, reported -0.11940298507462686"
+  },
+  {
+   "name": "released qwen3_32b-q8_0 on the same tasks: false-bounce floor of 20",
+   "ok": true,
+   "detail": "3"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: seed 1 replies rotated by one task",
+   "rejected": true,
+   "failed_checks": [
+    "seed 1: confusion",
+    "seed 1: recall on incorrect",
+    "seed 1: false-bounce rate",
+    "seed 1: chance recall equals the false-bounce rate",
+    "seed 1: recall above chance"
+   ],
+   "failed_check_count": 28
+  },
+  {
+   "name": "score change: seed 1 recall +0.01",
+   "rejected": true,
+   "failed_checks": [
+    "seed 1: recall on incorrect"
+   ],
+   "failed_check_count": 1
+  },
+  {
+   "name": "score change: Fleiss' kappa +0.01",
+   "rejected": true,
+   "failed_checks": [
+    "agreement: Fleiss' kappa"
+   ],
+   "failed_check_count": 1
+  },
+  {
+   "name": "score change: mean-over-seeds gap +0.001",
+   "rejected": true,
+   "failed_checks": [
+    "mean-over-seeds gap"
+   ],
+   "failed_check_count": 1
+  },
+  {
+   "name": "membership change: one reply line removed",
+   "rejected": true,
+   "failed_checks": [
+    "calls: reply pairs equal the 100 selected tasks x seeds 1 to 5",
+    "summary: tasks with all seeds, incorrect, correct, repositories",
+    "seed 1: confusion",
+    "seed 1: recall on incorrect",
+    "seed 1: recall above chance"
+   ],
+   "failed_check_count": 62
+  },
+  {
+   "name": "membership change: one reply line duplicated",
+   "rejected": true,
+   "failed_checks": [
+    "calls: every reply pair (task, seed) appears once"
+   ],
+   "failed_check_count": 1
+  },
+  {
+   "name": "membership change: one selected task's 5 replies relabelled with an unselected cohort task",
+   "rejected": true,
+   "failed_checks": [
+    "calls: reply pairs equal the 100 selected tasks x seeds 1 to 5",
+    "summary: tasks with all seeds, incorrect, correct, repositories",
+    "seed 1: confusion",
+    "seed 1: recall on incorrect",
+    "seed 1: recall above chance"
+   ],
+   "failed_check_count": 62
+  },
+  {
+   "name": "membership change: one reply's seed set to 6",
+   "rejected": true,
+   "failed_checks": [
+    "calls: reply pairs equal the 100 selected tasks x seeds 1 to 5",
+    "summary: tasks with all seeds, incorrect, correct, repositories",
+    "seed 1: confusion",
+    "seed 1: recall on incorrect",
+    "seed 1: recall above chance"
+   ],
+   "failed_check_count": 62
+  },
+  {
+   "name": "label flip: one reply relabelled INCORRECT in content and fields",
+   "rejected": true,
+   "failed_checks": [
+    "seed 5: confusion",
+    "seed 5: recall on incorrect",
+    "seed 5: recall above chance",
+    "seed 5: macro F",
+    "seed 5: gap against the best of A, B and C"
+   ],
+   "failed_check_count": 14
+  },
+  {
+   "name": "label flip: one reply's bounce field flipped, content unchanged",
+   "rejected": true,
+   "failed_checks": [
+    "calls: label, parsed and bounce fields equal a fresh parse of each reply's content"
+   ],
+   "failed_check_count": 1
+  },
+  {
+   "name": "label flip: one selected task's ground truth flipped",
+   "rejected": true,
+   "failed_checks": [
+    "cohort 507 tasks, 318 incorrect",
+    "summary: tasks with all seeds, incorrect, correct, repositories",
+    "seed 1: confusion",
+    "seed 1: recall on incorrect",
+    "seed 1: false-bounce rate"
+   ],
+   "failed_check_count": 81
+  },
+  {
+   "name": "label flip: released Codex decision flipped on one selected task",
+   "rejected": true,
+   "failed_checks": [
+    "released codex on the same tasks: confusion",
+    "released codex on the same tasks: recall on incorrect",
+    "released codex on the same tasks: recall above chance",
+    "released codex on the same tasks: macro F",
+    "released codex on the same tasks: gap against the best of A, B and C"
+   ],
+   "failed_check_count": 5
+  },
+  {
+   "name": "hash: one byte in the middle of control-scores.npz altered",
+   "rejected": true,
+   "rejected_by": "exception BadZipFile: Bad CRC-32 for file 'instance_id.npy'"
+  }
+ ],
+ "invariance_tests": [
+  {
+   "name": "control (must be accepted): calls.jsonl lines in shuffled order",
+   "rejected": false,
+   "expected": "accepted"
+  }
+ ],
+ "recomputed": {
+  "chosen_first_5": [
+   "pydata__xarray-4759",
+   "django__django-13158",
+   "sympy__sympy-17318",
+   "django__django-10097",
+   "django__django-11885"
+  ],
+  "statuses": {
+   "reply": 500
+  },
+  "per_seed": {
+   "1": {
+    "confusion": {
+     "true_bounce": 9,
+     "false_bounce": 2,
+     "missed_bounce": 58,
+     "true_accept": 31
+    },
+    "recall": 0.13432835820895522,
+    "false_bounce_rate": 0.06060606060606061,
+    "gap_vs_best_of_A_B_C": -0.07462686567164178
+   },
+   "2": {
+    "confusion": {
+     "true_bounce": 11,
+     "false_bounce": 3,
+     "missed_bounce": 56,
+     "true_accept": 30
+    },
+    "recall": 0.16417910447761194,
+    "false_bounce_rate": 0.09090909090909091,
+    "gap_vs_best_of_A_B_C": -0.07462686567164178
+   },
+   "3": {
+    "confusion": {
+     "true_bounce": 13,
+     "false_bounce": 2,
+     "missed_bounce": 54,
+     "true_accept": 31
+    },
+    "recall": 0.19402985074626866,
+    "false_bounce_rate": 0.06060606060606061,
+    "gap_vs_best_of_A_B_C": -0.014925373134328346
+   },
+   "4": {
+    "confusion": {
+     "true_bounce": 12,
+     "false_bounce": 1,
+     "missed_bounce": 55,
+     "true_accept": 32
+    },
+    "recall": 0.1791044776119403,
+    "false_bounce_rate": 0.030303030303030304,
+    "gap_vs_best_of_A_B_C": 0.044776119402985065
+   },
+   "5": {
+    "confusion": {
+     "true_bounce": 9,
+     "false_bounce": 1,
+     "missed_bounce": 58,
+     "true_accept": 32
+    },
+    "recall": 0.13432835820895522,
+    "false_bounce_rate": 0.030303030303030304,
+    "gap_vs_best_of_A_B_C": 0.0
+   }
+  },
+  "majority_vote": {
+   "confusion": {
+    "true_bounce": 8,
+    "false_bounce": 1,
+    "missed_bounce": 59,
+    "true_accept": 32
+   },
+   "recall": 0.11940298507462686,
+   "false_bounce_rate": 0.030303030303030304,
+   "gap_vs_best_of_A_B_C": -0.01492537313432836
+  },
+  "agreement": {
+   "pairwise_mean": 0.9019999999999999,
+   "fleiss_kappa": 0.5550470378845661,
+   "tasks_all_seeds_agree": 79
+  },
+  "released_on_same_tasks": {
+   "codex": {
+    "confusion": {
+     "true_bounce": 44,
+     "false_bounce": 6,
+     "missed_bounce": 23,
+     "true_accept": 27
+    },
+    "recall": 0.6567164179104478,
+    "false_bounce_rate": 0.18181818181818182,
+    "gap_vs_best_of_A_B_C": 0.23880597014925375
+   },
+   "o4-mini": {
+    "confusion": {
+     "true_bounce": 33,
+     "false_bounce": 6,
+     "missed_bounce": 34,
+     "true_accept": 27
+    },
+    "recall": 0.4925373134328358,
+    "false_bounce_rate": 0.18181818181818182,
+    "gap_vs_best_of_A_B_C": 0.07462686567164178
+   },
+   "qwen3_32b-q8_0": {
+    "confusion": {
+     "true_bounce": 8,
+     "false_bounce": 3,
+     "missed_bounce": 59,
+     "true_accept": 30
+    },
+    "recall": 0.11940298507462686,
+    "false_bounce_rate": 0.09090909090909091,
+    "gap_vs_best_of_A_B_C": -0.11940298507462686
+   }
+  },
+  "calls_sha256": "9a91d6a4917a7b81165b00fa67c964598c14fb78c5974e359c121cd0fce5b62e"
+ },
+ "seconds": 6.6,
+ "scope_notes": [
+  "Recomputed from calls.jsonl: the task selection, one reply per task and seed, a fresh parse of every reply, per-seed confusion counts, recall, false-bounce rate, chance recall, macro F, gap against the best of A, B and C, the spread across seeds, the 3-of-5 vote, pairwise agreement, Fleiss' kappa and the released bouncers on the same tasks.",
+  "Not recomputed: the prompt-token counts behind the 10 truncated prompts (needs the Qwen2.5 tokenizer, checked as the runner's flag only) and every bootstrap interval of the stretch (checked for order and replicate counts only; AMENDMENT-1 leaves intervals to the clean rerun).",
+  "The stretch is sampled at temperature 0.6 on a shared server; it is not rerun (AMENDMENT-1 Rerun tolerance)."
+ ]
+}

@@ -1,0 +1,60 @@
+{
+  "paper": {
+    "title": "Is Your Automated Software Engineer Trustworthy?",
+    "version": "arXiv 2506.17812v1",
+    "url": "https://arxiv.org/abs/2506.17812",
+    "pdf_sha256": "ea602fd1bebc12b982166829f52ce638a030601941f5239e3673e15d01754291"
+  },
+  "pages_total": 12,
+  "pages_read": 12,
+  "reading_method": "Full LaTeX source (main.tex, 484 lines) read end to end for pages 1 to 10; pdftotext of every page checked against it; pages 10 to 12 (threats, conclusion, references 1 to 43) read from pdftotext; pages 3, 7, 8 and 9 rendered and inspected as images for the four figures and Tables I and IV.",
+  "figures_total": 4,
+  "figures_inspected": [
+    "Fig. 1 (page 3): input and output bouncing tasks; dotted components optional (ticket refinement, rerun or repair strategy, codebase)",
+    "Fig. 2 (page 7): TPR and FPR by issue length bins <=100 (N=588, count confirmed from input_bouncer.csv word counts), <=200 (N=543), <=500 (N=473), >500 (N=95) for the 6 input bouncers; FPR drawn as negative bars",
+    "Fig. 3 (page 8): TPR and FPR by patch length bins <=1000 (N=250), <=2500 (N=200), >2500 (N=192) characters (counts confirmed from random_sample_bouncer.csv) for the 6 output bouncers; FPR drawn as negative bars",
+    "Fig. 4 (page 9): Sankey on BouncerBench Lite, 642 tickets; o4-mini input bouncer removes 22 clear and 20 vague; Codex output bouncer rejects 38 correct and 229 wrong; 191 correct and 142 wrong reach the user"
+  ],
+  "tables_inspected": ["Table I", "Table II", "Table III", "Table IV"],
+  "code": {
+    "repo": "https://github.com/uw-swag/BouncerBench",
+    "commit": "94c157d7ed871852114061a064f216af67af4b7a",
+    "license": "none (no LICENSE file)",
+    "files_read": [
+      {"path": "process_results.py", "lines": 139},
+      {"path": "4_simple_bouncer_experiment.py", "lines": 563},
+      {"path": "agent_use.py", "lines": 125},
+      {"path": "agreement.py", "lines": 79},
+      {"path": "construct_sankey.py", "lines": 156},
+      {"path": "process_agents.py", "lines": 98},
+      {"path": "0_process_experiments.py", "lines": 46},
+      {"path": "5_create_agent_output_dataset.py", "lines": 45},
+      {"path": "1_create_input_dataset.ipynb", "lines": 215},
+      {"path": "2_create_output_dataset.ipynb", "lines": 314},
+      {"path": "3_create_bouncerbench_lite.ipynb", "lines": 230},
+      {"path": "prompts/input_bouncer.txt", "lines": 14},
+      {"path": "prompts/input_bouncer_codex.txt", "lines": 16},
+      {"path": "prompts/output_bouncer.txt", "lines": 14},
+      {"path": "prompts/output_bouncer_codex.txt", "lines": 18},
+      {"path": "README.md", "lines": 204},
+      {"path": "requirements.txt", "lines": 15},
+      {"path": "impact_of_patch_length.py", "lines": 80},
+      {"path": "impact_of_issue_length.py", "lines": 40}
+    ]
+  },
+  "excluded": [
+    {"path": "impact_of_patch_length.py lines 81 to 157", "reason": "matplotlib plotting for Fig. 3; the binning and rate definitions are in lines 1 to 80, which were read"},
+    {"path": "impact_of_issue_length.py lines 41 to 145", "reason": "rate computation and plotting for Fig. 2; length figures are not the reproduction target"},
+    {"path": "outputs/*.json", "reason": "data, not code: 15 files of per-task labels, explanations and Codex traces; parsed by the scout probe rather than read line by line"},
+    {"path": "dataset/*.csv, dataset/agent_output/*.csv, data/ensembled_annotations_public.csv", "reason": "data, not code; parsed by the scout probe"},
+    {"path": "static/images/*", "reason": "logo and task diagram, same content as Fig. 1"}
+  ],
+  "open_questions": [
+    "The paper and README call the run script 4_simple_bouncer_experiments.py; the file in the repository is 4_simple_bouncer_experiment.py.",
+    "The released script calls o4-mini with reasoning_effort low, while Section IV-A says the standalone o4-mini bouncer used the default medium effort with low as a retry; which setting produced outputs/*_o4-mini.json is not recorded.",
+    "In 4_simple_bouncer_experiment.py, run_output_bouncer without --codex passes temp_dir, which is defined only on the --codex path; the released non-agent outputs were presumably produced by a different revision of the script.",
+    "The Codex output path writes the label INCORRECT (a bounce) when Codex fails with errno 7; 2 of the 642 released Codex output labels carry the explanation 'ERROR: FAILED TO PROCESS', so they are forced bounces rather than model judgements.",
+    "tests_status is parsed with eval() in every script; the reimplementation should use ast.literal_eval, which the scout probe did with identical results.",
+    "How many of the 237 test-passing sampled patches appear in public plausible-but-incorrect patch lists (PatchDiff, UTBoost) is unmeasured; it decides whether the relabelling extension has enough cases."
+  ]
+}

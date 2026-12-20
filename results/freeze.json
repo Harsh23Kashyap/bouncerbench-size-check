@@ -1,0 +1,27 @@
+{
+ "label": "protocol",
+ "sealed_at": "2026-12-09T01:28:23+0530",
+ "files": {
+  "PROTOCOL.md": "5cbc63c5a34c8f2079cecbd17c26f1604205e4b96cbbfb9c7699344d3a1ce309",
+  "environment/inputs.json": "8b8d2161a13d2115435f5bdd42bc79dc889cdee631a23d3cdeb2391f3474cc62",
+  "environment/pyproject.toml": "57e9c52b5df444ea9978701e971d0ae030ab83892a735e78cdca93b34144674a",
+  "environment/uv.lock": "b8fc5d6b278a12f564ebe0b1b06faec87f3173cc5a5c998be9ffc0c0357cc1d4",
+  "scripts/dev_baseline.py": "06712ba16eae735aa1a2dece667b3a398e04588c25bf52b0a2a6f2a8aa5c6901",
+  "scripts/dev_power_check.py": "432667c029ff90743538cae1144321aa1e7b53f83f97b854e18af17b2e1b38ba",
+  "scripts/run_extension.py": "d3f5d3d00aaa799151eb1a75d7c505857c7ebb5a357f7cad8dda457912b7cc35",
+  "scripts/run_reproduction.py": "0e9cd10929329f8c7f938fd5d3d0a48dafa1c880f5b77c494e2983a8a308c7c0",
+  "src/bootstrap.py": "3f80d9d47778a642c00d395571e7d78aa8776a8cbbb53c0b7e4608786dd2c01e",
+  "src/cohort.py": "e27422fe4f2a6d9a7f7491af7c707cde4e62433bf46c7717152a724f8176f814",
+  "src/control.py": "ca6f67bec1428c0e030b9e927e4e62659f9a8844f818a5b11920da48e3a72748",
+  "src/data.py": "09849c2064d4171a645ae00de2e23a4f5bc092561f609457fdd198c9bd301ccf",
+  "src/features.py": "02972bbb29f9e7303e80654364920481090718bd40b147c2c52f2ef1009a54bd",
+  "src/metrics.py": "b64a28919155eda0c8c15dabaf014fe386d006a9e0eaa0987ea0d78caa37a04e",
+  "src/reported.py": "2a185af1d9268351b726dc2e247c2d896d3762a73aced39a67aa0cc7bff5edf5",
+  "src/runguard.py": "60c7e9d1ed16d71cb8526c321c882ee562e36db7170f1d176c990cbe7f443bcc",
+  "tests/conftest.py": "d0df8eccaf2260fbaad957fe5f794eeb19b1ccfcf8d2a7e622d3dd3fd36c5683",
+  "tests/test_cohort.py": "6b524f7cd63cee5b6a3725d2f67c951af5cfd962e242e68deb8f5beee3658cb7",
+  "tests/test_control.py": "a60862a186c8296f33b4377ce691827ec15308033adeb7a01ca719ec0fed7754",
+  "tests/test_metrics.py": "b8296145070c6878321c33e93764ace88ad3d4281e362119d67b322ad60b6152",
+  "tests/test_runners.py": "d964d2288e24c13de4b41a879e9bd586817222b53d26e185ebc20670bb59ed0c"
+ }
+}

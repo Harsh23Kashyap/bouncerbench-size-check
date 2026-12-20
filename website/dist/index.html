@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="tech">
+  <title>BouncerBench size check: Output bouncers against size and embedding controls</title>
+  <meta name="description" content="BouncerBench Tables II and III re-scored from the released labels, and the recall that size and embedding controls reach at the same false-bounce rate.">
+  <meta property="og:title" content="BouncerBench size check">
+  <meta property="og:description" content="Compare output-bouncer decisions with size and embedding controls at the same false-bounce rate.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://bouncerbench-size-check.pages.dev/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101418" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/zilla-slab-latin-600-normal-BRgn6X7z.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/karla-latin-wght-normal-C3-ma4ov.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+  <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+  <script type="module" crossorigin src="./assets/main-DrNlbqnd.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/main-WlCCQSsS.css">
+  <link rel="canonical" href="https://bouncerbench-size-check.pages.dev/">
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav__row">
+      <a class="skip-link" href="#main">Skip to content</a>
+      <a class="brand" href="#question"><svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18"/><path d="M6 6v6M9 4v8M12 7v5M15 3v9M18 8v4"/><path d="M8 12v5M14 12v7M17 12v4"/></svg>BouncerBench size check</a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-sheet">Menu</button>
+      <div class="nav__sheet" id="nav-sheet">
+        <ul class="nav__links" aria-label="Sections">
+          <li><a href="#paper">Paper</a></li>
+          <li><a href="#study">Study</a></li>
+          <li><a href="#inspect">Inspector</a></li>
+          <li><a href="#methods">Methods</a></li>
+        </ul>
+        <div class="theme" role="group" aria-label="Colour theme">
+          <button type="button" data-theme-choice="system" aria-pressed="true">System</button>
+          <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+          <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero" id="question" data-enter aria-labelledby="hero-h">
+      <div class="wrap">
+        <div class="hero-text split">
+          <div class="hero-words">
+            <p class="hero-source">Mathews and Nagappan's BouncerBench asks if an AI software engineer knows when its own patch is wrong. We re-scored it and added one test.</p>
+            <h1 id="hero-h">BouncerBench output bouncers against size and embedding controls</h1>
+            <div id="hero-findings">
+        <p class="hero__lead">On 507 SWE-bench evaluation tasks from 12 repositories, Codex CLI bounced <strong class="num-codex">193 of 318</strong> incorrect patches (recall 0.607) while bouncing 36 of 189 correct ones.</p>
+        <p class="hero__lead">At that rate the better of two sealed size controls bounced <strong class="num-ctl">98 of 318</strong>, recall 0.308 against 0.607. Codex CLI leads these two controls by 0.299 (95% cluster interval 0.167 to 0.381, control scores held fixed). Above chance, 0.118 against 0.416. <span class="label-tag">Evidence: clean rerun</span></p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="#inspect"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M9 10h6"/><path d="M12 13V7"/><path d="M9 17h6"/></svg>Inspect a patch</a>
+          <a class="link link--tap" href="#paper">Read what the paper measured</a>
+        </div>
+            </div>
+          </div>
+          <div id="hero-card"></div>
+        </div>
+      </div>
+    </section>
+    <section class="load" id="load" aria-label="Loading state">
+      <div class="wrap">
+        <p id="status" class="status" role="status" aria-live="polite" aria-busy="true">Loading the saved results</p>
+        <div id="error" class="load-error" hidden>
+          <h2 class="load-error-title">The saved results did not load</h2>
+          <p id="error-detail">The file with the study's numbers could not be read. Check the connection, then try again.</p>
+          <button id="retry" class="btn btn--primary" type="button">Retry</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="closing" id="contact">
+    <div class="wrap">
+      <div class="close-row">
+        <h2>Inspect the 507 evaluation patches of the study</h2>
+        <p>Pick a patch, read its tests and all six calls, pin one to compare, and export a case card that the bundled checker accepts.</p>
+        <a class="btn btn--primary" href="#inspect">Inspect a patch</a>
+      </div>
+      <div class="foot-row">
+        <div class="foot-cols">
+          <div>
+            <h3>Sections</h3>
+            <ul>
+              <li><a class="link" href="#paper">The paper</a></li>
+              <li><a class="link" href="#study">The study</a></li>
+              <li><a class="link" href="#inspect">The inspector</a></li>
+              <li><a class="link" href="#methods">Methods and sources</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Sources</h3>
+            <ul>
+              <li><a class="link" href="https://arxiv.org/abs/2506.17812">Paper on arXiv</a></li>
+              <li><a class="link" href="https://github.com/uw-swag/BouncerBench">Released outputs</a></li>
+              <li><a class="link" href="https://huggingface.co/datasets/uw-swag/output-bouncer">Output dataset</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="legal">
+          <p>Built by Harsh Kashyap.</p>
+          <p>An independent study of "Is Your Automated Software Engineer Trustworthy?" (BouncerBench) by N. S. Mathews and M. Nagappan; not affiliated with or endorsed by its authors.</p>
+          <p>Fonts: Zilla Slab and Karla, SIL Open Font License 1.1. Icons: Lucide, ISC licence. Scroll section: tasteskill moments kit, MIT licence.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

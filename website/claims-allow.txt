@@ -1,0 +1,3 @@
+# Structural numbers shown on the site that are not study results
+# SIL Open Font License version, in the footer licence line
+1.1

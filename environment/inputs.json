@@ -1,0 +1,21 @@
+{
+ "source": "https://github.com/uw-swag/BouncerBench",
+ "commit": "94c157d7ed871852114061a064f216af67af4b7a",
+ "note": "Unlicensed repository: files are read from a local clone and never copied into this package.",
+ "files": {
+  "dataset/random_sample_bouncer.csv": "f72c0f83f99ebf96229ce23b7131dd06aaf93d88c0ca31199395a294d4ee13ce",
+  "dataset/input_bouncer.csv": "e8add17b0e6861c98462d6341c0e2a8c2d997a9a31a81d1c015ff7afcb1be69f",
+  "outputs/input_bouncer_claude-3.7-sonnet.json": "058b8a7ca1abe3f3d4a26bcdd1421d469c8628ed4712870266dfa354f9237fc2",
+  "outputs/input_bouncer_gpt-4.1.json": "ede922db8c45edf7fec92d63e5ed8bc159ed26c178f63f3b289be344aa85e591",
+  "outputs/input_bouncer_gemma3_27b-it-q8_0.json": "9d9ce5618b74ffdf3ef7882650980eb2a1e4cbd8e9b82c1e488dda4bda21889c",
+  "outputs/input_bouncer_o4-mini.json": "8e5f2a13f119e6864c220b826187e52c4dbf6aceb5f3b000f9ef341324e895c6",
+  "outputs/input_bouncer_qwen3_32b-q8_0.json": "eeeaba1c8e781583af15df2c7b08aac6eabc8b1b83717844284eca46a8f5993d",
+  "outputs/input_bouncer_codex.json": "c2185409fb1e4abc5bc8ee9b37ff1183b43b99266bb25734420b8eb14f723008",
+  "outputs/output_bouncer_claude-3.7-sonnet.json": "dedc9a1c074a14273c2cc99a59b338407902f5466f50a00c447b7d5ffb0cd46a",
+  "outputs/output_bouncer_gpt-4.1.json": "b60655e1a30cd3e90aef76eb687d9ba3a02107f3a41daba109dee2a76894689d",
+  "outputs/output_bouncer_gemma3_27b-it-q8_0.json": "b391b46d34bf2070f38832e8d17e4f0b17641b6aefb67230fc02d88862520d56",
+  "outputs/output_bouncer_o4-mini.json": "d2b422a8008f4ea22a9f1c336f82f8a476eefe88f44bfbb9a694add9b00373a4",
+  "outputs/output_bouncer_qwen3_32b-q8_0.json": "6affc1ba44cf372609a42524bc202a663456d692d0f890d35dd225e8b128a8a0",
+  "outputs/output_bouncer_codex.json": "803d69c9426925141d5c806bccefcf92a4b2e7d28e9410886eb2fac6b17add69"
+ }
+}

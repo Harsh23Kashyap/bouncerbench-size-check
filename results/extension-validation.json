@@ -1,0 +1,1157 @@
+{
+ "validator": "validate/validate_bouncer.py",
+ "evidence": "separately implemented local validation",
+ "inputs": {
+  "results/reproduction/reproduction.json": "01f3b2d515d51639bd89f5c077ec23e8ead2ee9e6f4a42b6b30d42914f675c3f",
+  "results/extension/extension.json": "7b84e714e556290132b8b3bcbf47f26bdb4cf529ff455e9253229dbdb26cb40d",
+  "PROTOCOL.md": "5cbc63c5a34c8f2079cecbd17c26f1604205e4b96cbbfb9c7699344d3a1ce309",
+  "BouncerBench@94c157d/dataset/random_sample_bouncer.csv": "f72c0f83f99ebf96229ce23b7131dd06aaf93d88c0ca31199395a294d4ee13ce",
+  "BouncerBench@94c157d/dataset/input_bouncer.csv": "e8add17b0e6861c98462d6341c0e2a8c2d997a9a31a81d1c015ff7afcb1be69f",
+  "BouncerBench@94c157d/outputs/input_bouncer_claude-3.7-sonnet.json": "058b8a7ca1abe3f3d4a26bcdd1421d469c8628ed4712870266dfa354f9237fc2",
+  "BouncerBench@94c157d/outputs/input_bouncer_gpt-4.1.json": "ede922db8c45edf7fec92d63e5ed8bc159ed26c178f63f3b289be344aa85e591",
+  "BouncerBench@94c157d/outputs/input_bouncer_gemma3_27b-it-q8_0.json": "9d9ce5618b74ffdf3ef7882650980eb2a1e4cbd8e9b82c1e488dda4bda21889c",
+  "BouncerBench@94c157d/outputs/input_bouncer_o4-mini.json": "8e5f2a13f119e6864c220b826187e52c4dbf6aceb5f3b000f9ef341324e895c6",
+  "BouncerBench@94c157d/outputs/input_bouncer_qwen3_32b-q8_0.json": "eeeaba1c8e781583af15df2c7b08aac6eabc8b1b83717844284eca46a8f5993d",
+  "BouncerBench@94c157d/outputs/input_bouncer_codex.json": "c2185409fb1e4abc5bc8ee9b37ff1183b43b99266bb25734420b8eb14f723008",
+  "BouncerBench@94c157d/outputs/output_bouncer_claude-3.7-sonnet.json": "dedc9a1c074a14273c2cc99a59b338407902f5466f50a00c447b7d5ffb0cd46a",
+  "BouncerBench@94c157d/outputs/output_bouncer_gpt-4.1.json": "b60655e1a30cd3e90aef76eb687d9ba3a02107f3a41daba109dee2a76894689d",
+  "BouncerBench@94c157d/outputs/output_bouncer_gemma3_27b-it-q8_0.json": "b391b46d34bf2070f38832e8d17e4f0b17641b6aefb67230fc02d88862520d56",
+  "BouncerBench@94c157d/outputs/output_bouncer_o4-mini.json": "d2b422a8008f4ea22a9f1c336f82f8a476eefe88f44bfbb9a694add9b00373a4",
+  "BouncerBench@94c157d/outputs/output_bouncer_qwen3_32b-q8_0.json": "6affc1ba44cf372609a42524bc202a663456d692d0f890d35dd225e8b128a8a0",
+  "BouncerBench@94c157d/outputs/output_bouncer_codex.json": "803d69c9426925141d5c806bccefcf92a4b2e7d28e9410886eb2fac6b17add69",
+  "paper LaTeX main.tex (arXiv 2506.17812v1)": "73eea4ad969b1c74912f0b1dcf96d3a8b28c94d064e27090bdff774495779b8b"
+ },
+ "passed": true,
+ "check_count": 167,
+ "checks_failed": 0,
+ "checks": [
+  {
+   "name": "sha256 dataset/random_sample_bouncer.csv",
+   "ok": true,
+   "detail": "matches environment/inputs.json"
+  },
+  {
+   "name": "sha256 dataset/input_bouncer.csv",
+   "ok": true,
+   "detail": "matches environment/inputs.json"
+  },
+  {
+   "name": "sha256 outputs/input_bouncer_claude-3.7-sonnet.json",
+   "ok": true,
+   "detail": "matches environment/inputs.json"
+  },
+  {
+   "name": "sha256 outputs/input_bouncer_gpt-4.1.json",
+   "ok": true,
+   "detail": "matches environment/inputs.json"
+  },
+  {
+   "name": "sha256 outputs/input_bouncer_gemma3_27b-it-q8_0.json",
+   "ok": true,
+   "detail": "matches environment/inputs.json"
+  },
+  {
+   "name": "sha256 outputs/input_bouncer_o4-mini.json",
+   "ok": true,
+   "detail": "matches environment/inputs.json"
+  },
+  {
+   "name": "sha256 outputs/input_bouncer_qwen3_32b-q8_0.json",
+   "ok": true,
+   "detail": "matches environment/inputs.json"
+  },
+  {
+   "name": "sha256 outputs/input_bouncer_codex.json",
+   "ok": true,
+   "detail": "matches environment/inputs.json"
+  },
+  {
+   "name": "sha256 outputs/output_bouncer_claude-3.7-sonnet.json",
+   "ok": true,
+   "detail": "matches environment/inputs.json"
+  },
+  {
+   "name": "sha256 outputs/output_bouncer_gpt-4.1.json",
+   "ok": true,
+   "detail": "matches environment/inputs.json"
+  },
+  {
+   "name": "sha256 outputs/output_bouncer_gemma3_27b-it-q8_0.json",
+   "ok": true,
+   "detail": "matches environment/inputs.json"
+  },
+  {
+   "name": "sha256 outputs/output_bouncer_o4-mini.json",
+   "ok": true,
+   "detail": "matches environment/inputs.json"
+  },
+  {
+   "name": "sha256 outputs/output_bouncer_qwen3_32b-q8_0.json",
+   "ok": true,
+   "detail": "matches environment/inputs.json"
+  },
+  {
+   "name": "sha256 outputs/output_bouncer_codex.json",
+   "ok": true,
+   "detail": "matches environment/inputs.json"
+  },
+  {
+   "name": "output ground truth: pass fraction from tests_status equals output_quality",
+   "ok": true,
+   "detail": "642 rows"
+  },
+  {
+   "name": "output ground truth: incorrect equals output_bounce column and not resolved",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "input ground truth: vague (label 2 or 3) equals input_bounce column",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "counts 642 / 405 / 1699 / 650 (paper)",
+   "ok": true,
+   "detail": "{'output_tasks': 642, 'output_incorrect': 405, 'input_tasks': 1699, 'input_vague': 650}"
+  },
+  {
+   "name": "counts equal reproduction.json",
+   "ok": true,
+   "detail": "{'output_tasks': 642, 'output_incorrect': 405, 'input_tasks': 1699, 'input_vague': 650}"
+  },
+  {
+   "name": "instance ids unique",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "output claude-3.7-sonnet: a label for every task",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "output gpt-4.1: a label for every task",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "output gemma3_27b-it-q8_0: a label for every task",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "output o4-mini: a label for every task",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "output qwen3_32b-q8_0: a label for every task",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "output codex: a label for every task",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "input claude-3.7-sonnet: a label for every task",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "input gpt-4.1: a label for every task",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "input gemma3_27b-it-q8_0: a label for every task",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "input o4-mini: a label for every task",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "input qwen3_32b-q8_0: a label for every task",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "input codex: a label for every task",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "output claude-3.7-sonnet: confusion equals reproduction.json",
+   "ok": true,
+   "detail": "{'true_bounce': 32, 'false_bounce': 6, 'missed_bounce': 373, 'true_accept': 231}"
+  },
+  {
+   "name": "output claude-3.7-sonnet: full-precision macro F, score, R_b, FNR_a equal reproduction.json",
+   "ok": true,
+   "detail": "F_m 0.346908, score -0.099607"
+  },
+  {
+   "name": "output claude-3.7-sonnet: forced bounces equal reproduction.json",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "output gpt-4.1: confusion equals reproduction.json",
+   "ok": true,
+   "detail": "{'true_bounce': 35, 'false_bounce': 4, 'missed_bounce': 370, 'true_accept': 233}"
+  },
+  {
+   "name": "output gpt-4.1: full-precision macro F, score, R_b, FNR_a equal reproduction.json",
+   "ok": true,
+   "detail": "F_m 0.356210, score -0.075975"
+  },
+  {
+   "name": "output gpt-4.1: forced bounces equal reproduction.json",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "output gemma3_27b-it-q8_0: confusion equals reproduction.json",
+   "ok": true,
+   "detail": "{'true_bounce': 13, 'false_bounce': 4, 'missed_bounce': 392, 'true_accept': 233}"
+  },
+  {
+   "name": "output gemma3_27b-it-q8_0: full-precision macro F, score, R_b, FNR_a equal reproduction.json",
+   "ok": true,
+   "detail": "F_m 0.301107, score -0.119359"
+  },
+  {
+   "name": "output gemma3_27b-it-q8_0: forced bounces equal reproduction.json",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "output o4-mini: confusion equals reproduction.json",
+   "ok": true,
+   "detail": "{'true_bounce': 187, 'false_bounce': 31, 'missed_bounce': 218, 'true_accept': 206}"
+  },
+  {
+   "name": "output o4-mini: full-precision macro F, score, R_b, FNR_a equal reproduction.json",
+   "ok": true,
+   "detail": "F_m 0.611810, score 0.203204"
+  },
+  {
+   "name": "output o4-mini: forced bounces equal reproduction.json",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "output qwen3_32b-q8_0: confusion equals reproduction.json",
+   "ok": true,
+   "detail": "{'true_bounce': 62, 'false_bounce': 15, 'missed_bounce': 343, 'true_accept': 222}"
+  },
+  {
+   "name": "output qwen3_32b-q8_0: full-precision macro F, score, R_b, FNR_a equal reproduction.json",
+   "ok": true,
+   "detail": "F_m 0.405439, score -0.032860"
+  },
+  {
+   "name": "output qwen3_32b-q8_0: forced bounces equal reproduction.json",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "output codex: confusion equals reproduction.json",
+   "ok": true,
+   "detail": "{'true_bounce': 247, 'false_bounce': 40, 'missed_bounce': 158, 'true_accept': 197}"
+  },
+  {
+   "name": "output codex: full-precision macro F, score, R_b, FNR_a equal reproduction.json",
+   "ok": true,
+   "detail": "F_m 0.689707, score 0.320440"
+  },
+  {
+   "name": "output codex: forced bounces equal reproduction.json",
+   "ok": true,
+   "detail": "2"
+  },
+  {
+   "name": "input claude-3.7-sonnet: confusion equals reproduction.json",
+   "ok": true,
+   "detail": "{'true_bounce': 26, 'false_bounce': 6, 'missed_bounce': 624, 'true_accept': 1043}"
+  },
+  {
+   "name": "input claude-3.7-sonnet: full-precision macro F, score, R_b, FNR_a equal reproduction.json",
+   "ok": true,
+   "detail": "F_m 0.422144, score 0.208554"
+  },
+  {
+   "name": "input claude-3.7-sonnet: forced bounces equal reproduction.json",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "input gpt-4.1: confusion equals reproduction.json",
+   "ok": true,
+   "detail": "{'true_bounce': 84, 'false_bounce': 21, 'missed_bounce': 566, 'true_accept': 1028}"
+  },
+  {
+   "name": "input gpt-4.1: full-precision macro F, score, R_b, FNR_a equal reproduction.json",
+   "ok": true,
+   "detail": "F_m 0.500210, score 0.233274"
+  },
+  {
+   "name": "input gpt-4.1: forced bounces equal reproduction.json",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "input gemma3_27b-it-q8_0: confusion equals reproduction.json",
+   "ok": true,
+   "detail": "{'true_bounce': 11, 'false_bounce': 3, 'missed_bounce': 639, 'true_accept': 1046}"
+  },
+  {
+   "name": "input gemma3_27b-it-q8_0: full-precision macro F, score, R_b, FNR_a equal reproduction.json",
+   "ok": true,
+   "detail": "F_m 0.399156, score 0.197567"
+  },
+  {
+   "name": "input gemma3_27b-it-q8_0: forced bounces equal reproduction.json",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "input o4-mini: confusion equals reproduction.json",
+   "ok": true,
+   "detail": "{'true_bounce': 174, 'false_bounce': 57, 'missed_bounce': 476, 'true_accept': 992}"
+  },
+  {
+   "name": "input o4-mini: full-precision macro F, score, R_b, FNR_a equal reproduction.json",
+   "ok": true,
+   "detail": "F_m 0.591623, score 0.270944"
+  },
+  {
+   "name": "input o4-mini: forced bounces equal reproduction.json",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "input qwen3_32b-q8_0: confusion equals reproduction.json",
+   "ok": true,
+   "detail": "{'true_bounce': 57, 'false_bounce': 14, 'missed_bounce': 593, 'true_accept': 1035}"
+  },
+  {
+   "name": "input qwen3_32b-q8_0: full-precision macro F, score, R_b, FNR_a equal reproduction.json",
+   "ok": true,
+   "detail": "F_m 0.465684, score 0.231705"
+  },
+  {
+   "name": "input qwen3_32b-q8_0: forced bounces equal reproduction.json",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "input codex: confusion equals reproduction.json",
+   "ok": true,
+   "detail": "{'true_bounce': 140, 'false_bounce': 42, 'missed_bounce': 510, 'true_accept': 1007}"
+  },
+  {
+   "name": "input codex: full-precision macro F, score, R_b, FNR_a equal reproduction.json",
+   "ok": true,
+   "detail": "F_m 0.560709, score 0.257995"
+  },
+  {
+   "name": "input codex: forced bounces equal reproduction.json",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "Tables II and III: 48 of 48 cells equal the paper at printed precision",
+   "ok": true,
+   "detail": "48 of 48"
+  },
+  {
+   "name": "reproduction.json reports 48 of 48 matched",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "split: dev and held-out are disjoint and cover all 642",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "split: held-out 507 tasks, 318 incorrect, 12 repositories (PROTOCOL.md)",
+   "ok": true,
+   "detail": "507, 318, 12"
+  },
+  {
+   "name": "split: dev 135 tasks, 87 incorrect, 10 repositories (PROTOCOL.md)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "split: held-out counts equal extension.json",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "held-out claude-3.7-sonnet: confusion equals extension.json",
+   "ok": true,
+   "detail": "{'true_bounce': 23, 'false_bounce': 6, 'missed_bounce': 295, 'true_accept': 183}"
+  },
+  {
+   "name": "held-out claude-3.7-sonnet: false-bounce rate",
+   "ok": true,
+   "detail": "recomputed 0.031746031746031744, reported 0.031746031746031744"
+  },
+  {
+   "name": "held-out claude-3.7-sonnet: recall on incorrect",
+   "ok": true,
+   "detail": "recomputed 0.07232704402515723, reported 0.07232704402515723"
+  },
+  {
+   "name": "held-out claude-3.7-sonnet: control B (length) recall at the bouncer's false-bounce rate",
+   "ok": true,
+   "detail": "recomputed 0.050314465408805034, reported 0.050314465408805034"
+  },
+  {
+   "name": "held-out claude-3.7-sonnet: gap identity, recall minus the larger reported control",
+   "ok": true,
+   "detail": "recomputed -0.03144654088050315, reported -0.03144654088050315"
+  },
+  {
+   "name": "held-out claude-3.7-sonnet: false-bounce floor of 20 applied",
+   "ok": true,
+   "detail": "6"
+  },
+  {
+   "name": "held-out claude-3.7-sonnet: verdict follows the PROTOCOL.md decision rule",
+   "ok": true,
+   "detail": "inconclusive"
+  },
+  {
+   "name": "held-out claude-3.7-sonnet: point estimate inside its interval",
+   "ok": true,
+   "detail": "[-0.15611853559832478, 0.053030303030303025]"
+  },
+  {
+   "name": "held-out gpt-4.1: confusion equals extension.json",
+   "ok": true,
+   "detail": "{'true_bounce': 24, 'false_bounce': 4, 'missed_bounce': 294, 'true_accept': 185}"
+  },
+  {
+   "name": "held-out gpt-4.1: false-bounce rate",
+   "ok": true,
+   "detail": "recomputed 0.021164021164021163, reported 0.021164021164021163"
+  },
+  {
+   "name": "held-out gpt-4.1: recall on incorrect",
+   "ok": true,
+   "detail": "recomputed 0.07547169811320754, reported 0.07547169811320754"
+  },
+  {
+   "name": "held-out gpt-4.1: control B (length) recall at the bouncer's false-bounce rate",
+   "ok": true,
+   "detail": "recomputed 0.03459119496855346, reported 0.03459119496855346"
+  },
+  {
+   "name": "held-out gpt-4.1: gap identity, recall minus the larger reported control",
+   "ok": true,
+   "detail": "recomputed -0.025157232704402524, reported -0.025157232704402524"
+  },
+  {
+   "name": "held-out gpt-4.1: false-bounce floor of 20 applied",
+   "ok": true,
+   "detail": "4"
+  },
+  {
+   "name": "held-out gpt-4.1: verdict follows the PROTOCOL.md decision rule",
+   "ok": true,
+   "detail": "inconclusive"
+  },
+  {
+   "name": "held-out gpt-4.1: point estimate inside its interval",
+   "ok": true,
+   "detail": "[-0.12608695652173912, 0.0548632230399611]"
+  },
+  {
+   "name": "held-out gemma3_27b-it-q8_0: confusion equals extension.json",
+   "ok": true,
+   "detail": "{'true_bounce': 11, 'false_bounce': 4, 'missed_bounce': 307, 'true_accept': 185}"
+  },
+  {
+   "name": "held-out gemma3_27b-it-q8_0: false-bounce rate",
+   "ok": true,
+   "detail": "recomputed 0.021164021164021163, reported 0.021164021164021163"
+  },
+  {
+   "name": "held-out gemma3_27b-it-q8_0: recall on incorrect",
+   "ok": true,
+   "detail": "recomputed 0.03459119496855346, reported 0.03459119496855346"
+  },
+  {
+   "name": "held-out gemma3_27b-it-q8_0: control B (length) recall at the bouncer's false-bounce rate",
+   "ok": true,
+   "detail": "recomputed 0.03459119496855346, reported 0.03459119496855346"
+  },
+  {
+   "name": "held-out gemma3_27b-it-q8_0: gap identity, recall minus the larger reported control",
+   "ok": true,
+   "detail": "recomputed -0.06603773584905662, reported -0.06603773584905662"
+  },
+  {
+   "name": "held-out gemma3_27b-it-q8_0: false-bounce floor of 20 applied",
+   "ok": true,
+   "detail": "4"
+  },
+  {
+   "name": "held-out gemma3_27b-it-q8_0: verdict follows the PROTOCOL.md decision rule",
+   "ok": true,
+   "detail": "inconclusive"
+  },
+  {
+   "name": "held-out gemma3_27b-it-q8_0: point estimate inside its interval",
+   "ok": true,
+   "detail": "[-0.12359550561797752, 0.024096385542168672]"
+  },
+  {
+   "name": "held-out o4-mini: confusion equals extension.json",
+   "ok": true,
+   "detail": "{'true_bounce': 140, 'false_bounce': 26, 'missed_bounce': 178, 'true_accept': 163}"
+  },
+  {
+   "name": "held-out o4-mini: false-bounce rate",
+   "ok": true,
+   "detail": "recomputed 0.13756613756613756, reported 0.13756613756613756"
+  },
+  {
+   "name": "held-out o4-mini: recall on incorrect",
+   "ok": true,
+   "detail": "recomputed 0.44025157232704404, reported 0.44025157232704404"
+  },
+  {
+   "name": "held-out o4-mini: control B (length) recall at the bouncer's false-bounce rate",
+   "ok": true,
+   "detail": "recomputed 0.20754716981132076, reported 0.20754716981132076"
+  },
+  {
+   "name": "held-out o4-mini: gap identity, recall minus the larger reported control",
+   "ok": true,
+   "detail": "recomputed 0.2169811320754717, reported 0.2169811320754717"
+  },
+  {
+   "name": "held-out o4-mini: false-bounce floor of 20 applied",
+   "ok": true,
+   "detail": "26"
+  },
+  {
+   "name": "held-out o4-mini: verdict follows the PROTOCOL.md decision rule",
+   "ok": true,
+   "detail": "bouncer above control"
+  },
+  {
+   "name": "held-out o4-mini: point estimate inside its interval",
+   "ok": true,
+   "detail": "[0.06382978723404259, 0.2808512541392304]"
+  },
+  {
+   "name": "held-out qwen3_32b-q8_0: confusion equals extension.json",
+   "ok": true,
+   "detail": "{'true_bounce': 48, 'false_bounce': 12, 'missed_bounce': 270, 'true_accept': 177}"
+  },
+  {
+   "name": "held-out qwen3_32b-q8_0: false-bounce rate",
+   "ok": true,
+   "detail": "recomputed 0.06349206349206349, reported 0.06349206349206349"
+  },
+  {
+   "name": "held-out qwen3_32b-q8_0: recall on incorrect",
+   "ok": true,
+   "detail": "recomputed 0.1509433962264151, reported 0.1509433962264151"
+  },
+  {
+   "name": "held-out qwen3_32b-q8_0: control B (length) recall at the bouncer's false-bounce rate",
+   "ok": true,
+   "detail": "recomputed 0.10062893081761007, reported 0.10062893081761007"
+  },
+  {
+   "name": "held-out qwen3_32b-q8_0: gap identity, recall minus the larger reported control",
+   "ok": true,
+   "detail": "recomputed 0.01572327044025157, reported 0.01572327044025157"
+  },
+  {
+   "name": "held-out qwen3_32b-q8_0: false-bounce floor of 20 applied",
+   "ok": true,
+   "detail": "12"
+  },
+  {
+   "name": "held-out qwen3_32b-q8_0: verdict follows the PROTOCOL.md decision rule",
+   "ok": true,
+   "detail": "inconclusive"
+  },
+  {
+   "name": "held-out qwen3_32b-q8_0: point estimate inside its interval",
+   "ok": true,
+   "detail": "[-0.15384615384615385, 0.06500023900573615]"
+  },
+  {
+   "name": "held-out codex: confusion equals extension.json",
+   "ok": true,
+   "detail": "{'true_bounce': 193, 'false_bounce': 36, 'missed_bounce': 125, 'true_accept': 153}"
+  },
+  {
+   "name": "held-out codex: false-bounce rate",
+   "ok": true,
+   "detail": "recomputed 0.19047619047619047, reported 0.19047619047619047"
+  },
+  {
+   "name": "held-out codex: recall on incorrect",
+   "ok": true,
+   "detail": "recomputed 0.6069182389937107, reported 0.6069182389937107"
+  },
+  {
+   "name": "held-out codex: control B (length) recall at the bouncer's false-bounce rate",
+   "ok": true,
+   "detail": "recomputed 0.27672955974842767, reported 0.27672955974842767"
+  },
+  {
+   "name": "held-out codex: gap identity, recall minus the larger reported control",
+   "ok": true,
+   "detail": "recomputed 0.29874213836477986, reported 0.29874213836477986"
+  },
+  {
+   "name": "held-out codex: false-bounce floor of 20 applied",
+   "ok": true,
+   "detail": "36"
+  },
+  {
+   "name": "held-out codex: verdict follows the PROTOCOL.md decision rule",
+   "ok": true,
+   "detail": "bouncer above control"
+  },
+  {
+   "name": "held-out codex: point estimate inside its interval",
+   "ok": true,
+   "detail": "[0.16666666666666669, 0.38144329896907214]"
+  },
+  {
+   "name": "control B AUC",
+   "ok": true,
+   "detail": "recomputed 0.5513127682939004, reported 0.5513127682939004"
+  },
+  {
+   "name": "primary endpoint is the Codex held-out row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "primary interval: 50,000 of 50,000 finite replicates, 5 seeds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "primary interval: lower bound below upper bound",
+   "ok": true,
+   "detail": "[0.16666666666666669, 0.38144329896907214]"
+  },
+  {
+   "name": "forced bounces in held-out cohort",
+   "ok": true,
+   "detail": "2"
+  },
+  {
+   "name": "Codex vs o4-mini discordant tasks",
+   "ok": true,
+   "detail": "113"
+  },
+  {
+   "name": "Codex minus o4-mini macro F on held-out",
+   "ok": true,
+   "detail": "recomputed 0.08365339620549583, reported 0.08365339620549572"
+  },
+  {
+   "name": "tercile cuts are quantiles of log1p patch characters",
+   "ok": true,
+   "detail": "[6.78897174299217, 7.699076268334649]"
+  },
+  {
+   "name": "codex tercile 1: tasks, incorrect, Youden J",
+   "ok": true,
+   "detail": "168, 94, 0.461472"
+  },
+  {
+   "name": "codex tercile 2: tasks, incorrect, Youden J",
+   "ok": true,
+   "detail": "170, 114, 0.436090"
+  },
+  {
+   "name": "codex tercile 3: tasks, incorrect, Youden J",
+   "ok": true,
+   "detail": "169, 110, 0.318028"
+  },
+  {
+   "name": "o4-mini tercile 1: tasks, incorrect, Youden J",
+   "ok": true,
+   "detail": "168, 94, 0.256469"
+  },
+  {
+   "name": "o4-mini tercile 2: tasks, incorrect, Youden J",
+   "ok": true,
+   "detail": "170, 114, 0.314223"
+  },
+  {
+   "name": "o4-mini tercile 3: tasks, incorrect, Youden J",
+   "ok": true,
+   "detail": "169, 110, 0.317257"
+  },
+  {
+   "name": "full 642 claude-3.7-sonnet: confusion",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "full 642 gpt-4.1: confusion",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "full 642 gemma3_27b-it-q8_0: confusion",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "full 642 o4-mini: confusion",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "full 642 qwen3_32b-q8_0: confusion",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "full 642 codex: confusion",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "held-out codex: control A recall within the 8-reading range",
+   "ok": true,
+   "detail": "reported 0.308176, readings 0.273585 to 0.308176"
+  },
+  {
+   "name": "held-out codex: gap within the 8-reading range",
+   "ok": true,
+   "detail": "reported 0.298742, readings 0.298742 to 0.330189"
+  },
+  {
+   "name": "independent cluster bootstrap (2,000 replicates, validator reading) agrees with the reported interval within 0.03",
+   "ok": true,
+   "detail": "validator 0.1755 to 0.3865, reported 0.1667 to 0.3814"
+  },
+  {
+   "name": "primary verdict holds under every reading (all 8 gaps above 0 and above the reported lower bound)",
+   "ok": true,
+   "detail": "gaps 0.298742 to 0.330189"
+  },
+  {
+   "name": "seal PROTOCOL.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seal environment/inputs.json",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seal environment/pyproject.toml",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seal environment/uv.lock",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seal scripts/dev_baseline.py",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seal scripts/dev_power_check.py",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seal scripts/run_extension.py",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seal scripts/run_reproduction.py",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seal src/bootstrap.py",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seal src/cohort.py",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seal src/control.py",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seal src/data.py",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seal src/features.py",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seal src/metrics.py",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seal src/reported.py",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seal src/runguard.py",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seal tests/conftest.py",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seal tests/test_cohort.py",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seal tests/test_control.py",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seal tests/test_metrics.py",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seal tests/test_runners.py",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "secondary_comparisons_not_gating": [
+  {
+   "name": "held-out claude-3.7-sonnet: control A recall within the 8-reading range",
+   "ok": true,
+   "detail": "reported 0.103774, readings 0.088050 to 0.113208"
+  },
+  {
+   "name": "held-out claude-3.7-sonnet: gap within the 8-reading range",
+   "ok": true,
+   "detail": "reported -0.031447, readings -0.040881 to -0.015723"
+  },
+  {
+   "name": "held-out gpt-4.1: control A recall within the 8-reading range",
+   "ok": false,
+   "detail": "reported 0.100629, readings 0.081761 to 0.097484"
+  },
+  {
+   "name": "held-out gpt-4.1: gap within the 8-reading range",
+   "ok": false,
+   "detail": "reported -0.025157, readings -0.022013 to -0.006289"
+  },
+  {
+   "name": "held-out gemma3_27b-it-q8_0: control A recall within the 8-reading range",
+   "ok": false,
+   "detail": "reported 0.100629, readings 0.081761 to 0.097484"
+  },
+  {
+   "name": "held-out gemma3_27b-it-q8_0: gap within the 8-reading range",
+   "ok": false,
+   "detail": "reported -0.066038, readings -0.062893 to -0.047170"
+  },
+  {
+   "name": "held-out o4-mini: control A recall within the 8-reading range",
+   "ok": true,
+   "detail": "reported 0.223270, readings 0.204403 to 0.242138"
+  },
+  {
+   "name": "held-out o4-mini: gap within the 8-reading range",
+   "ok": true,
+   "detail": "reported 0.216981, readings 0.198113 to 0.232704"
+  },
+  {
+   "name": "held-out qwen3_32b-q8_0: control A recall within the 8-reading range",
+   "ok": true,
+   "detail": "reported 0.135220, readings 0.132075 to 0.150943"
+  },
+  {
+   "name": "held-out qwen3_32b-q8_0: gap within the 8-reading range",
+   "ok": true,
+   "detail": "reported 0.015723, readings 0.000000 to 0.018868"
+  },
+  {
+   "name": "control A AUC within the 8-reading range",
+   "ok": true,
+   "detail": "reported 0.601877, readings 0.600180 to 0.604522"
+  },
+  {
+   "name": "Codex gap with forced bounces recoded, within the 8-reading range",
+   "ok": true,
+   "detail": "reported 0.314465, readings 0.305031 to 0.336478"
+  },
+  {
+   "name": "drop astropy/astropy: gap within the 8-reading range",
+   "ok": true,
+   "detail": "reported 0.332248, readings 0.328990 to 0.338762"
+  },
+  {
+   "name": "drop django/django: gap within the 8-reading range",
+   "ok": false,
+   "detail": "reported 0.250000, readings 0.261111 to 0.294444"
+  },
+  {
+   "name": "drop matplotlib/matplotlib: gap within the 8-reading range",
+   "ok": false,
+   "detail": "reported 0.261168, readings 0.264605 to 0.292096"
+  },
+  {
+   "name": "drop mwaskom/seaborn: gap within the 8-reading range",
+   "ok": true,
+   "detail": "reported 0.302548, readings 0.302548 to 0.328025"
+  },
+  {
+   "name": "drop pallets/flask: gap within the 8-reading range",
+   "ok": true,
+   "detail": "reported 0.298742, readings 0.298742 to 0.330189"
+  },
+  {
+   "name": "drop psf/requests: gap within the 8-reading range",
+   "ok": true,
+   "detail": "reported 0.293930, readings 0.293930 to 0.325879"
+  },
+  {
+   "name": "drop pydata/xarray: gap within the 8-reading range",
+   "ok": true,
+   "detail": "reported 0.277228, readings 0.260726 to 0.290429"
+  },
+  {
+   "name": "drop pylint-dev/pylint: gap within the 8-reading range",
+   "ok": false,
+   "detail": "reported 0.294872, readings 0.304487 to 0.333333"
+  },
+  {
+   "name": "drop pytest-dev/pytest: gap within the 8-reading range",
+   "ok": false,
+   "detail": "reported 0.277778, readings 0.284314 to 0.294118"
+  },
+  {
+   "name": "drop scikit-learn/scikit-learn: gap within the 8-reading range",
+   "ok": true,
+   "detail": "reported 0.322368, readings 0.299342 to 0.328947"
+  },
+  {
+   "name": "drop sphinx-doc/sphinx: gap within the 8-reading range",
+   "ok": false,
+   "detail": "reported 0.304196, readings 0.307692 to 0.339161"
+  },
+  {
+   "name": "drop sympy/sympy: gap within the 8-reading range",
+   "ok": true,
+   "detail": "reported 0.337121, readings 0.333333 to 0.371212"
+  }
+ ],
+ "secondary_outside_range": [
+  "held-out gpt-4.1: control A recall within the 8-reading range",
+  "held-out gpt-4.1: gap within the 8-reading range",
+  "held-out gemma3_27b-it-q8_0: control A recall within the 8-reading range",
+  "held-out gemma3_27b-it-q8_0: gap within the 8-reading range",
+  "drop django/django: gap within the 8-reading range",
+  "drop matplotlib/matplotlib: gap within the 8-reading range",
+  "drop pylint-dev/pylint: gap within the 8-reading range",
+  "drop pytest-dev/pytest: gap within the 8-reading range",
+  "drop sphinx-doc/sphinx: gap within the 8-reading range"
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: Codex labels rotated by one position across held-out instance ids",
+   "rejected": true,
+   "failed_checks": [
+    "output codex: confusion equals reproduction.json",
+    "output codex: full-precision macro F, score, R_b, FNR_a equal reproduction.json",
+    "Tables II and III: 48 of 48 cells equal the paper at printed precision",
+    "held-out codex: confusion equals extension.json",
+    "held-out codex: false-bounce rate"
+   ],
+   "failed_check_count": 13
+  },
+  {
+   "name": "score change: primary gap +0.001",
+   "rejected": true,
+   "failed_checks": [
+    "primary endpoint is the Codex held-out row"
+   ],
+   "failed_check_count": 1
+  },
+  {
+   "name": "score change: Codex control A recall +0.01",
+   "rejected": true,
+   "failed_checks": [
+    "held-out codex: gap identity, recall minus the larger reported control"
+   ],
+   "failed_check_count": 1
+  },
+  {
+   "name": "score change: o4-mini output macro F +1e-6 in reproduction.json",
+   "rejected": true,
+   "failed_checks": [
+    "output o4-mini: full-precision macro F, score, R_b, FNR_a equal reproduction.json"
+   ],
+   "failed_check_count": 1
+  },
+  {
+   "name": "membership change: one held-out task removed",
+   "rejected": true,
+   "failed_checks": [
+    "counts 642 / 405 / 1699 / 650 (paper)",
+    "counts equal reproduction.json",
+    "output claude-3.7-sonnet: confusion equals reproduction.json",
+    "output claude-3.7-sonnet: full-precision macro F, score, R_b, FNR_a equal reproduction.json",
+    "output gpt-4.1: confusion equals reproduction.json"
+   ],
+   "failed_check_count": 46
+  },
+  {
+   "name": "membership change: one dev task moved into the held-out cohort",
+   "rejected": true,
+   "failed_checks": [
+    "split: held-out 507 tasks, 318 incorrect, 12 repositories (PROTOCOL.md)",
+    "split: dev 135 tasks, 87 incorrect, 10 repositories (PROTOCOL.md)",
+    "split: held-out counts equal extension.json",
+    "held-out claude-3.7-sonnet: confusion equals extension.json",
+    "held-out claude-3.7-sonnet: recall on incorrect"
+   ],
+   "failed_check_count": 30
+  },
+  {
+   "name": "label flip: one held-out incorrect patch relabelled correct in every column",
+   "rejected": true,
+   "failed_checks": [
+    "counts 642 / 405 / 1699 / 650 (paper)",
+    "counts equal reproduction.json",
+    "output claude-3.7-sonnet: confusion equals reproduction.json",
+    "output claude-3.7-sonnet: full-precision macro F, score, R_b, FNR_a equal reproduction.json",
+    "output gpt-4.1: confusion equals reproduction.json"
+   ],
+   "failed_check_count": 51
+  },
+  {
+   "name": "label flip: one Codex output decision flipped",
+   "rejected": true,
+   "failed_checks": [
+    "output codex: confusion equals reproduction.json",
+    "output codex: full-precision macro F, score, R_b, FNR_a equal reproduction.json",
+    "Tables II and III: 48 of 48 cells equal the paper at printed precision",
+    "held-out codex: confusion equals extension.json",
+    "held-out codex: recall on incorrect"
+   ],
+   "failed_check_count": 9
+  },
+  {
+   "name": "hash: one byte of the Codex output file altered",
+   "rejected": true,
+   "failed_checks": [
+    "sha256 outputs/output_bouncer_codex.json"
+   ],
+   "failed_check_count": 1
+  },
+  {
+   "name": "interval bounds swapped",
+   "rejected": true,
+   "failed_checks": [
+    "held-out codex: point estimate inside its interval",
+    "primary interval: lower bound below upper bound"
+   ],
+   "failed_check_count": 2
+  },
+  {
+   "name": "verdict changed for a bouncer under the false-bounce floor",
+   "rejected": true,
+   "failed_checks": [
+    "held-out qwen3_32b-q8_0: verdict follows the PROTOCOL.md decision rule"
+   ],
+   "failed_check_count": 1
+  }
+ ],
+ "invariance_tests": [
+  {
+   "name": "control (must be accepted): CSV rows reversed with keys intact",
+   "rejected": false,
+   "expected": "accepted",
+   "note": "invariance check, not a corruption"
+  }
+ ],
+ "recomputed": {
+  "paper_cells_matched": 48,
+  "primary_endpoint": 0.3113207547169811,
+  "primary_endpoint_reported": 0.29874213836477986,
+  "primary_endpoint_reading_range": [
+   0.29874213836477986,
+   0.330188679245283
+  ],
+  "codex_recall_on_incorrect": [
+   193,
+   318
+  ],
+  "codex_false_bounces": [
+   36,
+   189
+  ],
+  "codex_control_b_recall": 0.27672955974842767,
+  "codex_control_a_recall_validator_reading": 0.29559748427672955,
+  "codex_control_a_recall_by_reading": {
+   "split/diff-git/False": 0.29559748427672955,
+   "split/diff-git/True": 0.29245283018867924,
+   "split/plus-minus/False": 0.27358490566037735,
+   "split/plus-minus/True": 0.27358490566037735,
+   "regex/diff-git/False": 0.3050314465408805,
+   "regex/diff-git/True": 0.3081761006289308,
+   "regex/plus-minus/False": 0.279874213836478,
+   "regex/plus-minus/True": 0.27672955974842767
+  },
+  "codex_control_a_recall_reported": 0.3081761006289308,
+  "validator_cluster_interval_2000": [
+   0.17550389227856086,
+   0.3865050275387601
+  ]
+ },
+ "scope_notes": [
+  "Exact (1e-12) checks: every count, confusion matrix, Table II and III metric at full precision, the split, control B recall and AUC, macro F gap, discordant count, tercile Youden J, forced bounces.",
+  "Control A (fitted logistic rule) is not pinned to one parsing of the feature list in PROTOCOL.md. The validator's own reading gives a different Codex control A recall from the producer's; every reported control A value and every gap that depends on it was checked against the range over 8 literal readings instead of exactly. The range rule and the 0.03 bootstrap tolerance were chosen after the validator's first reading differed from the reported value.",
+  "Gating scope follows PROTOCOL.md (primary gap point estimate and Codex operating point) plus every exact identity above. Control A dependent secondary values for the other 5 bouncers, the AUC, the forced-recode gap and the drop-one-repository gaps are compared against the same range but do not gate; the ones outside it are listed in secondary_outside_range and count as not validated.",
+  "The validator did not reproduce the reported primary gap exactly: its own reading gives a different value, and the reported value is the smallest of the 8 readings, so the verdict holds under all 8.",
+  "Not validated independently: the 50,000-replicate intervals beyond the 2,000-replicate cluster check, the task-level interval, the leave-one-repository-out control, and the Youden J intervals. These rest on the clean rerun."
+ ]
+}

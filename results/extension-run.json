@@ -1,0 +1,320 @@
+{
+ "ran": true,
+ "run": "AMENDMENT-1 runs 1 and 2: code embeddings of all 642 tasks, then control C, the chance baseline and the refit intervals on the 507-task evaluation cohort; then the local bouncer stretch (runs 3 and 4)",
+ "command": "cd ../../toolkit && PRT_HEAVY_GB=10 python3 -m prt heavy -- python3 ./scripts/amendment1_receipt.py --receipt results/receipts/amendment-1-embeddings.receipt.json.gz --timeout 7200 -- ./environment/embed/.venv/bin/python ./scripts/run_amendment1_embed.py; echo \"embed exit $?\"; PRT_HEAVY_GB=4 python3 -m prt heavy -- python3 ./scripts/amendment1_receipt.py --receipt results/receipts/amendment-1.receipt.json.gz --timeout 7200 -- ./environment/.venv/bin/python ./scripts/run_amendment1.py; echo \"analysis exit $?\"",
+ "command_source": "the commands listed under Unrun in AMENDMENT-1.md, chained; consistent with the cmd in both receipts and with the started, finished and exit lines in results/receipts/amendment-1-wrapper.log",
+ "started": "2026-12-10T01:47:57+0530",
+ "finished": "2026-12-10T06:49:09+0530",
+ "exit_code": 0,
+ "step_exit_codes": {
+  "embed": 0,
+  "analysis": 0,
+  "bouncer": 0,
+  "summary": 0
+ },
+ "outputs": [
+  "results/amendment-1-embeddings/embeddings.npz",
+  "results/amendment-1-embeddings/meta.json",
+  "results/amendment-1-embeddings/progress.jsonl",
+  "results/amendment-1/amendment-1.json",
+  "results/amendment-1/control-scores.npz",
+  "results/amendment-1/progress.jsonl",
+  "results/receipts/amendment-1-wrapper.log",
+  "results/receipts/amendment-1-embeddings.receipt.json.gz",
+  "results/receipts/amendment-1.receipt.json.gz",
+  "results/amendment-1-bouncer/calls.jsonl",
+  "results/amendment-1-bouncer/progress.jsonl",
+  "results/amendment-1-bouncer-summary/summary.json",
+  "results/receipts/amendment-1-bouncer-wrapper.log",
+  "results/receipts/amendment-1-bouncer.receipt.json.gz",
+  "results/receipts/amendment-1-bouncer-summary.receipt.json.gz"
+ ],
+ "receipts": 4,
+ "receipt_files": [
+  {
+   "receipt": "results/receipts/amendment-1-embeddings.receipt.json.gz",
+   "returncode": 0,
+   "seconds": 5902.622,
+   "timed_out": false
+  },
+  {
+   "receipt": "results/receipts/amendment-1.receipt.json.gz",
+   "returncode": 0,
+   "seconds": 1922.191,
+   "timed_out": false
+  },
+  {
+   "receipt": "results/receipts/amendment-1-bouncer.receipt.json.gz",
+   "returncode": 0,
+   "seconds": 17835.558,
+   "timed_out": false
+  },
+  {
+   "receipt": "results/receipts/amendment-1-bouncer-summary.receipt.json.gz",
+   "returncode": 0,
+   "seconds": 154.193,
+   "timed_out": false
+  }
+ ],
+ "amendment": "AMENDMENT-1.md",
+ "seal": "results/freeze-amendment-1.json",
+ "seal_check": "PASS: each runner checked results/freeze.json and results/freeze-amendment-1.json at start (src/amendguard.py); rechecked with prt.integrity.check_seal by the stage 9 agent at 2026-12-10T10:51:08+0530 before writing this record: 21 and 15 sealed files, 0 changed, 0 missing",
+ "tests": "23 of 23 passed (environment/.venv/bin/python -m pytest -q -p no:cacheprovider tests), stage 9, 2026-12-10 about 04:12 IST, with both seals intact",
+ "embedding_run": {
+  "tasks": 642,
+  "device": "mps",
+  "seconds": 5776.786,
+  "patches_truncated": 2,
+  "tickets_truncated": 0,
+  "embeddings_sha256": "d2b3f0d27cb84aab6825fd5af632b52cc6f603160df79d1b5d515ac85c61ae83"
+ },
+ "amended_primary_endpoint": {
+  "statistic": "Codex CLI recall on incorrect patches minus the best of controls A, B and C at its false-bounce rate, evaluation cohort, control scores held fixed",
+  "gap": 0.2830188679245283,
+  "interval_cluster": [
+   0.1576354679802956,
+   0.33829042519743296
+  ],
+  "verdict": "bouncer above control",
+  "target": "interval lower bound above 0",
+  "target_met": true
+ },
+ "amended_primary_operating_point": {
+  "true_bounce": 193,
+  "missed_bounce": 125,
+  "false_bounce": 36,
+  "true_accept": 153,
+  "recall_bounce": 0.6069182389937107,
+  "false_bounce_rate": 0.19047619047619047,
+  "chance_recall": 0.19047619047619047,
+  "recall_above_chance": 0.4164420485175202,
+  "control_recall": {
+   "A": 0.3081761006289308,
+   "B": 0.27672955974842767,
+   "C": 0.3238993710691824,
+   "C_fixed_penalty": 0.2861635220125786,
+   "C_embeddings_only": 0.3113207547169811
+  },
+  "control_recall_above_chance": {
+   "A": 0.11769991015274034,
+   "B": 0.0862533692722372,
+   "C": 0.1334231805929919,
+   "C_fixed_penalty": 0.09568733153638814,
+   "C_embeddings_only": 0.12084456424079065
+  }
+ },
+ "chance_baseline": {
+  "rule": "a rule that bounces a random share f of patches has recall f at false-bounce rate f",
+  "codex_best_control_share_above_chance": {
+   "value": 0.3203883495145631,
+   "interval": [
+    0.20584141076652568,
+    0.6012376125793807
+   ],
+   "finite_replicates": 50000,
+   "requested_replicates": 50000
+  },
+  "o4-mini_best_control_share_above_chance": {
+   "value": 0.33509234828496043,
+   "interval": [
+    0.2557146622932954,
+    0.8982077863816342
+   ],
+   "finite_replicates": 50000,
+   "requested_replicates": 50000
+  }
+ },
+ "refit_checks": [
+  {
+   "bouncer": "codex",
+   "statistic": "gap against A, B and C",
+   "conditional_interval": [
+    0.1576354679802956,
+    0.33829042519743296
+   ],
+   "refit": "refit cluster jackknife",
+   "refit_interval": [
+    0.16998291183513037,
+    0.3960548240139262
+   ],
+   "verdict_depends_on_fixed_scores": false
+  },
+  {
+   "bouncer": "codex",
+   "statistic": "gap against A and B (sealed statistic)",
+   "conditional_interval": [
+    0.16666666666666669,
+    0.38144329896907214
+   ],
+   "refit": "refit cluster jackknife",
+   "refit_interval": [
+    0.15688033522868378,
+    0.44060394150087595
+   ],
+   "verdict_depends_on_fixed_scores": false
+  },
+  {
+   "bouncer": "codex",
+   "statistic": "gap against A and B (sealed statistic)",
+   "conditional_interval": [
+    0.16666666666666669,
+    0.38144329896907214
+   ],
+   "refit": "refit cluster bootstrap",
+   "refit_interval": [
+    0.2047598162071846,
+    0.3962851163857355
+   ],
+   "verdict_depends_on_fixed_scores": false
+  },
+  {
+   "bouncer": "o4-mini",
+   "statistic": "gap against A, B and C",
+   "conditional_interval": [
+    0.02777777777777779,
+    0.24019607843137256
+   ],
+   "refit": "refit cluster jackknife",
+   "refit_interval": [
+    -0.038426552460583296,
+    0.44094227573102357
+   ],
+   "verdict_depends_on_fixed_scores": true
+  },
+  {
+   "bouncer": "o4-mini",
+   "statistic": "gap against A and B (sealed statistic)",
+   "conditional_interval": [
+    0.06382978723404259,
+    0.2808512541392304
+   ],
+   "refit": "refit cluster jackknife",
+   "refit_interval": [
+    0.05641327281301145,
+    0.37754899133793196
+   ],
+   "verdict_depends_on_fixed_scores": false
+  }
+ ],
+ "sealed_primary_endpoint_unchanged": {
+  "model": "codex",
+  "gap": 0.29874213836477986,
+  "interval_cluster_95": [
+   0.16666666666666669,
+   0.38144329896907214
+  ],
+  "verdict": "bouncer above control",
+  "target": "interval lower bound above 0",
+  "target_met": true
+ },
+ "sealed_run_recomputed": {
+  "compared": "control A and B recall at each bouncer's false-bounce rate, the sealed gap, control A AUC",
+  "values_compared": 19,
+  "max_abs_difference": 0.0,
+  "matched": true,
+  "codex_control_a_recall_x318": 98.0
+ },
+ "stretch_run": {
+  "state": "done",
+  "run": "AMENDMENT-1 run 3 (local bouncer, 100 tasks x 5 seeds) and run 4 (its summary), one detached chain",
+  "command": "cd ../../toolkit && PRT_HEAVY_GB=7 python3 -m prt heavy -- python3 ./scripts/amendment1_receipt.py --receipt results/receipts/amendment-1-bouncer.receipt.json.gz --timeout 43200 -- ./environment/embed/.venv/bin/python ./scripts/run_amendment1_bouncer.py; echo \"bouncer exit $?\"; PRT_HEAVY_GB=2 python3 -m prt heavy -- python3 ./scripts/amendment1_receipt.py --receipt results/receipts/amendment-1-bouncer-summary.receipt.json.gz --timeout 3600 -- ./environment/.venv/bin/python ./scripts/run_amendment1_bouncer_summary.py; echo \"summary exit $?\"; date",
+  "pids": {
+   "chain_bash": 23877,
+   "bouncer_runner": 23896
+  },
+  "alive_at_record": {
+   "23877": false,
+   "23896": false
+  },
+  "log": "results/receipts/amendment-1-bouncer-wrapper.log",
+  "exit_codes": {
+   "bouncer": 0,
+   "summary": 0
+  },
+  "stamps": [
+   [
+    "started",
+    "2026-12-10T01:49:14+0530"
+   ],
+   [
+    "finished",
+    "2026-12-10T06:46:30+0530"
+   ],
+   [
+    "started",
+    "2026-12-10T06:46:35+0530"
+   ],
+   [
+    "finished",
+    "2026-12-10T06:49:09+0530"
+   ]
+  ],
+  "started": "2026-12-10T01:49:14+0530",
+  "paused": "SIGSTOP 2026-12-10T01:54:23+0530 to SIGCONT 03:27:27, about 93 minutes, to give the GPU to the embedding run (private/scratch/amendment-1/stretch-pauses.log); the 2 calls in flight then count the pause in their seconds",
+  "calls_on_disk": 500,
+  "of": 500,
+  "statuses": {
+   "reply": 500
+  },
+  "unparsed_replies": 0,
+  "truncated_prompts": 10,
+  "tasks_with_all_5_seeds": 100,
+  "tasks_planned": 100,
+  "counted_at": "2026-12-10T10:51:08+0530",
+  "outputs_when_done": [
+   "results/amendment-1-bouncer/calls.jsonl",
+   "results/amendment-1-bouncer/progress.jsonl",
+   "results/receipts/amendment-1-bouncer.receipt.json.gz",
+   "results/amendment-1-bouncer-summary/summary.json",
+   "results/receipts/amendment-1-bouncer-summary.receipt.json.gz"
+  ],
+  "summary_code_path_check": "private/scratch/stage9/smoke_summary.log (synthetic replies, exit 0)"
+ },
+ "previous_runs": [
+  {
+   "record": "results/extension-run.v1.json",
+   "sha256": "ec15704a07eee214f64fb6d71b50e032bfdb796ab990e72b181072a5ffd0bab0",
+   "content": {
+    "ran": true,
+    "command": "cd ../../toolkit && python3 -m prt heavy -- python3 -c \"<prt.integrity.run_with_receipt wrapper>\" running: ./environment/.venv/bin/python ./scripts/run_extension.py",
+    "queued": "2026-12-09T01:32:15+0530",
+    "started": "2026-12-09T01:40:16+0530",
+    "finished": "2026-12-09T01:42:00+0530",
+    "exit_code": 0,
+    "outputs": [
+     "results/extension/extension.json",
+     "results/extension/progress.jsonl",
+     "results/receipts/extension.receipt.json.gz",
+     "results/receipts/extension-wrapper.log"
+    ],
+    "receipts": 1,
+    "receipt_files": [
+     "results/receipts/extension.receipt.json.gz"
+    ],
+    "seal_check": "PASS seal before the run",
+    "primary_endpoint": {
+     "model": "codex",
+     "gap": 0.29874213836477986,
+     "interval_cluster_95": [
+      0.16666666666666669,
+      0.38144329896907214
+     ],
+     "verdict": "bouncer above control",
+     "target": "interval lower bound above 0",
+     "target_met": true
+    },
+    "companion_run": {
+     "command": "./environment/.venv/bin/python ./scripts/run_reproduction.py (same heavy and receipt wrapper)",
+     "exit_code": 0,
+     "outputs": [
+      "results/reproduction/reproduction.json",
+      "results/reproduction/progress.jsonl",
+      "results/receipts/reproduction.receipt.json.gz"
+     ],
+     "cells_matched": "48 of 48"
+    }
+   }
+  }
+ ],
+ "command_stretch": "cd ../../toolkit && PRT_HEAVY_GB=7 python3 -m prt heavy -- python3 ./scripts/amendment1_receipt.py --receipt results/receipts/amendment-1-bouncer.receipt.json.gz --timeout 43200 -- ./environment/embed/.venv/bin/python ./scripts/run_amendment1_bouncer.py; echo \"bouncer exit $?\"; PRT_HEAVY_GB=2 python3 -m prt heavy -- python3 ./scripts/amendment1_receipt.py --receipt results/receipts/amendment-1-bouncer-summary.receipt.json.gz --timeout 3600 -- ./environment/.venv/bin/python ./scripts/run_amendment1_bouncer_summary.py; echo \"summary exit $?\"; date"
+}
