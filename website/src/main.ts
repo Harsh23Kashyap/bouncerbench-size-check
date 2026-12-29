@@ -62,7 +62,19 @@ const setMenu = (open: boolean) => {
   toggle.textContent = open ? "Close" : "Menu";
   document.documentElement.classList.toggle("menu-open", open);
 };
-toggle.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") !== "true"));
+const menuHeader = toggle.closest<HTMLElement>("header")!;
+const updateHeaderHeight = () => document.documentElement.style.setProperty("--header-height", `${Math.ceil(menuHeader.getBoundingClientRect().height)}px`);
+new ResizeObserver(updateHeaderHeight).observe(menuHeader);
+updateHeaderHeight();
+toggle.addEventListener("click", () => {
+  const open = toggle.getAttribute("aria-expanded") !== "true";
+  setMenu(open);
+  if (open) menuHeader.querySelector<HTMLAnchorElement>(".nav__links a")?.focus();
+});
+document.addEventListener("focusin", (event) => {
+  if (toggle.getAttribute("aria-expanded") === "true" && !menuHeader.contains(event.target as Node)) setMenu(false);
+});
+window.matchMedia("(min-width: 1024px)").addEventListener("change", (event) => { if (event.matches) setMenu(false); });
 document.querySelectorAll<HTMLAnchorElement>(".nav__links a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") { setMenu(false); toggle.focus(); } });
 
