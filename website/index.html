@@ -50,11 +50,11 @@
       <div class="wrap">
         <div class="hero-text split">
           <div class="hero-words">
-            <p class="hero-source">Mathews and Nagappan's BouncerBench asks if an AI software engineer knows when its own patch is wrong. We re-scored it and added one test.</p>
-            <h1 id="hero-h">BouncerBench output bouncers against size and embedding controls</h1>
+            <p class="hero-source">Mathews and Nagappan's BouncerBench evaluates whether patch reviewers reject incorrect code changes. We re-scored the released results and compared them with size and embedding controls.</p>
+            <h1 id="hero-h">BouncerBench: size and embedding controls</h1>
             <div id="hero-findings">
         <p class="hero__lead">On {{C1.0}} SWE-bench evaluation tasks from {{C1.1}} repositories, Codex CLI bounced <strong class="num-codex">{{C1.2}} of {{C1.3}}</strong> incorrect patches (recall {{C1.4}}) while bouncing {{C1.5}} of {{C1.6}} correct ones.</p>
-        <p class="hero__lead">At that rate the better of two sealed size controls bounced <strong class="num-ctl">{{C2.0}} of {{C2.1}}</strong>, recall {{C2.2}} against {{C2.3}}. Codex CLI leads these two controls by {{C3.0}} ({{C3.1}} cluster interval {{C3.2}} to {{C3.3}}, control scores held fixed). Above chance, {{C4.1}} against {{C4.2}}. <span class="label-tag">Evidence: {{C3.label}}</span></p>
+        <p class="hero__lead">At the same false-bounce rate, the stronger of the two size controls bounced <strong class="num-ctl">{{C2.0}} of {{C2.1}}</strong>, recall {{C2.2}} against {{C2.3}}. Codex CLI leads these two controls by {{C3.0}} ({{C3.1}} cluster interval {{C3.2}} to {{C3.3}}, control scores held fixed). Recall above chance: {{C4.1}} against {{C4.2}}. <span class="label-tag">Evidence: {{C3.label}}</span></p>
         <div class="btn-row">
           <a class="btn btn--primary" href="#inspect"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M9 10h6"/><path d="M12 13V7"/><path d="M9 17h6"/></svg>Inspect a patch</a>
           <a class="link link--tap" href="#paper">Read what the paper measured</a>
@@ -79,8 +79,8 @@
   <footer class="closing" id="contact">
     <div class="wrap">
       <div class="close-row">
-        <h2>Inspect the 507 evaluation patches of the study</h2>
-        <p>Pick a patch, read its tests and all six calls, pin one to compare, and export a case card that the bundled checker accepts.</p>
+        <h2>Inspect the 507 evaluation patches</h2>
+        <p>Choose a patch to see its test counts and six review decisions. Pin it, choose another to compare, and download the case card.</p>
         <a class="btn btn--primary" href="#inspect">Inspect a patch</a>
       </div>
       <div class="foot-row">

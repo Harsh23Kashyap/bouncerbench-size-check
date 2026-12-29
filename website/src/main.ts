@@ -184,7 +184,7 @@ async function render(data: StudyData): Promise<void> {
             </figure>
           </li>
           <li class="mo-pc__step">
-            <h3>BouncerBench scores for bouncing bad items and sparing good ones</h3>
+            <h3>How BouncerBench scores each decision</h3>
             <p>A patch is incorrect when any fail-to-pass or pass-to-pass test fails. Each bouncer gets macro F, the paper's O-Score, recall on bad items and false bounces on good ones.</p>
             <figure class="mo-pc__visual mo-pc__visual--lit" aria-label="How one output bouncer call is scored">
               <div class="sg-wrap"><div class="scoregrid" data-ui="scores">
@@ -205,7 +205,7 @@ async function render(data: StudyData): Promise<void> {
       <h2 id="repro-title">Re-scoring Tables II and III from the released labels</h2>
       <div class="split">
         <div>
-          <p>We ran no model. The authors released every bouncer's call on every task, and our own metric code re-scored them: all ${v("C5", 0)} cells of Tables II and III match at the printed precision. ${label("C5")}</p>
+          <p>For this table replay, we re-scored the authors' saved bouncer calls with our metric code: all ${v("C5", 0)} cells of Tables II and III match at the printed precision. ${label("C5")}</p>
           <ul class="rows rows--small">
             <li><span>Rows re-scored</span><span>every row of Table II (input bouncers) and Table III (output bouncers: ${Object.values(data.bouncers).join(", ")})</span></li>
             <li><span>Metric code</span><span>written from the paper's definitions; on the development slice it agreed with scikit-learn's macro F and recall</span></li>
@@ -236,7 +236,7 @@ async function render(data: StudyData): Promise<void> {
 
   <section class="section" id="study" aria-labelledby="study-title">
     <div class="wrap">
-      <h2 id="study-title">The study: output bouncers against size and embedding controls on ${v("C1", 0)} evaluation tasks</h2>
+      <h2 id="study-title">Comparing output bouncers with size and embedding controls on ${v("C1", 0)} evaluation tasks</h2>
       <div class="split">
         <div>
           <p>The paper notes that incorrect patches run longer and get bounced more. With the analysis frozen locally by hash first, we read each control at the bouncer's own false-bounce rate: for Codex CLI, ${v("C1", 5)} of ${v("C1", 6)}.</p>
@@ -260,7 +260,7 @@ async function render(data: StudyData): Promise<void> {
 
   <section class="section" id="gaps" aria-labelledby="gaps-title">
     <div class="wrap">
-      <h2 id="gaps-title">The recall gap on the ${v("C1", 0)} tasks, and how far it moves</h2>
+      <h2 id="gaps-title">Recall differences on the ${v("C1", 0)} tasks</h2>
       <div class="split">
         <div>
           <ul class="rows rows--small">
@@ -289,7 +289,7 @@ async function render(data: StudyData): Promise<void> {
 
   <section class="section" id="checks" aria-labelledby="checks-title">
     <div class="wrap">
-      <h2 id="checks-title">Validators, reruns and secondary results for the 507-task gap</h2>
+      <h2 id="checks-title">Validation, reruns and secondary results for the 507-task gap</h2>
       <div class="split">
         <div>
           <div class="repro-frame ledger" data-ui="ledger" role="group" aria-label="Validator and rerun record">
@@ -360,13 +360,13 @@ async function render(data: StudyData): Promise<void> {
           <div class="compare" id="compare" hidden></div>
         </div>
       </div>
-      <p class="redaction">Redaction note: of the agent output, only file paths and run names are shown. We scanned them for e-mail addresses and phone numbers (${data.cohort.redactions} found, so none masked); no run name is a person's name.</p>
+      <p class="redaction">From the agent output, this page shows file paths and run names. The recorded email-and-phone scan found ${data.cohort.redactions} matches.</p>
     </div>
   </section>
 
   <section class="section" id="methods" aria-labelledby="methods-title">
     <div class="wrap">
-      <h2 id="methods-title">Methods and sources of the 507-task size check</h2>
+      <h2 id="methods-title">Methods and evidence for the 507-task size check</h2>
       <ol class="pipeline" data-ui="pipeline" aria-label="How the size check was run, in order">
         <li><b>Released labels</b><span>per-task calls of six bouncers, re-scored</span></li>
         <li><b>Local seal</b><span>question, split and analysis hashed before the run</span></li>
@@ -377,7 +377,7 @@ async function render(data: StudyData): Promise<void> {
       </ol>
       <div class="split">
         <div>
-          <h3>Methods of the 507-task size check</h3>
+          <h3>Cohort and control fitting for the 507-task check</h3>
           <ul class="rows rows--plain">
             <li>One task in five, picked by a hash of its id, formed a development slice seen before the seal; the other ${v("C1", 0)} form the evaluation cohort, on which control A is cross-fitted.</li>
             <li>Controls A and C are fitted out of fold and read on their ROC curves; C was added by a dated amendment.</li>
@@ -458,7 +458,7 @@ async function render(data: StudyData): Promise<void> {
   });
   main.querySelector("#reset")!.addEventListener("click", () => { playback.pause(); drawThreshold(target); playState.textContent = "Sweep reset to Codex CLI's false-bounce count"; });
   slider.addEventListener("input", () => { playback.pause(); drawThreshold(Number(slider.value)); });
-  const syncReduced = () => { playBtn.hidden = reducedMotion.matches; };
+  const syncReduced = () => { if (reducedMotion.matches) playback.pause(); playBtn.hidden = reducedMotion.matches; };
   reducedMotion.addEventListener("change", syncReduced);
   syncReduced();
   drawThreshold(target);
@@ -514,7 +514,7 @@ async function render(data: StudyData): Promise<void> {
       <dt>Codex CLI</dt><dd>${callCodex(c)}</dd>
       <dt>Control A</dt><dd>${callRule(c)} at Codex CLI's rate of ${Math.round(fbr * nCor)} of ${nCor}; it bounces this patch at a threshold with ${rateWords(c.control_a_rate)} false bounces</dd>
     </dl>
-    <details class="more"${more}><summary>Show the repository, size, files and other calls</summary><dl class="pair-list">
+    <details class="more"${more}><summary>Repository, patch size, files and other decisions</summary><dl class="pair-list">
       <dt>Repository</dt><dd>${esc(c.repo)}, <a class="link" href="${esc(c.url)}">pull request ${esc(prNumber(c) ?? "")}</a></dd>
       <dt>Agent run</dt><dd>${esc(c.agent)}</dd>
       <dt>Patch size</dt><dd>${fmt(c.chars)} characters, ${c.files.length} ${c.files.length === 1 ? "file" : "files"}, ${hunks} ${hunks === 1 ? "hunk" : "hunks"}, +${fmt(added)} / -${fmt(removed)} lines${c.touches_tests ? ", touches a test file" : ""}</dd>
@@ -541,7 +541,7 @@ async function render(data: StudyData): Promise<void> {
     empty.innerHTML = m.length ? "" : `<div class="k-empty">
       <div class="k-empty__art">${ICON.diff}</div>
       <div class="k-empty__copy"><p class="k-empty__h">No evaluation patch matches these filters</p>
-      <p class="k-empty__p">No patch in the cohort has that mix of repository, ground truth and calls. Clear the filters to see all ${data.cases.length}.</p>
+      <p class="k-empty__p">Try another filter combination, or clear the filters to see all ${data.cases.length} patches.</p>
       <div><button class="btn btn--secondary" type="button" id="clear-filters">${ICON.x}Clear the filters</button></div></div></div>`;
     empty.querySelector("#clear-filters")?.addEventListener("click", () => {
       fRepo.value = "all"; fTruth.value = "all"; fOutcome.value = "all";
@@ -553,7 +553,7 @@ async function render(data: StudyData): Promise<void> {
   function drawDetail(): void {
     const c = selected ? byId.get(selected) : undefined;
     if (!c) {
-      detail.innerHTML = `<p class="card__title">No patch selected</p><p>Choose a patch from the list, or click a tick in the strip. Pin and export work once a patch is selected.</p>`;
+      detail.innerHTML = `<p class="card__title">No patch selected</p><p>Choose a patch from the list or length strip to inspect, pin or download it.</p>`;
     } else {
       detail.innerHTML = `<p class="card__title">${esc(c.id)}</p>${facts(c, true)}`;
     }
@@ -580,7 +580,14 @@ async function render(data: StudyData): Promise<void> {
   }
 
   function select(id: string, scroll = false): void {
+    if (!byId.has(id)) return;
+    if (!matches().some((c) => c.id === id)) {
+      fRepo.value = "all"; fTruth.value = "all"; fOutcome.value = "all";
+      prefs = { ...prefs, repo: "all", truth: "all", outcome: "all" };
+      writePrefs(PREFS_KEY, prefs);
+    }
     selected = id;
+    page = Math.floor(matches().findIndex((c) => c.id === id) / pageSize());
     strip.mark(id);
     note.textContent = "";
     drawList();
@@ -591,10 +598,15 @@ async function render(data: StudyData): Promise<void> {
   }
 
   function onFilter(): void {
-    page = 0;
+    const filtered = matches();
+    const index = filtered.findIndex((c) => c.id === selected);
+    if (index < 0) selected = filtered[0]?.id ?? null;
+    page = index < 0 ? 0 : Math.floor(index / pageSize());
+    strip.mark(selected);
     prefs = { ...prefs, repo: fRepo.value, truth: fTruth.value, outcome: fOutcome.value };
     writePrefs(PREFS_KEY, prefs);
     drawList();
+    drawDetail();
   }
 
   [fRepo, fTruth, fOutcome].forEach((el) => el.addEventListener("change", onFilter));
@@ -628,9 +640,7 @@ async function render(data: StudyData): Promise<void> {
 
   // open on the saved example, so the inspector shows real evidence before the first click
   selected = saved.id;
-  strip.mark(saved.id);
-  drawList();
-  drawDetail();
+  onFilter();
   markCurrent();
   void mountMoments();
 }

@@ -18,3 +18,11 @@ The prepared sites use an absolute root base by default, with a configurable abs
 Historical design reviews and screenshots are kept privately. The repository includes the active website source, the current QA evidence, the scientific records selected for release and the required third-party notices.
 
 The slider display was corrected after the handoff: integer patch-rank counts avoid rounding errors, and tied lengths report their actual count. All 190 settings match an independent check based on raw patch-character lengths. The original dataset, claims and headline operating point are unchanged.
+
+## Website copy and inspector revision
+
+Clarified the comparison with size controls and scoped the saved-call replay separately from the local-model experiment. Simplified headings, filter help and the description of the displayed agent-output fields. Headline numbers, claim references, saved case data and scientific records are unchanged.
+
+The sweep now pauses before hiding its control when reduced motion is enabled. Repository, ground-truth and decision filters now keep the selected patch inside the matching set, reveal its list page and disable pin/export when no patch matches. Opening a saved example or a length-strip patch clears filters that would hide that requested patch. Pinned comparisons remain available across filters.
+
+This revision builds from the existing public data. The projection check covers the saved aggregates and claims; the optional full projector would refit the controls and was not run. No new model calls, embedding generation, control fitting or statistical resampling was performed.
