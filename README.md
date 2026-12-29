@@ -1,5 +1,9 @@
 # BouncerBench size check
 
+[Open the website](https://harsh-bouncerbench-size-check.dhruv249983.chatgpt.site) · [Browse the source](https://github.com/Harsh23Kashyap/bouncerbench-size-check)
+
+**Project guide:** [Results and limitations](FINDINGS.md) · [Study plan](PROTOCOL.md) · [Website setup](website/README.md) · [Release notes](SOURCE_RELEASE_NOTES.md)
+
 An independent study of N. S. Mathews and M. Nagappan, "Is Your Automated Software Engineer Trustworthy?" (BouncerBench, arXiv 2506.17812 v1). It re-scores the authors' released bouncer outputs, reproduces Tables II and III, and asks how much of the best output bouncer's recall a rule that sees only size could reach.
 
 ## Question
