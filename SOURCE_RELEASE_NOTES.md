@@ -32,3 +32,5 @@ This revision builds from the existing public data. The projection check covers 
 The setup guides now distinguish the saved-data website from new research execution. Commands use the repository root consistently, set the actual hosted SITE_URL and describe an external analysis environment plus the vendored integrity helper. The retained experiment runners still require their pinned external inputs; no private raw replies, embeddings, model files or upstream clone were added. The full projector refits controls and is not the ordinary site check.
 
 Historical QA counts and the failed embedding rerun remain qualified as historical. Scientific sources, seals, claims, saved results and runtime application assets are unchanged. MANIFEST.sha256 remains the historical inventory; RELEASE_FILES.sha256 records the current public file inventory, excluding itself.
+
+The README now specifies that controls A and C are cross-fitted on the evaluation cohort; control B is an unfitted patch-length rule. This corrects the earlier blanket description of all three controls. No result, claim or application code changed.
