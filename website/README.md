@@ -1,11 +1,21 @@
 # BouncerBench size check: website
 
-A Vite and TypeScript site for the study. It shows the paper's question and scoring, the re-scored rows of Tables II and III, the size-only control results with their checks, and an inspector for the 507 evaluation patches with a case-card export.
+The site presents the paper’s scoring, the re-scored table rows, the size-control comparison and an inspector for 507 evaluation patches. Pin two saved cases to compare them, or download a case card for checking locally.
 
-- `npm install`, then `npm run build` writes `dist/`. `npm run check` ties every aggregate in `public/data.json` back to the sealed results and `claims.json`.
-- `npm run data` rebuilds `public/data.json` from the released outputs and the sealed results (needs the package environment).
-- `python3 tools/check_export.py <file>` checks an exported case card against the site data and the claims.
-- `SITE_URL` sets the public address used by the Open Graph image and the canonical link. The build emits no sitemap and the page remains noindex. It defaults to `https://bouncerbench-size-check.pages.dev/`, the intended Cloudflare Pages project name, which has not been created yet; set it at deploy if the address differs.
-- Headline numbers come from `../claims.json` (written into `index.html` at build time and read from `data.json` at run time); `claims-allow.txt` lists the one structural number (a licence version).
+From the repository root:
 
-`SITE_BASE` defaults to `/` for a separate hosting domain. Set an absolute path prefix when hosting beneath one. The not-found page uses that same base for its home link and assets.
+```sh
+npm --prefix website ci
+SITE_URL=https://harsh-bouncerbench-size-check.dhruv249983.chatgpt.site/ npm --prefix website run build
+npm --prefix website run check
+npm --prefix website run preview
+python3 -B website/tools/check_export.py /absolute/path/to/case-card.json
+```
+
+`npm run build` uses the bundled `public/data.json`; it does not fit controls or call a model. `npm run check` verifies its data hash, claims and saved aggregate counts. The case-card checker verifies the selected and compared cases, decisions and operating point against that saved data.
+
+`SITE_URL` sets the canonical link and Open Graph image URL. The example uses the current hosted address; the retained build configuration otherwise defaults to the old proposed Cloudflare Pages address. No sitemap is emitted, and noindex is intentional. `SITE_BASE` defaults to `/`; use an absolute path prefix only when hosting beneath one. The not-found page uses that base for its home link and assets.
+
+The optional `npm run data` command is a research-data projector. It requires the original Python environment, upstream clone, paper source and validation inputs, and refits controls. `build/check_projection.py --full` also invokes that projector. Neither is needed for a saved-data website build or the ordinary projection check.
+
+Headline values are read from `../claims.json` at build time and `data.json` at runtime. `claims-allow.txt` records the permitted structural licence number. Model names in the results identify the paper’s evaluated systems.

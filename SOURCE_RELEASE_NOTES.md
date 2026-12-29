@@ -26,3 +26,9 @@ Clarified the comparison with size controls and scoped the saved-call replay sep
 The sweep now pauses before hiding its control when reduced motion is enabled. Repository, ground-truth and decision filters now keep the selected patch inside the matching set, reveal its list page and disable pin/export when no patch matches. Opening a saved example or a length-strip patch clears filters that would hide that requested patch. Pinned comparisons remain available across filters.
 
 This revision builds from the existing public data. The projection check covers the saved aggregates and claims; the optional full projector would refit the controls and was not run. No new model calls, embedding generation, control fitting or statistical resampling was performed.
+
+## Public setup guide correction
+
+The setup guides now distinguish the saved-data website from new research execution. Commands use the repository root consistently, set the actual hosted SITE_URL and describe an external analysis environment plus the vendored integrity helper. The retained experiment runners still require their pinned external inputs; no private raw replies, embeddings, model files or upstream clone were added. The full projector refits controls and is not the ordinary site check.
+
+Historical QA counts and the failed embedding rerun remain qualified as historical. Scientific sources, seals, claims, saved results and runtime application assets are unchanged. MANIFEST.sha256 remains the historical inventory; RELEASE_FILES.sha256 records the current public file inventory, excluding itself.

@@ -23,35 +23,32 @@ Limits: SWE-bench tests are the ground truth, so some of the 36 false bounces ma
 - Validated: the first validator got control A recall 94 of 318 before AMENDMENT-1 pinned the feature scaling; the second validator reproduced 98 of 318 and every control A value exactly (227 of 227 gating checks).
 - Built: a website with the paper's scoring, the re-scored tables, the result with its checks, and an inspector for the 507 evaluation patches that exports a case card.
 
-## How to run
+## Build the saved-data website
 
-Requirements: uv, Python 3.12, Node 20.19 or later (Vite 7). The BouncerBench repository has no licence, so its files are not included; clone it as environment/README.md describes and set `BOUNCERBENCH_REPO`.
+The public source includes the saved website data, claims and aggregate results. Building the site and checking an exported case card needs no model, private dataset clone or research rerun. Use Node 20.19 or later for Vite 7, plus Python 3 for the saved-data checks. From the repository root:
 
-```
-cd environment && uv sync --python 3.12 --frozen && cd ..
-environment/.venv/bin/python -m pytest -q tests
-environment/.venv/bin/python scripts/run_reproduction.py --out-name my-reproduction
-environment/.venv/bin/python scripts/run_extension.py --out-name my-extension
-VALIDATION_OUT="$(mktemp -d)/validation.json" environment/.venv/bin/python validate/validate_bouncer.py
-```
-
-The runners refuse to start if the sealed files or pinned inputs changed and never write into an existing results folder. The clean rerun driver is scripts/rerun_clean.py.
-
-Website:
-
-```
-cd website
-npm ci
-npm run build
-npm run check
-npm run preview
+```sh
+npm --prefix website ci
+SITE_URL=https://harsh-bouncerbench-size-check.dhruv249983.chatgpt.site/ npm --prefix website run build
+npm --prefix website run check
+npm --prefix website run preview
 ```
 
-`python3 website/tools/check_export.py <case-card.json>` checks an exported case card against the site data and claims.
+The projection check verifies the data hash, claims and saved aggregate counts. It does not reconstruct every per-task row from upstream inputs. After downloading a case card from the inspector, run from the repository root:
+
+```sh
+python3 -B website/tools/check_export.py /absolute/path/to/case-card.json
+```
+
+## Research execution and dependencies
+
+The original experiment runners are retained for inspection. They need a separately acquired, hash-matched BouncerBench checkout and the locked Python 3.12 dependencies. The amended experiments also need the pinned model/tokenizer files and retained embeddings; those private inputs are not supplied in this repository. See environment/README.md, scripts/README.md and validate/README.md for their requirements.
+
+The original seals currently match their referenced public files. Keep those records unchanged. A passing seal alone does not establish that the missing inputs are installed, that a new run succeeded, or that the embeddings were regenerated. The clean embedding rerun failed after 600 of 642 tasks; its recorded failure remains part of this release.
 
 ## Evidence labels
 
-Each claim in claims.json carries one: `separately implemented local validation` (recomputed by validate/ to within 1e-12), `clean rerun` (matched from a fresh environment, 730 of 730 fields in the first round), `released-output replay`, `actual local execution`, `authored diagnostic`. Site checks are `locally QA checked`; anything not run is `unrun`. On the last build (16 Dec) the toolkit QA passed 47 of 47 checks and the taste gate passed.
+Each claim in claims.json carries one: `separately implemented local validation` (recomputed by validate/ to within 1e-12), `clean rerun` (matched from a fresh environment, 730 of 730 fields in the first round), `released-output replay`, `actual local execution`, `authored diagnostic`. Site checks are `locally QA checked`; anything not run is `unrun`. The archived 16 December build reported 47 of 47 toolkit QA checks and a taste-gate pass. Those are historical records, not a fresh test of the current release.
 
 ## Limits
 
@@ -70,4 +67,4 @@ Public-copy provenance and the slider display correction are recorded in [SOURCE
 
 ## Running the scripts from this repository
 
-The scripts import one helper module, prt.integrity (file hashes and run receipts), which is included in vendor/prt/. Run them from the repository root with PYTHONPATH=vendor, for example `PYTHONPATH=vendor python3 -B scripts/<script>.py`. Where a command above sets PYTHONPATH=../../toolkit, use PYTHONPATH=vendor instead.
+The scripts import one helper module, prt.integrity (file hashes and run receipts), which is included in vendor/prt/. Set `PYTHONPATH=vendor` from the repository root when running a script that imports it. This is the file-integrity helper, not the full historical toolkit CLI or its job scheduler. Research commands still require their external inputs; building the saved-data site does not.

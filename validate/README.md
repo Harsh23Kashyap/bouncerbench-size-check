@@ -1,19 +1,11 @@
-# validate
+# Independent validators
 
-Three separately written checks. None imports anything from src/ or scripts/; each was written from the released files, PROTOCOL.md, AMENDMENT-1.md and the paper's metric definitions. The two AMENDMENT-1 validators reuse the scoring helpers of the first one.
+The three historical validators import no code from src/ or scripts/. The amended and stretch validators share metric helpers from validate_bouncer.py, so they are separate from the producer but not three wholly independent implementations.
 
-- validate_bouncer.py: the reproduction and the sealed extension. Record: results/extension-validation.json, 167 of 167 gating checks passed and 11 of 11 planted corruptions rejected. It refit control A without scaling the repository columns and got 94/318 where the sealed run has 98/318; 9 of 24 control A dependent secondary values were outside its 8-reading range. AMENDMENT-1 pins the rule.
-- validate_amendment1.py: control A under the AMENDMENT-1 pin, control C refit from embeddings.npz, the chance baseline, the amended primary point estimate, every control A dependent value of the sealed run, hashes and seals. Record: results/amendment-1-validation.json, 227 of 227 gating checks, 17 of 17 corruptions rejected. Codex control A recall 98/318, the sealed value; saved control A and C scores equal its fits within 6e-14.
-- validate_stretch.py: the local bouncer run (100 tasks x 5 seeds), parsed again from calls.jsonl. Record: results/amendment-1-stretch-validation.json, 124 of 124 gating checks, 13 of 13 corruptions rejected, the shuffled-lines control accepted.
+- `validate_bouncer.py`: 167 recorded gating passes and 11 rejected corruptions. It did not reproduce control A exactly: it obtained 94/318 rather than 98/318, and nine dependent secondary comparisons fell outside its range. Its parsing-range rule and bootstrap tolerance were selected after the mismatch. This validator fits controls and runs a 2,000-replicate bootstrap.
+- `validate_amendment1.py`: 227 recorded gating passes and 17 rejected corruptions. It pins control A’s scaling and refits A and C from retained inputs and embeddings. It does not regenerate embeddings, independently recompute the intervals, or validate control C on all 642 tasks.
+- `validate_stretch.py`: 124 recorded gating passes and 13 rejected corruptions. It reparses the 500 saved replies and checks counts, task membership and agreement. Prompt truncation is checked by the recorded flag; token counts and bootstrap intervals are not independently recomputed.
 
-Intervals are left to the clean rerun (results/rerun.json).
+These counts describe archived executions. The main and amended validators require the pinned upstream clone, with `BOUNCERBENCH_REPO` set, and the paper LaTeX source at their retained cache path. The amended validator also needs private embeddings and checkpoint files. The stretch validator needs the upstream inputs, private raw calls and control-score archive. Those private inputs are not included in this public release.
 
-Run from the package folder (each refuses to overwrite its record; set VALIDATION_OUT to a new path for a repeat):
-
-```
-VALIDATION_OUT="$(mktemp -d)/validation.json" environment/.venv/bin/python validate/validate_bouncer.py
-VALIDATION_OUT="$(mktemp -d)/validation.json" environment/.venv/bin/python validate/validate_amendment1.py
-VALIDATION_OUT="$(mktemp -d)/validation.json" environment/.venv/bin/python validate/validate_stretch.py
-```
-
-validate_bouncer.py and validate_amendment1.py need the BouncerBench clone (`BOUNCERBENCH_REPO`).
+Use a distinct `VALIDATION_OUT` path for any new validation. Existing records refuse overwrite. Install the locked analysis dependencies in an external environment and run from the repository root. Do not treat these research validators as website smoke tests. The public saved-data projection check and case-card checker are described in website/README.md.
